@@ -2057,3 +2057,51 @@ hr{border:0;border-top:1px solid var(--snp-border)}
   h1,.quality-inner h1,.page-hero h1,.news-simple-hero h1{font-size:34px!important;line-height:40px!important}
   .quality-goal{max-width:340px}
 }
+
+/* Connected inner everywhere adjacent: gap2, outer Full, inner8, selected Full. */
+.shop-categories,.library-tabs,.intake-chips,.welcome-actions,.policy-actions,
+.hero-actions,.cta-actions,.form-actions,.button-group,.btn-group,.tabs,.filters,
+.chip-group,.toggle-group,.selector-group,.program-selector{
+  display:flex;flex-wrap:wrap;gap:2px!important;align-items:center}
+.shop-categories>*,.library-tabs>*,.intake-chips>*,.welcome-actions>*,.policy-actions>*,
+.hero-actions>*,.cta-actions>*,.form-actions>*,.button-group>*,.btn-group>*,.tabs>*,
+.filters>*,.chip-group>*,.toggle-group>*,.selector-group>*,.program-selector>*{
+  border-radius:8px!important;transition:border-radius .2s ease,background .2s ease,color .2s ease,transform .2s ease}
+.shop-categories>:first-child,.library-tabs>:first-child,.intake-chips>:first-child,
+.welcome-actions>:first-child,.policy-actions>:first-child,.hero-actions>:first-child,
+.cta-actions>:first-child,.form-actions>:first-child,.button-group>:first-child,
+.btn-group>:first-child,.tabs>:first-child,.filters>:first-child,.chip-group>:first-child,
+.toggle-group>:first-child,.selector-group>:first-child,.program-selector>:first-child{
+  border-radius:9999px 8px 8px 9999px!important}
+.shop-categories>:last-child,.library-tabs>:last-child,.intake-chips>:last-child,
+.welcome-actions>:last-child,.policy-actions>:last-child,.hero-actions>:last-child,
+.cta-actions>:last-child,.form-actions>:last-child,.button-group>:last-child,
+.btn-group>:last-child,.tabs>:last-child,.filters>:last-child,.chip-group>:last-child,
+.toggle-group>:last-child,.selector-group>:last-child,.program-selector>:last-child{
+  border-radius:8px 9999px 9999px 8px!important}
+.shop-categories>:only-child,.library-tabs>:only-child,.intake-chips>:only-child,
+.welcome-actions>:only-child,.policy-actions>:only-child,.hero-actions>:only-child,
+.cta-actions>:only-child,.form-actions>:only-child,.button-group>:only-child,
+.btn-group>:only-child,.tabs>:only-child,.filters>:only-child,.chip-group>:only-child,
+.toggle-group>:only-child,.selector-group>:only-child,.program-selector>:only-child{
+  border-radius:9999px!important}
+.shop-categories .active,.shop-categories [aria-pressed="true"],.shop-categories [aria-selected="true"],
+.library-tabs .active,.library-tabs [aria-selected="true"],
+.intake-chips .active,.intake-chips [aria-pressed="true"],
+.tabs .active,.filters .active,.chip-group .active,.toggle-group .active,
+.selector-group .active,.program-selector .active,
+.button-group .active,.btn-group .active{
+  border-radius:9999px!important;background:var(--snp-primary)!important;color:#fff!important}
+.shop-categories>*:hover,.library-tabs>*:hover,.intake-chips>*:hover,.tabs>*:hover,
+.filters>*:hover,.chip-group>*:hover,.toggle-group>*:hover,.selector-group>*:hover{
+  border-radius:9999px!important}
+.shop-categories>*:active,.library-tabs>*:active,.intake-chips>*:active{transform:scale(.97)}
+/* Adjacent header quick actions + nav items: connected inner on hover/active, text rule kept. */
+.top-actions,.header-actions{display:flex;gap:2px;align-items:center}
+.top-actions>*,.header-actions>*{border-radius:8px}
+.top-actions>:first-child,.header-actions>:first-child{border-radius:9999px 8px 8px 9999px}
+.top-actions>:last-child,.header-actions>:last-child{border-radius:8px 9999px 9999px 8px}
+@media (max-width:700px){
+  .shop-categories,.library-tabs,.intake-chips,.welcome-actions,.policy-actions{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  .shop-categories>*,.library-tabs>*,.intake-chips>*{flex:0 0 auto;min-height:44px}
+}
