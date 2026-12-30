@@ -1905,3 +1905,127 @@ body { padding-top: var(--header-h); }
 @media (prefers-reduced-motion: reduce) {
   .footer-notice-popup, .footer-notice-head span { animation: none; }
 }
+/* SNP Primary Design Skill applied sitewide 2026-12-31.
+   Governing: docs/design/SNP-PRIMARY-DESIGN-SKILL.md
+   12 tokens, solid only, shape/card/button/form everywhere. */
+:root{
+  --snp-deep:#0C3D23;--snp-primary:#14663A;--snp-active:#147A08;
+  --snp-leaf-soft:#E3F4E8;--snp-sky:#0284C7;--snp-sky-soft:#EAF3FF;
+  --snp-gold:#F2B705;--snp-error:#C62828;--snp-ink:#14201A;
+  --snp-muted:#4A5750;--snp-bg:#F6F8F6;--snp-border:#D5DDD8;
+  --green:#14663A;--green-dark:#0C3D23;--royal:#0284C7;--ice:#EAF3FF;
+  --lime-soft:#E3F4E8;--muted:#4A5750;--ink:#14201A;
+  --shadow:none;--shape-sm:8px;--shape-md:12px;--shape-lg:16px;
+  --shape-xl:28px;--shape-dialog:32px;--shape-full:9999px;
+}
+html{background:var(--snp-bg)}
+body{background:var(--snp-bg);color:var(--snp-ink);font-size:16px;line-height:1.6}
+h1,h2,h3,h4{color:var(--snp-ink);font-weight:700}
+p,li{color:var(--snp-muted)}
+a{color:var(--snp-sky)}
+::selection{background:var(--snp-leaf-soft);color:var(--snp-deep)}
+:focus-visible{outline:3px solid var(--snp-sky);outline-offset:3px}
+
+/* Header/nav: white, black, active Active Green bold text only. Logo untouched. */
+.site-header,.header-top,.main-nav{background:#fff;box-shadow:none}
+.main-nav{border-top:1px solid var(--snp-border);border-bottom:1px solid var(--snp-border)}
+.main-nav a{color:var(--snp-ink);background:transparent;border-radius:0;box-shadow:none;text-decoration:none}
+.main-nav a:hover{color:var(--snp-primary);background:var(--snp-leaf-soft);opacity:1}
+.main-nav a.active,.main-nav a:active{color:var(--snp-active);font-weight:800;background:transparent;border-radius:0;box-shadow:none;text-decoration:none}
+.brand-since{color:var(--snp-sky)}
+.nav-dropdown,.select-panel{background:#fff;border:1px solid var(--snp-border);border-radius:var(--shape-lg);box-shadow:none}
+
+/* Sections: 70 white/soft, one main color. */
+.section-white,.section-plain{background:#fff}
+.section-ice{background:var(--snp-sky-soft)}
+.section-heading small,.card small,.kicker{color:var(--snp-primary)}
+.section-heading h2,.card h3{color:var(--snp-ink)}
+.section-heading p,.lead{color:var(--snp-muted)}
+.cta-band,.intake-band{background:var(--snp-leaf-soft)}
+.visit-band,.tour-cta{background:var(--snp-deep);color:#fff}
+.visit-band h2,.visit-band p,.tour-cta h2,.tour-cta p{color:#fff}
+
+/* Buttons: pill 48, Primary, pressed Deep, shape morph 200ms. */
+.button,.cta-band a,button[type="submit"],input[type="submit"]{
+  min-height:48px;border-radius:var(--shape-full);padding:12px 24px;
+  font-weight:600;box-shadow:none;text-decoration:none;
+  transition:background-color .2s ease,color .2s ease,border-radius .2s ease,transform .2s ease;
+}
+.button-green,.cta-band a:first-child,button[type="submit"]{background:var(--snp-primary);border:1px solid var(--snp-primary);color:#fff}
+.button-green:hover,.cta-band a:first-child:hover,button[type="submit"]:hover{background:var(--snp-deep);border-color:var(--snp-deep);transform:none}
+.button-royal,.cta-band a{background:var(--snp-sky);border:1px solid var(--snp-sky);color:#fff}
+.button-outline{background:#fff;border:1px solid var(--snp-primary);color:var(--snp-primary)}
+.button-outline:hover{background:var(--snp-leaf-soft);color:var(--snp-deep)}
+.button:active,button:active{transform:scale(.97)}
+.button[disabled],button[disabled]{background:var(--snp-bg);border-color:var(--snp-border);color:var(--snp-muted);cursor:not-allowed}
+.hero-arrow,.product-dialog-close,.product-close{border-radius:50%;box-shadow:none}
+.hero-dots button{border-radius:var(--shape-full)}
+.hero-dots button.on{background:var(--snp-primary)}
+
+/* Connected button groups: Material 3 Expressive, gap 2, selected Full. */
+.shop-categories,.library-tabs,.intake-chips{display:flex;gap:2px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.shop-categories button,.library-tabs button,.intake-chips button,.intake-chips a{
+  flex:0 0 auto;min-height:40px;border:0;border-radius:var(--shape-sm);
+  background:var(--snp-leaf-soft);color:var(--snp-ink);font-weight:600;
+  padding:10px 20px;box-shadow:none;cursor:pointer;
+  transition:background-color .2s ease,border-radius .2s ease,transform .2s ease;
+}
+.shop-categories button:first-child,.library-tabs button:first-child,.intake-chips>:first-child{border-radius:var(--shape-full) var(--shape-sm) var(--shape-sm) var(--shape-full)}
+.shop-categories button:last-child,.library-tabs button:last-child,.intake-chips>:last-child{border-radius:var(--shape-sm) var(--shape-full) var(--shape-full) var(--shape-sm)}
+.shop-categories button:hover,.library-tabs button:hover,.intake-chips button:hover{border-radius:var(--shape-xl)}
+.shop-categories button.on,.library-tabs button.on,.intake-chips .on,.intake-chips [aria-pressed="true"]{
+  background:var(--snp-primary);color:#fff;border-radius:var(--shape-full);font-weight:700;
+}
+.shop-categories button:active,.library-tabs button:active{transform:scale(.97)}
+
+/* Cards: 28, small 16, Borderline, no colored top, no colored shadow. */
+.card,.explore-card,.info-card,.board-card,.calendar-card,.news-article-card,
+.news-link-card,.product-card,.policy-card,.step-card,.form-card,.mail-form,
+.library-panel,.calendar-panel,.application-split,.official-board{
+  background:#fff;border:1px solid var(--snp-border);border-top:1px solid var(--snp-border);
+  border-radius:var(--shape-xl);box-shadow:none;overflow:hidden;
+}
+.card-media,.news-article-media,.gallery-media,.welcome-photo{border-radius:0}
+.trust-badge,.facts li,.welcome-proof li{background:var(--snp-leaf-soft);color:var(--snp-deep);
+  border:1px solid var(--snp-border);border-radius:var(--shape-full);box-shadow:none}
+.stats,.stats-grid>*,.quality-goal{background:var(--snp-sky-soft);border:1px solid var(--snp-border);
+  border-radius:var(--shape-lg);box-shadow:none}
+
+/* Forms: panel 28, input pill 52, textarea 28, Borderline, focus Sky. */
+form label,.mail-form label,.select-label{color:var(--snp-ink);font-weight:600}
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]),
+select,.select-button,.select-field{
+  min-height:52px;border:1px solid var(--snp-border);border-radius:var(--shape-full);
+  background:#fff;color:var(--snp-ink);padding:12px 20px;box-shadow:none;
+}
+textarea{min-height:120px;border:1px solid var(--snp-border);border-radius:var(--shape-xl);
+  background:#fff;color:var(--snp-ink);padding:16px 20px;box-shadow:none}
+input:focus,select:focus,textarea:focus,.select-button:focus{
+  outline:3px solid var(--snp-sky);outline-offset:2px;border-color:var(--snp-sky);background:#fff;box-shadow:none}
+input::placeholder,textarea::placeholder{color:var(--snp-muted)}
+input[type="checkbox"],input[type="radio"]{accent-color:var(--snp-primary);width:20px;height:20px}
+.form-note,.form-secure,.library-note,.table-note{color:var(--snp-muted)}
+.form-status{border-radius:var(--shape-lg);background:var(--snp-leaf-soft);color:var(--snp-deep)}
+[aria-invalid="true"]{border-color:var(--snp-error)!important;outline-color:var(--snp-error)}
+
+/* Dialog, notice, table, list, divider. */
+.product-dialog,.footer-notice-popup,.notice-overlay>*{
+  background:#fff;border:1px solid var(--snp-border);border-radius:var(--shape-dialog);box-shadow:none}
+.product-dialog-backdrop{background:rgba(20,32,26,.55)}
+table,.info-table,.key-stage-table{border:1px solid var(--snp-border);border-radius:var(--shape-lg);
+  border-collapse:separate;border-spacing:0;overflow:hidden;background:#fff}
+th{background:var(--snp-leaf-soft);color:var(--snp-deep)}
+td,th{border-bottom:1px solid var(--snp-border)}
+hr{border:0;border-top:1px solid var(--snp-border)}
+.faq-list>*{border-bottom:1px solid var(--snp-border)}
+
+/* Footer: solid Sky, white, no underline. */
+.site-footer{background:var(--snp-sky);color:#fff}
+.site-footer h4,.site-footer p,.site-footer a,.site-footer .brand-since{color:#fff}
+.site-footer a{text-decoration:none}
+.site-footer a:hover{color:#fff;text-decoration:underline}
+.footer-copy{border-top:1px solid rgba(255,255,255,.35)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
