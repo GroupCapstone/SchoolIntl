@@ -167,3 +167,8 @@ Read this file before changing the SNP website. These are the owner rules.
 - News is simple: `/news` shows three article cards linking to static article
   pages, plus one School Story page and one Events page. Keep article text
   short, left aligned and easy for parents. Do not invent news facts.
+
+## Primary design skill (confirmed 2026-12-31)
+
+Read `docs/design/SNP-PRIMARY-DESIGN-SKILL.md` first. It is the single governing primary-use skill and wins on conflict with older rules in this file, including font (Inter English, Google Sans Khmer Loopless Khmer headline/title, Google Sans Khmer content; Kantumruy Pro and Noto Sans everywhere removed), 12-token color, connected button group/shape morphing, and always image demo.
+Supporting libraries: `docs/design/SNP-COLOR-DESIGN-SYSTEM.md`, `docs/design/SNP-CONNECTED-BUTTON-LIBRARY.md`, `docs/design/SNP-FONT-TYPE-LIBRARY.md`.
