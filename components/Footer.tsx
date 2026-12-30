@@ -2,50 +2,66 @@ import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/data/site";
 import { FooterNotice } from "@/components/FooterNotice";
+import { CallIcon, EmailIcon, FacebookIcon, PinIcon } from "@/components/Icons";
 
-// Short, easy footer labels only (owner rule). Full names stay in page titles.
-const columns = [
-  { title: "About", links: [["Founder", "/about#founder"], ["Mission", "/about#mission"], ["Structure", "/about#structure"], ["Teachers", "/about#teachers"], ["Policy", "/policy"], ["Privacy", "/privacy"]] },
-  { title: "Academics", links: [["Kindergarten", "/academics#kindergarten"], ["Primary 1-6", "/academics#primary"], ["Secondary 7-12", "/academics#secondary"], ["English + Computer", "/academics#english"], ["Key Stages", "/key-stages"], ["Calendar", "/school-calendar"]] },
-  { title: "Admissions", links: [["Enroll", "/admissions#enroll"], ["Documents", "/admissions#requirements"], ["Fees", "/admissions#fees"], ["Forms", "/admissions#forms"], ["Tour", "/book-tour"], ["Campus", "/campus-view"]] },
-  { title: "Student Life", links: [["Playground", "/student-life#outdoor"], ["Library", "/library"], ["Shop", "/shop"], ["News", "/news"], ["Facilities", "/facilities-partnerships"]] },
+// New footer 2026-12-31, base main. Reference: deep green, center raised
+// Leaf Soft panel, columns left/right, connected inner email + subscribe.
+// Social verified only: Facebook snpissiemreap. Collection snpschool
+// YouTube is Strangeness Nuclear Physics, not this school, so not used.
+// Telegram/TikTok/Instagram: no verified school account found, not invented.
+const left = [
+  { title: "School", links: [["About","/about"],["Founder","/about#founder"],["Mission","/about#mission"],["Teachers","/about#teachers"],["News","/news"]] },
+  { title: "Programs", links: [["Kindergarten","/academics#kindergarten"],["Primary 1-6","/academics#primary"],["Secondary 7-12","/academics#secondary"],["English + Computer","/academics#english"],["Library","/library"],["Shop","/shop"]] },
+] as const;
+const right = [
+  { title: "Admissions", links: [["Enroll","/admissions#enroll"],["Documents","/admissions#requirements"],["Fees","/admissions#fees"],["Forms","/admissions#forms"],["Tour","/book-tour"],["Campus","/campus-view"]] },
+  { title: "Important Links", links: [["Policy","/policy"],["Privacy","/privacy"],["Calendar","/school-calendar"],["Key Stages","/key-stages"],["Contact","/contact"]] },
 ] as const;
 
 export function Footer() {
   return (
-    <footer className="site-footer">
-      <div className="footer-top">
-        <div className="footer-brand">
-          <div className="footer-brand-row">
-            <Image quality={92} src={site.logo} alt="SNP logo" width={72} height={72} />
-            <div><strong>SNP</strong><span>International School</span><small>Cambodia · <span className="brand-since">SINCE 2013</span></small></div>
-          </div>
-          <p>Build Yourselves Before Helping Others</p>
-          <p>English, digital skills, discipline, confidence.</p>
-        </div>
-        <div className="footer-contact">
-          <h4>Contact</h4>
-          <a href={site.phoneHref}>{site.phone}</a>
-          <a href={site.phone2Href}>{site.phone2}</a>
-          <a href={`mailto:${site.email}`}>{site.email}</a>
-          <span>{site.campus}</span>
-          <span>Kouk Thnout Village, Prasat Bakong, Siem Reap, Cambodia.</span>
-          <span>Mon-Fri 7:30 AM-5:00 PM</span>
-          <span>Sat 8:00 AM-12:00 PM</span>
-          <a className="footer-directions" href={site.directionsUrl} target="_blank" rel="noreferrer">Directions</a>
-        </div>
-        {columns.map((column) => (
-          <nav key={column.title} aria-label={column.title}>
-            <h4>{column.title}</h4>
-            {column.links.map(([label, href]) => (
-              <Link prefetch scroll={href.includes("#") ? false : true} key={label} href={href}>{label}</Link>
-            ))}
+    <footer className="site-footer footer-v2">
+      <div className="footer-v2-grid">
+        {left.map(c => (
+          <nav key={c.title} aria-label={c.title}><h4>{c.title}</h4>
+            {c.links.map(([l,h]) => <Link key={l} href={h}>{l}</Link>)}
           </nav>
         ))}
+        <div className="footer-center-panel">
+          <Image quality={92} src={site.logo} alt="SNP logo" width={72} height={72} />
+          <strong>SNP</strong>
+          <span>International School · Cambodia</span>
+          <small className="brand-since">SINCE 2013</small>
+          <h3>Be a Part of Our Journey</h3>
+          <p>School news and admissions updates for your family.</p>
+          <form className="footer-subscribe" action={`mailto:${site.email}`} method="get">
+            <label className="sr-only" htmlFor="footer-email">Email Address</label>
+            <input id="footer-email" name="subject" type="email" placeholder="Email Address" required />
+            <button type="submit">Subscribe</button>
+          </form>
+          <p className="footer-khmer">សាលាអន្តរជាតិ SNP រៀនដោយទំនុកចិត្ត</p>
+        </div>
+        {right.map(c => (
+          <nav key={c.title} aria-label={c.title}><h4>{c.title}</h4>
+            {c.links.map(([l,h]) => <Link key={l} href={h}>{l}</Link>)}
+          </nav>
+        ))}
+        <div className="footer-connect">
+          <h4>Connect With Us</h4>
+          <div className="footer-socials">
+            <a href="https://m.facebook.com/snpissiemreap/" target="_blank" rel="noreferrer" aria-label="Facebook SNP International School"><FacebookIcon size={22} /></a>
+            <a href={`mailto:${site.email}`} aria-label="Email SNP International School"><EmailIcon size={22} /></a>
+            <a href={site.phoneHref} aria-label="Call SNP International School"><CallIcon size={22} /></a>
+            <a href={site.directionsUrl} target="_blank" rel="noreferrer" aria-label="Directions to SNP International School"><PinIcon size={22} /></a>
+          </div>
+          <a className="footer-contact-line" href={site.phoneHref}><CallIcon size={18} />{site.phone}</a>
+          <a className="footer-contact-line" href={`mailto:${site.email}`}><EmailIcon size={18} />{site.email}</a>
+          <span className="footer-contact-line"><PinIcon size={18} />Kouk Thnout Village, Prasat Bakong, Siem Reap, Cambodia.</span>
+        </div>
       </div>
       <div className="footer-copy">
         <span>© 2026 SNP International School</span>
-        <span><Link href="/policy">Policy</Link> · <Link href="/privacy">Privacy</Link> · <a href={`mailto:${site.email}`}>Contact</a></span>
+        <span><Link href="/policy">Policy</Link> · <Link href="/privacy">Privacy</Link></span>
         <span>Prasat Bakong · Siem Reap · Cambodia</span>
       </div>
       <FooterNotice />
