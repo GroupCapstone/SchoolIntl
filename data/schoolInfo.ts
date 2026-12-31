@@ -208,7 +208,6 @@ export const admissionsPolicies = [
 ] as const;
 
 export const demoFees = [
-  { stage: "Early Years", years: "Kindergarten", registration: "$30", enrollment: "$80", halfDay: "$650", fullDay: "$950", consumables: "$60" },
   { stage: "Key Stage 1", years: "Years 1-2", registration: "$40", enrollment: "$100", halfDay: "$800", fullDay: "$1,200", consumables: "$80" },
   { stage: "Key Stage 2", years: "Years 3-6", registration: "$40", enrollment: "$120", halfDay: "$950", fullDay: "$1,450", consumables: "$100" },
   { stage: "Key Stage 3", years: "Years 7-9", registration: "$50", enrollment: "$150", halfDay: "$1,150", fullDay: "$1,750", consumables: "$130" },
@@ -226,8 +225,8 @@ export const refundPolicy = [
 
 export const enrollmentForms = [
   {
-    title: "Kindergarten and Primary Enrollment Form",
-    years: "Kindergarten to Year 6",
+    title: "Primary Enrollment Form",
+    years: "Years 1 to 6",
     text: "Child development, previous school, health, vaccination, authorized pickup, mother, father or nanny details, schedule and parent consent.",
     points: ["Half day or full day choice", "Health and allergy record", "Pickup authorization"],
   },
@@ -255,7 +254,7 @@ export const partnerships = [
 ] as const;
 
 export const facilities = [
-  { title: "Classrooms", text: "Bright learning rooms for kindergarten, primary, secondary, English and Khmer." },
+  { title: "Classrooms", text: "Bright learning rooms for primary, secondary, English and Khmer." },
   { title: "Library", text: "Quiet reading, research, study and imagination for every age." },
   { title: "Computer learning", text: "Typing, office skills, coding basics and internet safety." },
   { title: "Playground and garden", text: "Safe play, fresh air, nature care and healthy movement." },
@@ -282,7 +281,6 @@ export const academicCalendar = [
 ] as const;
 
 export const keyStages = [
-  { stage: "Early Years", years: "Kindergarten", age: "3-5", mode: "Half day / Full day", curriculum: "Play, phonics, Khmer and English language, numbers, motor skills, kindness and independence." },
   { stage: "Key Stage 1", years: "Years 1-2", age: "5-7", mode: "Full time / Part time English", curriculum: "Reading, writing, mathematics, Khmer, science discovery, art, music and physical education." },
   { stage: "Key Stage 2", years: "Years 3-6", age: "7-11", mode: "Full time / Part time English", curriculum: "English and Khmer literacy, mathematics, science, social studies, computer skills, projects and leadership." },
   { stage: "Key Stage 3", years: "Years 7-9", age: "11-14", mode: "Full time", curriculum: "English, Khmer, mathematics, science, humanities, computer science, art, sport and study skills." },

@@ -9,8 +9,8 @@ type PolicySection = {
 };
 
 const policyLinks = [
-  ["Policy", "/policy"],
-  ["Privacy", "/privacy"],
+  ["Policy", "/policy-snp"],
+  ["Privacy", "/privacy-snp"],
 ] as const;
 
 type PolicyGroup = { heading: string; sections: readonly PolicySection[] };
@@ -72,9 +72,9 @@ export function PolicyPage({
           {policyLinks
             .filter(([, href]) => href !== currentPath)
             .map(([label, href]) => (
-              <Link key={href} href={href}>{label}</Link>
+              <Link prefetch={false} key={href} href={href}>{label}</Link>
             ))}
-          <Link href="/contact">Contact School Office</Link>
+          <Link prefetch={false} href="/contact-snp">Contact School Office</Link>
         </div>
       </Section>
       <Section tone="ice">

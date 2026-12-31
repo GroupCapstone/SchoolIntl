@@ -9,15 +9,15 @@ import { CallIcon, EmailIcon, FacebookIcon, PinIcon } from "@/components/Icons";
 // YouTube is Strangeness Nuclear Physics, not this school, so not used.
 // Telegram/TikTok/Instagram: no verified school account found, not invented.
 const left = [
-  { title: "School", links: [["About","/about"],["Founder","/about#founder"],["Mission","/about#mission"],["Teachers","/about#teachers"],["News","/news"]] },
-  { title: "Programs", links: [["Kindergarten","/academics#kindergarten"],["Primary 1-6","/academics#primary"],["Secondary 7-12","/academics#secondary"],["English + Computer","/academics#english"],["Library","/library"],["Shop","/shop"]] },
+  { title: "School", links: [["About","/about-snp"],["Founder","/about-snp#founder"],["Mission","/about-snp#mission"],["Teachers","/about-snp#teachers"]] },
+  { title: "Programs", links: [["Primary 1-6","/academics-snp#primary"],["Secondary 7-12","/academics-snp#secondary"],["English + Computer","/academics-snp#english"],["Library","/library-snp"],["Shop","/shop-snp"]] },
 ] as const;
 // Footer consistency rule 2026-12-31: never add new columns or links
 // like Important Links unless the owner prompts that exact column/link.
 // Keep School, Programs, center panel, Admissions, Connect With Us only.
 // Policy and Privacy stay in the copyright line only.
 const right = [
-  { title: "Admissions", links: [["Enroll","/admissions#enroll"],["Documents","/admissions#requirements"],["Fees","/admissions#fees"],["Forms","/admissions#forms"],["Tour","/book-tour"],["Campus","/campus-view"]] },
+  { title: "Admissions", links: [["Enroll","/admissions-snp#enroll"],["Documents","/admissions-snp#requirements"],["Fees","/admissions-snp#fees"],["Forms","/admissions-snp#forms"],["Tour","/book-tour-snp"],["Campus","/campus-snp"]] },
 ] as const;
 
 export function Footer() {
@@ -26,11 +26,11 @@ export function Footer() {
       <div className="footer-v2-grid">
         {left.map(c => (
           <nav key={c.title} aria-label={c.title}><h3 className="footer-heading">{c.title}</h3>
-            {c.links.map(([l,h]) => <Link key={l} href={h}>{l}</Link>)}
+            {c.links.map(([l,h]) => <Link prefetch={false} key={l} href={h}>{l}</Link>)}
           </nav>
         ))}
         <div className="footer-center-panel">
-          <Image quality={75} src={site.logo} alt="SNP logo" width={72} height={72} sizes="72px" loading="lazy" />
+          <Image quality={75} src={site.logo} alt="SNP International School logo" width={72} height={72} sizes="72px" loading="lazy" />
           <strong>SNP</strong>
           <span>International School · Cambodia</span>
           <small className="brand-since">SINCE 2013</small>
@@ -45,7 +45,7 @@ export function Footer() {
         </div>
         {right.map(c => (
           <nav key={c.title} aria-label={c.title}><h3 className="footer-heading">{c.title}</h3>
-            {c.links.map(([l,h]) => <Link key={l} href={h}>{l}</Link>)}
+            {c.links.map(([l,h]) => <Link prefetch={false} key={l} href={h}>{l}</Link>)}
           </nav>
         ))}
         <div className="footer-connect">
@@ -66,7 +66,7 @@ export function Footer() {
       </div>
       <div className="footer-copy">
         <span>© 2026 SNP International School</span>
-        <span><Link href="/policy">Policy</Link> · <Link href="/privacy">Privacy</Link></span>
+        <span><Link prefetch={false} href="/policy-snp">Policy</Link> · <Link prefetch={false} href="/privacy-snp">Privacy</Link></span>
         <span>Prasat Bakong · Siem Reap · Cambodia</span>
       </div>
     </footer>

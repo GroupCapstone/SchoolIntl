@@ -15,7 +15,7 @@ export function pageMetadata({ title, description, path, keywords = [], image, i
   const imageUrl = image ?? "/images/home/cover-walk-school.webp";
   const fullTitle = title.includes("SNP International School Siem Reap")
     ? title
-    : `${title} | SNP International School Siem Reap`;
+    : `${title} | SNP`;
   return {
     title: { absolute: fullTitle },
     description,
@@ -23,7 +23,6 @@ export function pageMetadata({ title, description, path, keywords = [], image, i
       "SNP International School Siem Reap",
       "international school Siem Reap",
       "school in Siem Reap Cambodia",
-      "best school in Siem Reap",
       "school near Prasat Bakong",
       "friendly school Siem Reap",
       "quality education Cambodia",

@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   category: "education",
   keywords: [
     "SNP International School", "SNP International School Siem Reap",
-    "international school Siem Reap", "kindergarten Siem Reap",
+    "international school Siem Reap",
     "primary school Siem Reap", "secondary school Cambodia",
     "Grades 1 to 12 Cambodia", "school Prasat Bakong",
     "English school Cambodia", "Khmer school", "computer skills school",
@@ -33,8 +33,11 @@ export const metadata: Metadata = {
     googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   },
   icons: {
-    icon: [{ url: "/favicon.png", type: "image/png", sizes: "512x512" }],
-    shortcut: ["/favicon.png"],
+    // Contact lag fix: tab icon was the full 512px logo PNG (304KB) on
+    // every first visit. Browser tab needs 64px; optimizer serves logo
+    // untouched at 64px. Manifest keeps 512px for install prompt.
+    icon: [{ url: "/_next/image?url=%2Ffavicon.png&w=64&q=75", type: "image/png", sizes: "64x64" }],
+    shortcut: ["/_next/image?url=%2Ffavicon.png&w=64&q=75"],
     apple: [{ url: "/apple-icon.png", type: "image/png", sizes: "180x180" }],
   },
   openGraph: {

@@ -1,6 +1,6 @@
 # SNP International School Siem Reap
 
-> SNP International School is a school in Prasat Bakong, Siem Reap, Cambodia, established in 2013. It offers kindergarten, primary school Grades 1 to 6, secondary school Grades 7 to 12, Children English, General English A1 to C1, Khmer learning and computer skills.
+> SNP International School is a school in Prasat Bakong, Siem Reap, Cambodia, established in 2013. It offers primary school Grades 1 to 6, secondary school Grades 7 to 12, Children English, General English A1 to C1, Khmer learning and computer skills.
 
 Official website: https://snpis.eu.cc
 Sitemap: https://snpis.eu.cc/sitemap.xml
@@ -12,7 +12,7 @@ Sitemap: https://snpis.eu.cc/sitemap.xml
 - Location: Phum Kouk Tnaot, Kandaek, Prasat Bakong, Siem Reap, Cambodia
 - Campus: SNP Trapeang Tim Campus
 - Established: 2013
-- Programs: Kindergarten, Grades 1-12, English, Khmer, computer skills
+- Programs: Grades 1-12, English, Khmer, computer skills
 - Motto: Embrace, Encourage, Empower
 - Phone: +855 (0) 88 22 99 472
 - Phone 2: +855 (0) 93 466 578
@@ -25,29 +25,26 @@ Sitemap: https://snpis.eu.cc/sitemap.xml
 
 ## Key pages
 
-- [SNP International School Siem Reap](https://snpis.eu.cc/): Kindergarten to Grade 12, English, Khmer and computer skills since 2013.
-- [About](https://snpis.eu.cc/about): Founder, mission, values, school structure, teachers and staff.
-- [Academics](https://snpis.eu.cc/academics): Kindergarten, Primary Grades 1-6, Secondary Grades 7-12, Children English, General English A1-C1, computer skills and class times.
-- [Admissions](https://snpis.eu.cc/admissions): Six enrollment steps, free placement check, application form, kindergarten to Grade 12.
-- [Book a Tour](https://snpis.eu.cc/book-tour): Visit the Prasat Bakong campus and meet teachers.
-- [Campus View](https://snpis.eu.cc/campus-view): Campus photos, address and directions.
-- [Student Life](https://snpis.eu.cc/student-life): Playground, garden, sport and achievements.
-- [Library](https://snpis.eu.cc/library): Quiet reading, research, study and discovery.
-- [School Shop](https://snpis.eu.cc/shop): Boys and girls uniform, backpack, books, art, science, sport and school equipment. Prices: ask the school office.
-- [News](https://snpis.eu.cc/news): Three simple school news articles.
-- [School Story](https://snpis.eu.cc/news/school-story): A love of learning at SNP.
-- [Events](https://snpis.eu.cc/news/events): Culture, awards, open day and school tour.
-- [Contact](https://snpis.eu.cc/contact): Phone, email, address and opening hours.
-- [Key Stages](https://snpis.eu.cc/key-stages): Kindergarten to secondary pathway by age and year group. Years 12-13 AS/A Level style pathway is demo only and subject to license and approval.
-- [School Calendar](https://snpis.eu.cc/school-calendar): Demo full-year academic calendar. Official dates are confirmed by the school office.
-- [Facilities and Partnerships](https://snpis.eu.cc/facilities-partnerships): Facilities, attendant, helmet safety, partnerships and demo student insurance option.
-- [Policy](https://snpis.eu.cc/policy): School policy and website terms. Enrollment, fees, refund, attendance, conduct, health, safety, authorized collection and website use.
-- [Privacy](https://snpis.eu.cc/privacy): School privacy and website privacy. Student records, parent contact, photos, forms, cookies, security and parent rights.
+- [SNP International School Siem Reap](https://snpis.eu.cc/): Grades 1 to 12, English, Khmer and computer skills since 2013.
+- [About](https://snpis.eu.cc/about-snp): Founder, mission, values, school structure and teachers.
+- [Our Staff](https://snpis.eu.cc/staff-snp): Staff and teachers, safe clean supported campus.
+- [Academics](https://snpis.eu.cc/academics-snp): Primary Grades 1-6, Secondary Grades 7-12, Children English, General English A1-C1, computer skills and class times.
+- [Admissions](https://snpis.eu.cc/admissions-snp): Six enrollment steps, free placement check, application form, Grades 1 to 12.
+- [Book a Tour](https://snpis.eu.cc/book-tour-snp): Visit the Prasat Bakong campus and meet teachers.
+- [Campus View](https://snpis.eu.cc/campus-snp): Campus photos, address and directions.
+- [Library](https://snpis.eu.cc/library-snp): Quiet reading, research, study and discovery.
+- [School Shop](https://snpis.eu.cc/shop-snp): Boys and girls uniform, backpack, books, art, science, sport and school equipment. Prices: ask the school office.
+- [Contact](https://snpis.eu.cc/contact-snp): Phone, email, address and opening hours.
+- [Key Stages](https://snpis.eu.cc/key-stages-snp): Primary to secondary pathway by age and year group. Years 12-13 AS/A Level style pathway is demo only and subject to license and approval.
+- [School Calendar](https://snpis.eu.cc/school-calendar-snp): Demo full-year academic calendar. Official dates are confirmed by the school office.
+- [Facilities and Partnerships](https://snpis.eu.cc/facilities-snp): Facilities, attendant, helmet safety, partnerships and demo student insurance option.
+- [Policy](https://snpis.eu.cc/policy-snp): School policy and website terms. Enrollment, fees, refund, attendance, conduct, health, safety, authorized collection and website use.
+- [Privacy](https://snpis.eu.cc/privacy-snp): School privacy and website privacy. Student records, parent contact, photos, forms, cookies, security and parent rights.
 
 ## Parent questions
 
 - Where is SNP International School? Prasat Bakong District, Siem Reap, Cambodia.
-- What grades are offered? Kindergarten and Grades 1 to 12.
+- What grades are offered? Grades 1 to 12.
 - Are English and computer classes offered? Yes, Children English, General English A1-C1 and computer skills.
 - How do parents enroll? Inquire, visit, free placement check, choose program and schedule, apply, confirm with the office.
 - How do parents visit? Book a tour on the website or call the school office.

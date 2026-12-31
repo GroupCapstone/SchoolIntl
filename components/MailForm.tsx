@@ -61,7 +61,7 @@ export function TextField({ label, name, type = "text", required = false }: { la
   return (
     <label>
       {label}
-      <input name={name} type={type} required={required} placeholder={label} autoComplete={type === "tel" ? "tel" : "name"} />
+      <input name={name} type={type} required={required} placeholder={label} autoComplete={type === "tel" ? "tel" : type === "number" ? "off" : "name"} inputMode={type === "tel" ? "tel" : type === "number" ? "numeric" : undefined} />
     </label>
   );
 }

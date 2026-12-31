@@ -4,8 +4,8 @@ import Image from "next/image";
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-import { navLinks, quickLinks, routes, site } from "@/data/site";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { navLinks, quickLinks, site } from "@/data/site";
 import { QuickIcon } from "./Icons";
 
 export function Header() {
@@ -20,6 +20,12 @@ export function Header() {
     setHidden(false);
   }
   const lastY = useRef(0);
+  const hiddenRef = useRef(false);
+  const applyHidden = useCallback((value: boolean) => {
+    if (hiddenRef.current === value) return;
+    hiddenRef.current = value;
+    setHidden(value);
+  }, []);
   const accumulated = useRef(0);
   const navInnerRef = useRef<HTMLDivElement>(null);
 
@@ -37,7 +43,7 @@ export function Header() {
         // after a fast scroll back up, with a white gap under the nav.
         if (y < 140) {
           accumulated.current = 0;
-          setHidden(false);
+          applyHidden(false);
         } else {
           // Accumulate distance so slow scrolling also toggles, while
           // tiny jitter never does. Direction change resets the count.
@@ -45,10 +51,10 @@ export function Header() {
           accumulated.current += delta;
           if (accumulated.current > 24) {
             accumulated.current = 0;
-            setHidden(true);
+            applyHidden(true);
           } else if (accumulated.current < -24) {
             accumulated.current = 0;
-            setHidden(false);
+            applyHidden(false);
           }
         }
         ticking = false;
@@ -57,7 +63,7 @@ export function Header() {
     lastY.current = window.scrollY;
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [applyHidden]);
 
   // Tap outside the navigation, or Escape, closes the dropdown.
   useEffect(() => {
@@ -76,20 +82,9 @@ export function Header() {
     };
   }, [openMenu]);
 
-  // Prefetch every page when the browser is idle, so a menu tap is instant.
-  useEffect(() => {
-    const prefetchAll = () => {
-      for (const route of routes) {
-        if (route !== pathname) router.prefetch(route);
-      }
-    };
-    const idle = window.requestIdleCallback?.(prefetchAll, { timeout: 1500 });
-    const timer = idle === undefined ? window.setTimeout(prefetchAll, 300) : undefined;
-    return () => {
-      if (idle !== undefined) window.cancelIdleCallback?.(idle);
-      if (timer !== undefined) window.clearTimeout(timer);
-    };
-  }, [pathname, router]);
+  // Mobile scroll-lag fix: no prefetch-all. It fired 52 RSC requests
+  // on load, competing with scrolling on phones. Hover/touch/focus
+  // prefetch below still makes a menu tap instant.
 
   // New page starts at the top instantly: no slide, no bottom-to-top scroll.
   useEffect(() => {
@@ -114,21 +109,27 @@ export function Header() {
     }
   }, [pathname]);
 
+  // Mouse hover / keyboard focus only. Touch pointerenter and touchstart
+  // also fire when a finger lands to scroll, and prefetching then competes
+  // with the scroll on phones. Tap navigation still loads normally.
   const warm = (href: string) => () => router.prefetch(href);
+  const warmHover = (href: string) => (event: { pointerType: string }) => {
+    if (event.pointerType === "mouse") router.prefetch(href);
+  };
 
   return (
     <header className={hidden ? "site-header header-hidden" : "site-header"}>
       <div className="header-top">
         <div className="quick-links quick-links-left">
           {quickLinks.filter((link) => link.side === "left").map((link) => (
-            <Link key={link.label} href={link.href} prefetch scroll aria-label={link.ariaLabel} onPointerEnter={warm(link.href)} onTouchStart={warm(link.href)} onFocus={warm(link.href)} className={"hideOnPhone" in link && link.hideOnPhone ? "hide-phone" : undefined}>
+            <Link key={link.label} href={link.href} prefetch={false} scroll aria-label={link.ariaLabel} onPointerEnter={warmHover(link.href)} onFocus={warm(link.href)} className={"hideOnPhone" in link && link.hideOnPhone ? "hide-phone" : undefined}>
               <QuickIcon name={link.icon} />
               <span>{link.label}</span>
             </Link>
           ))}
         </div>
 
-        <Link className="brand" href="/" prefetch scroll aria-label="SNP International School home" onPointerEnter={warm("/")} onTouchStart={warm("/")}>
+        <Link className="brand" href="/" prefetch={false} scroll aria-label="SNP International School home" onPointerEnter={warmHover("/")}>
           <Image quality={75} src={site.logo} alt="SNP International School logo" width={54} height={54} sizes="54px" priority fetchPriority="low" />
           <span className="brand-text">
             <strong>SNP</strong>
@@ -139,7 +140,7 @@ export function Header() {
 
         <div className="quick-links quick-links-right">
           {quickLinks.filter((link) => link.side === "right").map((link) => (
-            <Link key={link.label} href={link.href} prefetch scroll aria-label={link.ariaLabel} onPointerEnter={warm(link.href)} onTouchStart={warm(link.href)} onFocus={warm(link.href)} className={"hideOnPhone" in link && link.hideOnPhone ? "hide-phone" : undefined}>
+            <Link key={link.label} href={link.href} prefetch={false} scroll aria-label={link.ariaLabel} onPointerEnter={warmHover(link.href)} onFocus={warm(link.href)} className={"hideOnPhone" in link && link.hideOnPhone ? "hide-phone" : undefined}>
               <QuickIcon name={link.icon} />
               <span>{link.label}</span>
             </Link>
@@ -156,16 +157,25 @@ export function Header() {
               <div
                 key={link.label}
                 className={open ? "nav-item open" : "nav-item"}
-                onMouseEnter={() => setOpenMenu(link.children ? link.label : null)}
-                onMouseLeave={() => setOpenMenu(null)}
+                onMouseEnter={() => {
+                  // Touch tap also fires mouseenter before click: it opened
+                  // the menu, then the caret click toggled it shut, so the
+                  // mobile dropdown never stayed open. Hover-open only for
+                  // a real mouse; touch uses the caret click.
+                  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+                    setOpenMenu(link.children ? link.label : null);
+                  }
+                }}
+                onMouseLeave={() => {
+                  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) setOpenMenu(null);
+                }}
               >
                 <span className="nav-title">
                   <Link
                     href={link.href}
-                    prefetch
+                    prefetch={false}
                     scroll
-                    onPointerEnter={warm(link.href)}
-                    onTouchStart={warm(link.href)}
+                    onPointerEnter={warmHover(link.href)}
                     onFocus={() => { warm(link.href)(); setOpenMenu(link.children ? link.label : null); }}
                     onClick={() => setOpenMenu(null)}
                     aria-current={pathname === link.href ? "page" : undefined}
@@ -191,10 +201,10 @@ export function Header() {
                       <Link
                         key={child.label}
                         href={child.href}
-                        prefetch
+                        prefetch={false}
                         scroll={!child.href.includes("#")}
                         role="menuitem"
-                        onPointerEnter={warm(child.href.split("#")[0])}
+                        onPointerEnter={warmHover(child.href.split("#")[0])}
                         onFocus={warm(child.href.split("#")[0])}
                         onClick={() => setOpenMenu(null)}
                       >
