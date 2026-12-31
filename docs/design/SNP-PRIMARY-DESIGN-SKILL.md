@@ -314,3 +314,9 @@ Owner direction 2026-12-31: store the skill, the plan, and standby mode in this 
 - Docs branch delete admin blocker: owner confirmed delete **docs** keep **main**, default branch still **docs**, set-default and delete API 403, owner Settings Branches default **docs to main** then delete **docs**.
 - GSC blocked 2026-12-31: sign-in failed, sitemap not submitted, owner Secure Vault password update or personal sign-in, then retry. Never ask for a password in chat.
 - Next order: 1 GSC setup, 2 docs branch delete owner admin step, 3 GBP claim later existing listing only, 4 Ahrefs, reviews, citations, PageSpeed retest, AI search.
+
+## Footer consistency and branch rule, owner correction 2026-12-31
+
+- Footer keep consistency. Never add new columns or links like Important Links unless owner prompts that exact column/link. Keep School, Programs, center panel, Admissions, Connect With Us only. Policy and Privacy copyright line only.
+- Connect With Us icons Leaf Soft outline no fill glyph only on Deep, hover white, focus Sky.
+- Merge all useful data to main, main default active, delete docs only after no lost data check, push main only.

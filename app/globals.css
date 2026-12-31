@@ -2372,3 +2372,14 @@ body { padding-top: var(--header-h); }
 .nav-dropdown small, .select-button small, .select-panel small { color:#4A5750; }
 a:focus-visible, button:focus-visible { outline:3px solid #0284C7; outline-offset:3px; }
 @media (prefers-reduced-motion:reduce) { .hero-slide { transition:none; } }
+
+/* Footer consistency fix 2026-12-31: Important Links column removed.
+   Keep School, Programs, center, Admissions, Connect With Us only.
+   Never add new footer columns/links unless owner prompts exact item.
+   Connect icons Leaf Soft outline no fill glyph only on Deep, hover white. */
+.footer-v2-grid{grid-template-columns:0.85fr 1fr 1.55fr 0.95fr 1.15fr}
+@media (max-width:1100px){.footer-v2-grid{grid-template-columns:1fr 1fr 1.5fr 1fr}.footer-connect{grid-column:1/-1;padding-top:0}}
+.footer-v2 .footer-connect .footer-socials a,.footer-v2 .footer-connect .footer-socials svg,.footer-v2 .footer-connect .footer-contact-line svg{color:#E3F4E8!important;fill:none!important;stroke:currentColor;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+.footer-v2 .footer-connect .footer-socials svg *,.footer-v2 .footer-connect .footer-contact-line svg *{fill:none!important}
+@media (hover:hover){.footer-v2 .footer-connect .footer-socials a:hover,.footer-v2 .footer-connect .footer-socials a:hover svg,.footer-v2 .footer-connect a.footer-contact-line:hover svg{color:#FFFFFF!important;background:transparent!important}}
+.footer-v2 .footer-connect .footer-socials a:focus-visible,.footer-v2 .footer-connect a.footer-contact-line:focus-visible{outline:3px solid #0284C7;outline-offset:3px}

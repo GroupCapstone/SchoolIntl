@@ -13,9 +13,12 @@ const left = [
   { title: "School", links: [["About","/about"],["Founder","/about#founder"],["Mission","/about#mission"],["Teachers","/about#teachers"],["News","/news"]] },
   { title: "Programs", links: [["Kindergarten","/academics#kindergarten"],["Primary 1-6","/academics#primary"],["Secondary 7-12","/academics#secondary"],["English + Computer","/academics#english"],["Library","/library"],["Shop","/shop"]] },
 ] as const;
+// Footer consistency rule 2026-12-31: never add new columns or links
+// like Important Links unless the owner prompts that exact column/link.
+// Keep School, Programs, center panel, Admissions, Connect With Us only.
+// Policy and Privacy stay in the copyright line only.
 const right = [
   { title: "Admissions", links: [["Enroll","/admissions#enroll"],["Documents","/admissions#requirements"],["Fees","/admissions#fees"],["Forms","/admissions#forms"],["Tour","/book-tour"],["Campus","/campus-view"]] },
-  { title: "Important Links", links: [["Policy","/policy"],["Privacy","/privacy"],["Calendar","/school-calendar"],["Key Stages","/key-stages"],["Contact","/contact"]] },
 ] as const;
 
 export function Footer() {

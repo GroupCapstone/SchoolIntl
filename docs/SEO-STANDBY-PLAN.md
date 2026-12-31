@@ -89,3 +89,9 @@ Not applicable, do not do: parasite/Reddit execution, e-commerce/Amazon, expired
 - Logo untouchable, 12 color tokens only, connected inner groups, icons outline glyph only no fill, no shape/color/round behind icons.
 - No secrets, tokens, passwords, raw production records, or machine paths in repo files. Skill local paths above are owner-machine references only, no values.
 - Push means GitHub only, Vercel auto-deploys. Never deploy directly to Vercel.
+
+## Footer consistency and branch rule, owner correction 2026-12-31
+
+- Footer keep consistency. Never add new columns or links like **Important Links** unless owner prompts that exact column/link. Removed added Important Links column. Keep School, Programs, center panel, Admissions, Connect With Us only. Policy and Privacy copyright line only.
+- Connect With Us icons: Leaf Soft #E3F4E8 outline, no fill, glyph only, transparent, no shape/color/round behind, hover white, focus Sky, on Deep Green footer.
+- Branch: merge all useful data to **main**, set **main** default active, delete **docs** only after no lost data check. Push **main** only.
