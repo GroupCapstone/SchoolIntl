@@ -23,6 +23,8 @@ const priorities: Record<string, number> = {
   "/news/reading-outreach": 0.6,
   "/news/school-story": 0.6,
   "/news/events": 0.65,
+  "/kindergarten-siem-reap": 0.9, "/primary-school-siem-reap": 0.9, "/secondary-school-siem-reap": 0.9,
+  "/english-classes-siem-reap": 0.9, "/computer-classes-siem-reap": 0.85,
 };
 
 const images: Record<string, string> = {
@@ -47,6 +49,11 @@ const images: Record<string, string> = {
   "/news/reading-outreach": "/images/news/news-reading-outreach.webp",
   "/news/school-story": "/images/news/news-reading-outreach.webp",
   "/news/events": "/images/news/news-academic-year.webp",
+  "/kindergarten-siem-reap": "/images/academics/academics-children.webp",
+  "/primary-school-siem-reap": "/images/academics/academics-children.webp",
+  "/secondary-school-siem-reap": "/images/academics/academics-secondary.webp",
+  "/english-classes-siem-reap": "/images/campus/campus-welcome.webp",
+  "/computer-classes-siem-reap": "/images/news/news-computer-lab.webp",
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -56,6 +63,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified,
     changeFrequency: route === "/" || route === "/news" ? "weekly" : "monthly",
     priority: priorities[route] ?? 0.7,
-    images: [`${site.url}${images[route]}`],
+    images: images[route] ? [`${site.url}${images[route]}`] : [],
   }));
 }

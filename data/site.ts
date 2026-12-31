@@ -52,11 +52,11 @@ export const navLinks: readonly NavLink[] = [
   {
     label: "Academics", href: "/academics",
     children: [
-      { label: "Kindergarten", href: "/academics#kindergarten", text: "Play, language and confidence" },
-      { label: "Primary · Grades 1-6", href: "/academics#primary", text: "English, Khmer and strong basics" },
-      { label: "Secondary · Grades 7-12", href: "/academics#secondary", text: "Knowledge, skills and future ready" },
-      { label: "English Program", href: "/academics#english", text: "Children and General English A1-C1" },
-      { label: "Computer Skills", href: "/academics#computer", text: "Typing, Office, coding and safety" },
+      { label: "Kindergarten", href: "/kindergarten-siem-reap", text: "Play, language and confidence" },
+      { label: "Primary · Grades 1-6", href: "/primary-school-siem-reap", text: "English, Khmer and strong basics" },
+      { label: "Secondary · Grades 7-12", href: "/secondary-school-siem-reap", text: "Knowledge, skills and future ready" },
+      { label: "English Program", href: "/english-classes-siem-reap", text: "Children and General English A1-C1" },
+      { label: "Computer Skills", href: "/computer-classes-siem-reap", text: "Typing, Office, coding and safety" },
       { label: "Class Times", href: "/academics#class-times", text: "Morning, afternoon, evening, weekend" },
       { label: "Key Stages", href: "/key-stages", text: "Age, year group and curriculum pathway" },
       { label: "School Calendar", href: "/school-calendar", text: "Demo full-year academic calendar" },
@@ -111,4 +111,6 @@ export const routes = [
   "/policy", "/privacy", "/school-calendar", "/key-stages", "/facilities-partnerships",
   "/news/academic-year-2026", "/news/computer-stem-learning-lab", "/news/reading-outreach",
   "/news/school-story", "/news/events",
+  "/kindergarten-siem-reap", "/primary-school-siem-reap", "/secondary-school-siem-reap",
+  "/english-classes-siem-reap", "/computer-classes-siem-reap",
 ] as const;

@@ -39,11 +39,11 @@ export default function AcademicsPage() {
         <table>
           <thead><tr><th scope="col">Program</th><th scope="col">Ages / Grades</th><th scope="col">Focus</th><th scope="col">Next step</th></tr></thead>
           <tbody>
-            <tr><td>Kindergarten</td><td>Early years</td><td>Play, language, confidence</td><td><Link href="/admissions">Kindergarten admissions in Siem Reap</Link></td></tr>
-            <tr><td>Primary School</td><td>Grades 1-6</td><td>English, Khmer, strong basics</td><td><Link href="/book-tour">Book a primary school tour</Link></td></tr>
-            <tr><td>Secondary School</td><td>Grades 7-12</td><td>Knowledge, skills, future ready</td><td><Link href="/contact">Ask about secondary school places</Link></td></tr>
-            <tr><td>English Program</td><td>Children and General A1-C1</td><td>Speaking, reading, writing</td><td><Link href="/admissions#inquire">Free English placement check</Link></td></tr>
-            <tr><td>Computer Skills</td><td>Age 10+</td><td>Typing, Office, coding, safety</td><td><Link href="/library">Visit our school library</Link></td></tr>
+            <tr><td>Kindergarten</td><td>Early years</td><td>Play, language, confidence</td><td><Link href="/kindergarten-siem-reap">Kindergarten in Siem Reap</Link></td></tr>
+            <tr><td>Primary School</td><td>Grades 1-6</td><td>English, Khmer, strong basics</td><td><Link href="/primary-school-siem-reap">Primary school in Siem Reap</Link></td></tr>
+            <tr><td>Secondary School</td><td>Grades 7-12</td><td>Knowledge, skills, future ready</td><td><Link href="/secondary-school-siem-reap">Secondary school in Siem Reap</Link></td></tr>
+            <tr><td>English Program</td><td>Children and General A1-C1</td><td>Speaking, reading, writing</td><td><Link href="/english-classes-siem-reap">English classes in Siem Reap</Link></td></tr>
+            <tr><td>Computer Skills</td><td>Age 10+</td><td>Typing, Office, coding, safety</td><td><Link href="/computer-classes-siem-reap">Computer classes in Siem Reap</Link></td></tr>
           </tbody>
         </table>
         <p className="lead">New to SNP? Read <Link href="/about">about our Siem Reap school</Link>, see <Link href="/student-life">student life on campus</Link>, check <Link href="/news">school news and events</Link>, or <Link href="/">return to the SNP homepage</Link>.</p>
