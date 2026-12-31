@@ -2198,3 +2198,17 @@ body { padding-top: var(--header-h); }
 @media (prefers-reduced-motion: reduce) {
   .card-media img { transition: none; }
 }
+
+/* All icons Primary Green #14663A 2026-12-31. Keyline glyph only, no background shape. */
+.quick-links svg,.top-actions svg,.header-actions svg,.main-nav .nav-caret,
+.footer-socials svg,.footer-contact svg,.contact-line svg,.tour-cta-icon svg,
+.card-actions svg,.explore-actions svg,.news-actions svg,.product-actions svg,
+.select-button svg,.mail-form svg,.icon,.icon svg,svg.icon{
+  color:#14663A!important;fill:currentColor;background:transparent!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important}
+.quick-links a,.top-actions a,.header-actions a,.footer-socials a{
+  background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+.footer-socials a,.footer-contact a{color:#14663A!important}
+.footer-socials a:hover,.quick-links a:hover,.top-actions a:hover{color:#0C3D23!important}
+.footer-socials a:hover svg,.quick-links a:hover svg{color:#0C3D23!important}
+.main-nav a.active .nav-caret,.main-nav .nav-item.open .nav-caret{color:#fff!important}
