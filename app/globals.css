@@ -2135,3 +2135,66 @@ body { padding-top: var(--header-h); }
 @media (max-width: 700px) {
   .tour-cta-icon { background: transparent; border-radius: 0; width: auto; height: auto; }
 }
+
+/* Option C Image-First Editorial 2026-12-31: small patch only.
+   Image first, card cover fold, connected inner, Ink title. */
+/* Active menu readable: Primary background, white text/chevron */
+.main-nav-inner > a.active,
+.main-nav-inner > .nav-item:has(> a.active),
+.main-nav-inner > .nav-item.open {
+  background: #14663A !important; color: #fff !important; border-radius: 9999px !important;
+}
+.main-nav-inner > a.active,
+.main-nav-inner .nav-item > a.active,
+.main-nav-inner > .nav-item.open > a,
+.main-nav-inner > a.active .nav-caret,
+.main-nav-inner .nav-item.open .nav-caret { color: #fff !important; }
+/* Title Ink, never royal blue (named headings only) */
+.welcome h2, .section-heading h2, .card h3, .explore-card strong,
+.trust-badge strong, .welcome-proof { color: #14201A; }
+.card p, .welcome .lead, .explore-card span { color: #4A5750; }
+/* Image-first: hero/welcome/uniform photo radius, no shadow */
+.hero-slide img { object-fit: cover; }
+.welcome-photo > img, .uniform figure img { border-radius: 28px; box-shadow: none; }
+/* Card cover fold: display only, no button/badge on cover */
+.card { border-radius: 28px; border: 1px solid #D5DDD8; box-shadow: none; overflow: hidden; }
+.card-media {
+  position: relative; height: 240px; margin: 8px 8px 0;
+  border-radius: 20px; overflow: hidden; border: 1px solid #D5DDD8;
+}
+.card-media img { width: 100%; height: 100%; object-fit: cover; border-radius: 20px; display: block; }
+.card-media::before {
+  content: ""; position: absolute; right: 0; bottom: 0; width: 38px; height: 38px;
+  background: #fff; clip-path: polygon(100% 0, 100% 100%, 0 100%); pointer-events: none; z-index: 2;
+}
+.card-media::after {
+  content: ""; position: absolute; right: 0; bottom: 0; width: 38px; height: 38px;
+  background: #E3F4E8; clip-path: polygon(0 100%, 100% 0, 0 0); pointer-events: none; z-index: 3;
+}
+.card-media .card-actions, .card-media button, .card-media .badge { display: none !important; }
+.card-body { padding: 24px; }
+.card h3 { font-size: 24px; line-height: 32px; }
+.card p { font-size: 16px; line-height: 26px; font-weight: 400; }
+/* Connected inner actions below cover / adjacent groups */
+.welcome-actions, .cta-band, .policy-actions, .hero-actions, .form-actions, .card-actions {
+  display: flex; flex-wrap: wrap; gap: 2px;
+}
+.welcome-actions > *, .cta-band > a, .policy-actions > a, .card-actions > * { border-radius: 8px; }
+.welcome-actions > :first-child, .cta-band > a:first-child,
+.policy-actions > a:first-child, .card-actions > :first-child { border-radius: 9999px 8px 8px 9999px; }
+.welcome-actions > :last-child, .cta-band > a:last-child,
+.policy-actions > a:last-child, .card-actions > :last-child { border-radius: 8px 9999px 9999px 8px; }
+/* Mobile type: H1 32/38, body 16/26 */
+@media (max-width: 700px) {
+  body { font-size: 16px; line-height: 26px; }
+  h1, .welcome h2, .section-heading h2, .uniform h2, .quality h2 {
+    font-size: 32px !important; line-height: 38px !important;
+  }
+  .welcome .lead, .uniform p, .quality-lead { font-size: 16px; line-height: 26px; font-weight: 400; }
+  .card-media { height: 220px; }
+  .card-media::before, .card-media::after { width: 32px; height: 32px; }
+  .main-nav-inner > a, .main-nav-inner > .nav-item { height: 40px; min-height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-media img { transition: none; }
+}
