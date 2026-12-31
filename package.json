@@ -9,7 +9,9 @@
     "@types/node": "^24.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
-    "typescript": "^5.9.0"
+    "oxfmt": "^0.85.0",
+    "oxlint": "^1.100.0",
+    "typescript": "^7.1.2"
   },
   "engines": {
     "node": ">=22"
@@ -18,9 +20,14 @@
   "private": true,
   "scripts": {
     "build": "next build",
+    "check": "npm run lint && npm run typecheck",
     "dev": "next dev",
+    "lint": "oxlint app components lib data next.config.ts",
+    "lint:fix": "oxlint --fix app components lib data next.config.ts",
     "start": "next start",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "format": "oxfmt app components lib data next.config.ts",
+    "format:check": "oxfmt --check app components lib data next.config.ts"
   },
   "version": "1.0.0"
 }

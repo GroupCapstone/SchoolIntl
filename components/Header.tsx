@@ -13,6 +13,12 @@ export function Header() {
   const router = useRouter();
   const [hidden, setHidden] = useState(false);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const [lastPathname, setLastPathname] = useState(pathname);
+  if (pathname !== lastPathname) {
+    setLastPathname(pathname);
+    setOpenMenu(null);
+    setHidden(false);
+  }
   const lastY = useRef(0);
   const accumulated = useRef(0);
   const navInnerRef = useRef<HTMLDivElement>(null);
@@ -87,11 +93,9 @@ export function Header() {
 
   // New page starts at the top instantly: no slide, no bottom-to-top scroll.
   useEffect(() => {
-    setOpenMenu(null);
-    setHidden(false);
     lastY.current = 0;
     accumulated.current = 0;
-    if (!window.location.hash) {
+    if (pathname && !window.location.hash) {
       window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
     }
     // On phone the menu row scrolls sideways. Bring the active title
@@ -143,7 +147,7 @@ export function Header() {
         </div>
       </div>
 
-      <nav className="main-nav" aria-label="Main navigation" onMouseLeave={() => setOpenMenu(null)}>
+      <nav className="main-nav" aria-label="Main navigation">
         <div className="main-nav-inner" ref={navInnerRef}>
           {navLinks.map((link) => {
             const active = pathname === link.href || link.children?.some((child) => child.href.split("#")[0] === pathname && pathname !== "/");
@@ -153,6 +157,7 @@ export function Header() {
                 key={link.label}
                 className={open ? "nav-item open" : "nav-item"}
                 onMouseEnter={() => setOpenMenu(link.children ? link.label : null)}
+                onMouseLeave={() => setOpenMenu(null)}
               >
                 <span className="nav-title">
                   <Link
@@ -187,7 +192,7 @@ export function Header() {
                         key={child.label}
                         href={child.href}
                         prefetch
-                        scroll={child.href.includes("#") ? false : true}
+                        scroll={!child.href.includes("#")}
                         role="menuitem"
                         onPointerEnter={warm(child.href.split("#")[0])}
                         onFocus={warm(child.href.split("#")[0])}

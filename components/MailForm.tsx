@@ -50,8 +50,8 @@ export function MailForm({
       <button type="submit" className="button button-green" disabled={status === "sending"}>
         {status === "sending" ? "Sending..." : submitLabel}
       </button>
-      {status === "sent" ? <p className="form-status" role="status">Sent. Our office will contact you.</p> : null}
-      {status === "error" ? <p className="form-status" role="status">Your email app will open instead.</p> : null}
+      {status === "sent" ? <output className="form-status">Sent. Our office will contact you.</output> : null}
+      {status === "error" ? <output className="form-status">Your email app will open instead.</output> : null}
       <p className="form-note">{note}</p>
     </form>
   );
@@ -95,7 +95,7 @@ export function SelectField({ label, name, options }: { label: string; name: str
       <button
         type="button"
         className={`select-button${open ? " open" : ""}`}
-        aria-haspopup="listbox"
+        aria-haspopup="true"
         aria-expanded={open}
         aria-controls={listId}
         aria-labelledby={`${listId}-label`}
@@ -108,7 +108,7 @@ export function SelectField({ label, name, options }: { label: string; name: str
         <span className="select-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m5 9 7 7 7-7" /></svg></span>
       </button>
       {open ? (
-        <div className="select-panel" id={listId} role="listbox" aria-labelledby={`${listId}-label`}>
+        <div className="select-panel" id={listId} aria-labelledby={`${listId}-label`}>
           {groups.map((group) => (
             <div key={group}>
               <p className="select-group">{group}</p>
@@ -116,8 +116,7 @@ export function SelectField({ label, name, options }: { label: string; name: str
                 <button
                   key={option.value}
                   type="button"
-                  role="option"
-                  aria-selected={option.value === selected.value}
+aria-pressed={option.value === selected.value}
                   className={option.value === selected.value ? "on" : ""}
                   onClick={() => { setSelected(option); setOpen(false); }}
                 >
@@ -142,10 +141,10 @@ export function ProgramField({ options }: { options: ProgramOption[] }) {
 
 
 export function DateField({ label, name }: { label: string; name: string }) {
-  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const [today] = useState(() => { const date = new Date(); date.setHours(0, 0, 0, 0); return date; });
   const [open, setOpen] = useState(false);
   const [selected, setSelected] = useState<Date | null>(null);
-  const [view, setView] = useState(new Date(today.getFullYear(), today.getMonth(), 1));
+  const [view, setView] = useState(() => new Date(today.getFullYear(), today.getMonth(), 1));
   const rootRef = useRef<HTMLDivElement>(null);
   const listId = useId();
 
@@ -168,9 +167,9 @@ export function DateField({ label, name }: { label: string; name: string }) {
   const month = view.getMonth();
   const firstDay = new Date(year, month, 1).getDay();
   const daysInMonth = new Date(year, month + 1, 0).getDate();
-  const cells: (Date | null)[] = [
-    ...Array.from({ length: firstDay }, () => null),
-    ...Array.from({ length: daysInMonth }, (_, i) => new Date(year, month, i + 1)),
+  const cells: { key: string; day: Date | null }[] = [
+    ...["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"].slice(0, firstDay).map((weekday) => ({ key: `empty-${weekday}`, day: null })),
+    ...Array.from({ length: daysInMonth }, (_, i) => { const day = new Date(year, month, i + 1); return { key: day.toISOString(), day }; }),
   ];
   const monthName = view.toLocaleDateString("en-US", { month: "long", year: "numeric" });
   const value = selected
@@ -198,7 +197,7 @@ export function DateField({ label, name }: { label: string; name: string }) {
         <span className="select-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m5 9 7 7 7-7" /></svg></span>
       </button>
       {open ? (
-        <div className="calendar-panel" id={listId} role="dialog" aria-label={label}>
+        <dialog open className="calendar-panel" id={listId} aria-label={label}>
           <div className="calendar-head">
             <button type="button" aria-label="Previous month" disabled={!canPrev}
               onClick={() => setView(new Date(year, month - 1, 1))}>‹</button>
@@ -210,9 +209,9 @@ export function DateField({ label, name }: { label: string; name: string }) {
             {["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"].map((d) => <span key={d}>{d}</span>)}
           </div>
           <div className="calendar-days">
-            {cells.map((day, i) => day === null ? <span key={`empty-${i}`} /> : (
+            {cells.map(({ key, day }) => day === null ? <span key={key} /> : (
               <button
-                key={day.toISOString()}
+                key={key}
                 type="button"
                 disabled={day < today}
                 aria-pressed={selected?.getTime() === day.getTime()}
@@ -226,7 +225,7 @@ export function DateField({ label, name }: { label: string; name: string }) {
               </button>
             ))}
           </div>
-        </div>
+        </dialog>
       ) : null}
     </div>
   );

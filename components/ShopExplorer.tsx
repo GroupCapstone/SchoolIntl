@@ -85,12 +85,7 @@ export function ShopExplorer() {
             if (event.target === event.currentTarget) setSelected(null);
           }}
         >
-          <section
-            className="product-dialog"
-            role="dialog"
-            aria-modal="true"
-            aria-label={`${selected.name} detail`}
-          >
+          <dialog open className="product-dialog" aria-label={`${selected.name} detail`}>
             <button
               ref={closeRef}
               type="button"
@@ -138,7 +133,7 @@ export function ShopExplorer() {
                 Buy at School Office
               </a>
             </div>
-          </section>
+          </dialog>
         </div>
       ) : null}
     </div>
