@@ -276,7 +276,7 @@ Do not:
 - Do not use red for decoration, gold for normal buttons, or sky everywhere.
 - Do not use square normal buttons or shrink touch target below 48.
 - Do not add any element to the logo.
-- Do not push without owner command. Branch main is site/CI branch; docs default is stale.
+- Do not push without owner command. Branch main is default, only branch, site/CI branch; docs deleted 2026-12-31, do not recreate. Ruleset main protection: CI build required, no force push, no deletion.
 
 ## 12. Copy-paste primary prompt
 
@@ -311,12 +311,13 @@ Owner direction 2026-12-31: store the skill, the plan, and standby mode in this 
 - Exact NAP: SNP International School, Phum Kouk Tnaot, Kandaek, Prasat Bakong, Siem Reap, Cambodia, +855 88 22 99 472, snpisdirector@gmail.com, https://snpis.eu.cc, Facebook verified https://m.facebook.com/snpissiemreap/ only.
 - Done 2026-12-31: program pages **main 766106f2** CI green live 5 routes, Connect With Us footer icons **main 0920bf45** CI #62 green live, PageSpeed fix **main 49cefc26** CI green live, retest quota 429 no score invented.
 - PR3 closed without merging, no useful docs-only data lost, only docs-only `README.md` ordered removed.
-- Docs branch delete admin blocker: owner confirmed delete **docs** keep **main**, default branch still **docs**, set-default and delete API 403, owner Settings Branches default **docs to main** then delete **docs**.
+- Repo standard done 2026-12-31: default **docs to main**, **docs deleted**, **main only** branch verified. Ruleset **main protection** active, CI **build** required, deletions restricted, force pushes blocked. Description **School site**, website https://snpis.eu.cc, topics empty, no root README.
 - GSC blocked 2026-12-31: sign-in failed, sitemap not submitted, owner Secure Vault password update or personal sign-in, then retry. Never ask for a password in chat.
-- Next order: 1 GSC setup, 2 docs branch delete owner admin step, 3 GBP claim later existing listing only, 4 Ahrefs, reviews, citations, PageSpeed retest, AI search.
+- Footer consistency done **main c0ba4bb9** CI green live, Important Links removed count 0.
+- Next order: 1 GSC setup owner sign-in, 2 GBP claim later existing listing only, 3 Ahrefs, reviews, citations, PageSpeed retest, AI search.
 
 ## Footer consistency and branch rule, owner correction 2026-12-31
 
 - Footer keep consistency. Never add new columns or links like Important Links unless owner prompts that exact column/link. Keep School, Programs, center panel, Admissions, Connect With Us only. Policy and Privacy copyright line only.
 - Connect With Us icons Leaf Soft outline no fill glyph only on Deep, hover white, focus Sky.
-- Merge all useful data to main, main default active, delete docs only after no lost data check, push main only.
+- Main default active and only branch, docs deleted after no-lost-data check, push main only, never recreate docs.

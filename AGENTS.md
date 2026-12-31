@@ -1,6 +1,6 @@
 # SNP International School Website — Agent Rules
 
-> **GroupCapstone/SchoolIntl** (https://github.com/GroupCapstone/SchoolIntl), live https://snpis.eu.cc. Branch `main` is the site/CI branch; repo default `docs` is stale (older head, CI runs on `main` only).
+> **GroupCapstone/SchoolIntl** (https://github.com/GroupCapstone/SchoolIntl), live https://snpis.eu.cc. Branch `main` is the only branch, repo default, site/CI branch. `docs` branch deleted 2026-12-31 after no-lost-data check. Ruleset `main protection` active: CI `build` required before merge, deletions restricted, force pushes blocked.
 
 ## Read first, before any edit
 
@@ -123,7 +123,7 @@ Rules:
 
 ## Branch, push, CI, deploy
 
-- Branch: push to `main` (site/CI branch). Repo default `docs` is stale; do not push there unless owner names it.
+- Branch: push to `main` only. `main` is default and only branch; `docs` deleted, do not recreate it. Ruleset `main protection`: CI `build` required, no force push, no branch deletion.
 - Do not push unless owner commands it. Local commit first, screenshot, owner confirms, then push.
 - Push means GitHub only. Vercel auto-deploys https://snpis.eu.cc. Never deploy directly to Vercel.
 - On commanded push: one batch, name exact repo and branch, watch CI until green/successful, fix and re-watch if not green, send screenshot evidence, no estimated answer, report only verified pipeline/commit/jobs and live domain.

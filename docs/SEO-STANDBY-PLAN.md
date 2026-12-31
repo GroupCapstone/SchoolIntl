@@ -60,6 +60,8 @@ Not applicable, do not do: parasite/Reddit execution, e-commerce/Amazon, expired
 - Connect With Us footer icons done, pushed **main 0920bf45**, CI #62 run 52941462938 green, Vercel live https://snpis.eu.cc/contact verified. Icons Leaf Soft #E3F4E8 outline, no fill, glyph only on Deep #0C3D23, hover white, focus Sky #0284C7, all states.
 - PageSpeed fix done, pushed **main 49cefc26**, CI run 52942449954 green, Vercel live https://snpis.eu.cc 200 OK. Hero/logo smaller quality 75 max width 1600, cache immutable, HTTPS/CSP guard, touch target 48x48, heading order fixed. Retest blocked API quota 429, no new score invented. Binary hero/logo not recompressed in repo, unused CSS purge not done.
 - PR3 resolved closed without merging: https://github.com/GroupCapstone/SchoolIntl/pull/3 direction **main 49cefc26 to docs 90009c29**, conflict, 49 files. Comment added main is production, docs to delete, no useful docs-only data lost. Only docs-only file `README.md`, owner ordered removed. Main has 20 extra files, other docs files older superseded.
+- Footer consistency done, pushed **main c0ba4bb9**, CI run 52945718455 green, Vercel live https://snpis.eu.cc/contact verified Important Links count 0. Removed added Important Links column; keep School, Programs, center panel, Admissions, Connect With Us only. Never add new footer columns/links unless owner prompts exact item.
+- Repo standard done 2026-12-31: default branch changed **docs to main**, **docs branch deleted**, verified **main only** branch. Ruleset **main protection** active targeting default main, CI **build** required before merging, deletions restricted, force pushes blocked. Description **School site**, website https://snpis.eu.cc, topics empty, no root README.
 - GBP existing listing found, nothing submitted: name SNP International School, category International school correct, address plus code only, phone none, website none, reviews none, photos 10, Claim this business shown. Hours conflict: GBP closes 8:00 PM, website hours above.
 
 ## 5. GSC blocker, recorded 2026-12-31
@@ -74,18 +76,17 @@ Not applicable, do not do: parasite/Reddit execution, e-commerce/Amazon, expired
 ## 6. Next order, standby resume
 
 1. **GSC setup:** still blocked, see section 5. Owner sign-in first, then property, verification, sitemap submit, indexing. Sitemap now includes 5 program pages, resubmit after sign-in.
-2. **Docs branch delete, admin blocker:** owner confirmed delete **docs**, keep push **main**, no lost data checked, PR3 closed. Delete still blocked: repo default branch is **docs**, set-default-main and delete-docs API both returned 403, token lacks admin permission, GitHub MCP has no delete-branch/default-branch tool. Branches still **docs 90009c29**, **main 49cefc26** before this standby update. Exact owner step: https://github.com/GroupCapstone/SchoolIntl/settings then Branches, default **docs to main**, Update, then delete **docs** branch, verify only **main**.
-3. **GBP claim later:** do not claim now. Existing listing only, need owner Google account, correct hours, school levels for secondary categories, verification method unknown until claim flow. After claim fix name, category, address, phone, website, hours, description, photos, services, social.
-4. **Ahrefs:** account/export or free fallback. Competitors, clean referring domains, anchor text, keyword gap. Never invent volume or ranking.
-5. **Reviews:** after GBP claim only. QR at office/admissions, staff ask happy parents, mention service and city, no parent incentive, reply 100%, first 10 then steady.
-6. **Citations:** after GBP claim. Facebook NAP sync, Bing Places, Apple Maps, verified Cambodia/Siem Reap/education directories. Exact NAP, track URL, date, indexed.
-7. **PageSpeed retest later:** fix done at **main 49cefc26**, retest when API quota resets, compare mobile/desktop, LCP, CLS, accessibility, SEO. No score invented while quota 429.
-8. **AI search consensus:** real third-party mentions, verified YouTube/Facebook only, no paid listicle without budget approval.
+2. **GBP claim later:** do not claim now. Existing listing only, need owner Google account, correct hours, school levels for secondary categories, verification method unknown until claim flow. After claim fix name, category, address, phone, website, hours, description, photos, services, social.
+3. **Ahrefs:** account/export or free fallback. Competitors, clean referring domains, anchor text, keyword gap. Never invent volume or ranking.
+4. **Reviews:** after GBP claim only. QR at office/admissions, staff ask happy parents, mention service and city, no parent incentive, reply 100%, first 10 then steady.
+5. **Citations:** after GBP claim. Facebook NAP sync, Bing Places, Apple Maps, verified Cambodia/Siem Reap/education directories. Exact NAP, track URL, date, indexed.
+6. **PageSpeed retest later:** fix done at **main 49cefc26**, retest when API quota resets, compare mobile/desktop, LCP, CLS, accessibility, SEO. No score invented while quota 429.
+7. **AI search consensus:** real third-party mentions, verified YouTube/Facebook only, no paid listicle without budget approval.
 
 ## 7. Agent rules reminder
 
 - Read `docs/design/SNP-PRIMARY-DESIGN-SKILL.md`, then `AGENTS.md`, then this file, before any edit. Never edit first and read later.
-- Fetch/check latest remote **main** first. Owner also commits from his IDE. Never overwrite newer work. Repo default **docs** is stale; CI and site branch is **main**.
+- Fetch/check latest remote **main** first. Owner also commits from his IDE. Never overwrite newer work. **main** is default and only branch; **docs** deleted, do not recreate. Ruleset **main protection**: CI **build** required, no force push, no deletion.
 - Logo untouchable, 12 color tokens only, connected inner groups, icons outline glyph only no fill, no shape/color/round behind icons.
 - No secrets, tokens, passwords, raw production records, or machine paths in repo files. Skill local paths above are owner-machine references only, no values.
 - Push means GitHub only, Vercel auto-deploys. Never deploy directly to Vercel.
@@ -94,4 +95,4 @@ Not applicable, do not do: parasite/Reddit execution, e-commerce/Amazon, expired
 
 - Footer keep consistency. Never add new columns or links like **Important Links** unless owner prompts that exact column/link. Removed added Important Links column. Keep School, Programs, center panel, Admissions, Connect With Us only. Policy and Privacy copyright line only.
 - Connect With Us icons: Leaf Soft #E3F4E8 outline, no fill, glyph only, transparent, no shape/color/round behind, hover white, focus Sky, on Deep Green footer.
-- Branch: merge all useful data to **main**, set **main** default active, delete **docs** only after no lost data check. Push **main** only.
+- Branch: **main** default active and only branch, **docs** deleted after no-lost-data check. Push **main** only, never recreate **docs**.
