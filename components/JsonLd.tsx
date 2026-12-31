@@ -12,6 +12,11 @@ const pageNames: Record<string, string> = {
   "/campus-view": "Campus View in Prasat Bakong Siem Reap",
   "/shop": "School Shop Uniform and Equipment",
   "/library": "School Library",
+  "/policy": "Policy",
+  "/privacy": "Privacy Policy",
+  "/school-calendar": "School Academic Calendar",
+  "/key-stages": "Key Stages Curriculum",
+  "/facilities-partnerships": "Facilities and Partnerships",
 };
 
 const graph = {

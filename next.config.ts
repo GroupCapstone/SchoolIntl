@@ -31,6 +31,16 @@ const nextConfig: NextConfig = {
     imageSizes: [64, 128, 256, 384, 512],
     minimumCacheTTL: 31536000,
   },
+  async redirects() {
+    return [
+      { source: "/privacy-policy", destination: "/privacy", permanent: true },
+      { source: "/terms-of-service", destination: "/policy", permanent: true },
+      { source: "/school-policy", destination: "/policy", permanent: true },
+      { source: "/website-terms", destination: "/policy", permanent: true },
+      { source: "/school-privacy", destination: "/privacy", permanent: true },
+      { source: "/website-privacy", destination: "/privacy", permanent: true },
+    ];
+  },
   async headers() {
     return [
       { source: "/(.*)", headers: securityHeaders },

@@ -11,7 +11,7 @@ export default function AcademicsPage() {
       <PageHero
         kicker="Academics"
         title="Kindergarten to Grade 12 in Siem Reap"
-        text="SNP International School in Siem Reap offers kindergarten, primary Grades 1-6, secondary Grades 7-12, English, Khmer and computer skills with caring teachers and a free placement check for every learner."
+        text="SNP International School in Siem Reap offers kindergarten, primary Grades 1-6, secondary Grades 7-12, English, Khmer and computer skills with caring teachers and a free placement check."
         image="/images/academics/academics-children.webp"
         alt="Children Program"
       />

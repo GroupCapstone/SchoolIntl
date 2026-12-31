@@ -13,6 +13,16 @@ const priorities: Record<string, number> = {
   "/library": 0.7,
   "/shop": 0.7,
   "/news": 0.65,
+  "/key-stages": 0.85,
+  "/school-calendar": 0.8,
+  "/facilities-partnerships": 0.75,
+  "/policy": 0.6,
+  "/privacy": 0.6,
+  "/news/academic-year-2026": 0.6,
+  "/news/computer-stem-learning-lab": 0.6,
+  "/news/reading-outreach": 0.6,
+  "/news/school-story": 0.6,
+  "/news/events": 0.65,
 };
 
 const images: Record<string, string> = {
@@ -27,6 +37,16 @@ const images: Record<string, string> = {
   "/campus-view": "/images/campus/campus-main.webp",
   "/shop": "/images/shop/shop-hero.webp",
   "/library": "/images/library/library-hero.webp",
+  "/policy": "/images/campus/campus-welcome.webp",
+  "/privacy": "/images/campus/campus-welcome.webp",
+  "/school-calendar": "/images/news/news-academic-year.webp",
+  "/key-stages": "/images/academics/academics-secondary.webp",
+  "/facilities-partnerships": "/images/campus/campus-main.webp",
+  "/news/academic-year-2026": "/images/news/news-academic-year.webp",
+  "/news/computer-stem-learning-lab": "/images/news/news-computer-lab.webp",
+  "/news/reading-outreach": "/images/news/news-reading-outreach.webp",
+  "/news/school-story": "/images/news/news-reading-outreach.webp",
+  "/news/events": "/images/news/news-academic-year.webp",
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {
