@@ -345,3 +345,4 @@ Owner direction 2026-12-31: store the skill, the plan, and standby mode in this 
 - Internal links: no broken/old slug/orphan/anchor links. Check all pages before push.
 - Mobile scroll lag: `prefetch={false}` on Links, no prefetch-all/touch prefetch, mouse hover/focus warm only, no hidden canvas/animation loop, hero pause offscreen, image sizes/quality 75, offscreen cards skip paint mobile.
 - Cache clear removed: bump service worker cache version when pages/menus/URLs removed, activate deletes all old caches, removed paths never precached/runtime-cached, `/sw.js` no-cache header.
+- After push always screenshot real-time live website where been fixed, **PC + mobile two screenshots**, verify live fix visible. Batch push all one confirm only, minimize approvals, one PR: one `push_files` batch for changed/new files; deletions only if unavoidable. Never per-file write loop.
