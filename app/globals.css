@@ -2217,3 +2217,139 @@ body { padding-top: var(--header-h); }
 .quick-links svg,.top-actions svg,.header-actions svg,.footer-socials svg,.footer-contact svg,.contact-line svg,.tour-cta-icon svg,.card-actions svg,.explore-actions svg,.news-actions svg,.product-actions svg,.select-button svg,.mail-form svg,.icon svg,svg.icon{color:#14663A!important;fill:none!important;stroke:currentColor;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
 .quick-links svg *,.top-actions svg *,.header-actions svg *,.footer-socials svg *,.footer-contact svg *,.contact-line svg *,.tour-cta-icon svg *,.card-actions svg *,.select-button svg *,.mail-form svg *{fill:none!important}
 .main-nav a.active .nav-caret,.main-nav .nav-item.open .nav-caret{color:#fff!important}
+
+/* Connect With Us footer icons fix 2026-12-31.
+   Footer is Deep Green #0C3D23, so Primary Green #14663A glyphs are
+   low contrast there. Connect icons use Leaf Soft outline, no fill,
+   glyph only, transparent background. Hover white, focus Sky.
+   Primary Green outline remains for icons on light backgrounds. */
+.footer-v2 .footer-connect .footer-socials a,
+.footer-v2 .footer-connect .footer-socials svg,
+.footer-v2 .footer-connect .footer-contact-line svg {
+  color:#E3F4E8!important; fill:none!important; stroke:currentColor;
+  background:transparent!important; border:0!important;
+  border-radius:0!important; box-shadow:none!important;
+}
+.footer-v2 .footer-connect .footer-socials svg *,
+.footer-v2 .footer-connect .footer-contact-line svg * { fill:none!important; }
+.footer-v2 .footer-connect .footer-socials a:hover,
+.footer-v2 .footer-connect .footer-socials a:hover svg,
+.footer-v2 .footer-connect a.footer-contact-line:hover svg {
+  color:#FFFFFF!important; background:transparent!important;
+}
+.footer-v2 .footer-connect .footer-socials a:focus-visible,
+.footer-v2 .footer-connect a.footer-contact-line:focus-visible {
+  outline:3px solid #0284C7; outline-offset:3px;
+}
+
+/* Connect With Us + footer contrast, all states, fix more local 2026-12-31.
+   Deep Green #0C3D23 footer: Leaf Soft #E3F4E8 text/icons, white hover/active.
+   Leaf Soft center panel: Ink/Muted text, Primary subscribe, white text.
+   Icons outline only, no fill, glyph only, no shape/color/round behind.
+   Logo untouched. No underline. Focus Sky #0284C7 3px offset 3px. */
+/* Base + visited: never browser purple, never Primary Green on Deep */
+.footer-v2 nav a, .footer-v2 nav a:visited,
+.footer-v2 .footer-connect > a, .footer-v2 .footer-connect > a:visited,
+.footer-v2 .footer-connect span,
+.footer-v2 .footer-copy, .footer-v2 .footer-copy a, .footer-v2 .footer-copy a:visited {
+  color:#E3F4E8; text-decoration:none;
+}
+.footer-v2 h4 { color:#FFFFFF; }
+.footer-v2 .footer-copy a { color:#FFFFFF; }
+/* Hover only on hover-capable devices, no sticky hover on touch */
+@media (hover:hover) {
+  .footer-v2 nav a:hover, .footer-v2 .footer-connect > a:hover,
+  .footer-v2 .footer-copy a:hover,
+  .footer-v2 .footer-connect .footer-socials a:hover,
+  .footer-v2 .footer-connect .footer-socials a:hover svg,
+  .footer-v2 .footer-connect a.footer-contact-line:hover,
+  .footer-v2 .footer-connect a.footer-contact-line:hover svg {
+    color:#FFFFFF!important; background:transparent!important; text-decoration:none;
+  }
+  .footer-v2 .footer-subscribe button:hover { background:#0C3D23; color:#FFFFFF; }
+}
+/* Active / pressed */
+.footer-v2 nav a:active, .footer-v2 .footer-connect > a:active,
+.footer-v2 .footer-copy a:active,
+.footer-v2 .footer-connect .footer-socials a:active,
+.footer-v2 .footer-connect .footer-socials a:active svg,
+.footer-v2 .footer-connect a.footer-contact-line:active,
+.footer-v2 .footer-connect a.footer-contact-line:active svg {
+  color:#FFFFFF!important; background:transparent!important;
+}
+.footer-v2 .footer-connect .footer-socials a:active { transform:scale(.97); }
+.footer-v2 .footer-subscribe button:active { background:#0C3D23; color:#FFFFFF; transform:scale(.97); }
+/* Focus visible: every footer link, social, contact line, copy link */
+.footer-v2 nav a:focus-visible, .footer-v2 .footer-connect > a:focus-visible,
+.footer-v2 .footer-copy a:focus-visible,
+.footer-v2 .footer-connect .footer-socials a:focus-visible,
+.footer-v2 .footer-connect a.footer-contact-line:focus-visible {
+  color:#FFFFFF!important; outline:3px solid #0284C7; outline-offset:3px;
+  background:transparent!important; text-decoration:none;
+}
+.footer-v2 .footer-connect .footer-socials a:focus-visible svg,
+.footer-v2 .footer-connect a.footer-contact-line:focus-visible svg { color:#FFFFFF!important; }
+.footer-v2 .footer-subscribe input:focus-visible,
+.footer-v2 .footer-subscribe button:focus-visible {
+  outline:3px solid #0284C7; outline-offset:3px;
+}
+/* Current page in footer nav */
+.footer-v2 nav a[aria-current="page"] { color:#FFFFFF; font-weight:700; }
+/* Connect icons: 48px touch target, glyph only, thicker readable stroke */
+.footer-v2 .footer-connect .footer-socials { gap:8px; }
+.footer-v2 .footer-connect .footer-socials a {
+  width:48px; height:48px; min-width:48px; min-height:48px; padding:0;
+  display:grid; place-items:center;
+  color:#E3F4E8!important; background:transparent!important;
+  border:0!important; border-radius:0!important; box-shadow:none!important;
+  transition:color 200ms, transform 200ms;
+}
+.footer-v2 .footer-connect .footer-socials svg,
+.footer-v2 .footer-connect .footer-contact-line svg {
+  color:#E3F4E8!important; fill:none!important; stroke:currentColor;
+  stroke-width:1.8; background:transparent!important;
+  border:0!important; border-radius:0!important; box-shadow:none!important;
+}
+.footer-v2 .footer-connect .footer-socials svg *,
+.footer-v2 .footer-connect .footer-contact-line svg * { fill:none!important; }
+.footer-v2 .footer-connect a.footer-contact-line {
+  min-height:48px; align-items:center; color:#E3F4E8; text-decoration:none;
+}
+.footer-v2 .footer-connect .footer-contact-line svg { margin-top:0; flex:0 0 auto; }
+/* Disabled / aria-disabled: still readable, no fake action */
+.footer-v2 .footer-connect .footer-socials a[aria-disabled="true"],
+.footer-v2 .footer-connect a[aria-disabled="true"],
+.footer-v2 nav a[aria-disabled="true"] {
+  color:#E3F4E8!important; opacity:.65; pointer-events:none;
+}
+.footer-v2 .footer-subscribe button:disabled {
+  background:#D5DDD8; color:#4A5750; cursor:not-allowed; transform:none;
+}
+.footer-v2 .footer-subscribe input:disabled { background:#F6F8F6; color:#4A5750; }
+.footer-v2 .footer-subscribe input::placeholder { color:#4A5750; opacity:1; }
+/* Center Leaf Soft panel contrast */
+.footer-center-panel { color:#14201A; }
+.footer-center-panel p { color:#4A5750; }
+.footer-center-panel .footer-khmer { color:#14663A; }
+.footer-v2 .footer-subscribe button { background:#14663A; color:#FFFFFF; }
+/* Reduced motion + forced colors */
+@media (prefers-reduced-motion:reduce) {
+  .footer-v2 .footer-connect .footer-socials a,
+  .footer-v2 .footer-subscribe button { transition:none; }
+  .footer-v2 .footer-connect .footer-socials a:active,
+  .footer-v2 .footer-subscribe button:active { transform:none; }
+}
+@media (forced-colors:active) {
+  .footer-v2 .footer-connect .footer-socials a,
+  .footer-v2 .footer-connect .footer-socials svg,
+  .footer-v2 .footer-connect .footer-contact-line svg,
+  .footer-v2 nav a, .footer-v2 .footer-connect > a, .footer-v2 .footer-copy a {
+    color:CanvasText!important; forced-color-adjust:auto;
+  }
+  .footer-v2 nav a:focus-visible, .footer-v2 .footer-connect > a:focus-visible,
+  .footer-v2 .footer-copy a:focus-visible,
+  .footer-v2 .footer-connect .footer-socials a:focus-visible,
+  .footer-v2 .footer-connect a.footer-contact-line:focus-visible,
+  .footer-v2 .footer-subscribe input:focus-visible,
+  .footer-v2 .footer-subscribe button:focus-visible { outline-color:Highlight; }
+}
