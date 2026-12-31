@@ -125,7 +125,7 @@ export function Header() {
         </div>
 
         <Link className="brand" href="/" prefetch scroll aria-label="SNP International School home" onPointerEnter={warm("/")} onTouchStart={warm("/")}>
-          <Image quality={92} src={site.logo} alt="SNP International School logo" width={54} height={54} priority />
+          <Image quality={75} src={site.logo} alt="SNP International School logo" width={54} height={54} sizes="54px" priority fetchPriority="low" />
           <span className="brand-text">
             <strong>SNP</strong>
             <span className="brand-line2">International School</span>

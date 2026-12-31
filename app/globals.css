@@ -2353,3 +2353,22 @@ body { padding-top: var(--header-h); }
   .footer-v2 .footer-subscribe input:focus-visible,
   .footer-v2 .footer-subscribe button:focus-visible { outline-color:Highlight; }
 }
+
+/* PageSpeed + accessibility small patch 2026-12-31: contrast, touch target, heading */
+.footer-v2 .footer-heading { font-size:12px; line-height:1.4; letter-spacing:.18em; text-transform:uppercase; margin:4px 0 16px; }
+.hero-dots { bottom:8px; gap:2px; }
+.hero-dots button { width:48px; height:48px; min-width:48px; min-height:48px; background:transparent; position:relative; }
+.hero-dots button::after { content:""; position:absolute; inset:18px; border-radius:50%; background:rgba(255,255,255,.75); }
+.hero-dots button.on { background:transparent; }
+.hero-dots button.on::after { background:#E3F4E8; outline:2px solid #14663A; }
+.hero-arrow { min-width:48px; min-height:48px; }
+.main-nav a, .quick-links a, .footer-v2 nav a, .footer-v2 .footer-copy a { min-height:48px; }
+.main-nav a, .quick-links a { display:inline-flex; align-items:center; }
+.footer-v2 nav a, .footer-v2 .footer-copy a { display:inline-flex; align-items:center; }
+.kicker, .section-heading small, .explore-card small, .card small,
+.library-panel small, .form-head small, .mission-flow small,
+.product-dialog-copy > small, .product-dialog-rows span { color:#14663A; }
+.board-card small, .teacher-grid h3, .product-main small { color:#0C3D23; }
+.nav-dropdown small, .select-button small, .select-panel small { color:#4A5750; }
+a:focus-visible, button:focus-visible { outline:3px solid #0284C7; outline-offset:3px; }
+@media (prefers-reduced-motion:reduce) { .hero-slide { transition:none; } }

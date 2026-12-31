@@ -6,7 +6,7 @@ import type { Card } from "@/data/content";
 export function PageHero({ kicker, title, text, image, alt }: { kicker: string; title: string; text: string; image?: string; alt?: string }) {
   return (
     <section className="page-hero">
-      {image ? <Image quality={92} src={image} alt={alt ?? ""} fill priority sizes="100vw" /> : null}
+      {image ? <Image quality={75} src={image} alt={alt ?? ""} fill priority fetchPriority="high" sizes="(max-width: 1600px) 100vw, 1600px" /> : null}
       <div className="page-hero-inner">
         <small>{kicker}</small>
         <h1>{title}</h1>
@@ -36,7 +36,7 @@ export function CardGrid({ cards, imageCards = false }: { cards: Card[]; imageCa
       {cards.map((card) => (
         <article className={imageCards ? "card card-image" : "card"} key={`${card.kicker}-${card.title}`}>
           {card.image ? (
-            <div className="card-media"><Image quality={92} src={card.image} alt={card.alt ?? card.title} fill sizes="(max-width: 900px) 100vw, 33vw" /></div>
+            <div className="card-media"><Image quality={75} src={card.image} alt={card.alt ?? card.title} fill sizes="(max-width: 900px) 100vw, 33vw" /></div>
           ) : null}
           <div className="card-body">
             <small>{card.kicker}</small>

@@ -51,11 +51,12 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = { themeColor: "#2fbf0a" };
+export const viewport: Viewport = { themeColor: "#14663A" };
 
 const inter = Inter({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "600", "700"],
+  preload: true,
   display: "swap",
   variable: "--font-inter",
 });

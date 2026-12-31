@@ -82,7 +82,7 @@ export default function HomePage() {
             </div>
           </div>
           <figure>
-            <Image quality={92} src="/images/home/home-uniform.webp" alt="SNP boy and girl in school uniform with backpacks and books" width={1400} height={1050} sizes="(max-width: 900px) 100vw, 55vw" priority />
+            <Image quality={75} src="/images/home/home-uniform.webp" alt="SNP boy and girl in school uniform with backpacks and books" width={1400} height={1050} sizes="(max-width: 900px) 100vw, 880px" loading="lazy" />
             <figcaption>Boys and Girls <span>One school. One pride.</span></figcaption>
           </figure>
         </div>
@@ -97,9 +97,9 @@ export default function HomePage() {
             <WelcomeCta />
           </div>
           <div className="welcome-photo">
-            <Image quality={92} src="/images/home/home-welcome.webp" alt="Welcome to SNP" width={2048} height={1536} sizes="(max-width: 900px) 100vw, 50vw" />
+            <Image quality={75} src="/images/home/home-welcome.webp" alt="Welcome to SNP" width={2048} height={1536} sizes="(max-width: 900px) 100vw, 50vw" />
             <div className="trust-badge">
-              <Image quality={92} src={site.logo} alt="SNP logo" width={48} height={48} />
+              <Image quality={75} src={site.logo} alt="SNP logo" width={48} height={48} sizes="48px" loading="lazy" />
               <div><strong>SNP International School</strong><span>Trusted by parents</span></div>
             </div>
           </div>
@@ -137,7 +137,7 @@ export default function HomePage() {
       <Section tone="ice">
         <div className="split">
           <div className="split-image">
-            <Image quality={92} src="/images/home/home-learning-together.webp" alt="SNP students learning together" fill sizes="(max-width: 900px) 100vw, 50vw" />
+            <Image quality={75} src="/images/home/home-learning-together.webp" alt="SNP students learning together" fill sizes="(max-width: 900px) 100vw, 50vw" />
           </div>
           <div>
             <small className="kicker">Learning together</small>

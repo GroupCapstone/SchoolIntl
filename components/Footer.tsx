@@ -23,12 +23,12 @@ export function Footer() {
     <footer className="site-footer footer-v2">
       <div className="footer-v2-grid">
         {left.map(c => (
-          <nav key={c.title} aria-label={c.title}><h4>{c.title}</h4>
+          <nav key={c.title} aria-label={c.title}><h3 className="footer-heading">{c.title}</h3>
             {c.links.map(([l,h]) => <Link key={l} href={h}>{l}</Link>)}
           </nav>
         ))}
         <div className="footer-center-panel">
-          <Image quality={92} src={site.logo} alt="SNP logo" width={72} height={72} />
+          <Image quality={75} src={site.logo} alt="SNP logo" width={72} height={72} sizes="72px" loading="lazy" />
           <strong>SNP</strong>
           <span>International School · Cambodia</span>
           <small className="brand-since">SINCE 2013</small>
@@ -42,12 +42,12 @@ export function Footer() {
           <p className="footer-khmer">សាលាអន្តរជាតិ SNP រៀនដោយទំនុកចិត្ត</p>
         </div>
         {right.map(c => (
-          <nav key={c.title} aria-label={c.title}><h4>{c.title}</h4>
+          <nav key={c.title} aria-label={c.title}><h3 className="footer-heading">{c.title}</h3>
             {c.links.map(([l,h]) => <Link key={l} href={h}>{l}</Link>)}
           </nav>
         ))}
         <div className="footer-connect">
-          <h4>Connect With Us</h4>
+          <h3 className="footer-heading">Connect With Us</h3>
           <div className="footer-socials">
             <a href="https://m.facebook.com/snpissiemreap/" target="_blank" rel="noreferrer" aria-label="Facebook SNP International School"><FacebookIcon size={22} /></a>
             <a href={`mailto:${site.email}`} aria-label="Email SNP International School"><EmailIcon size={22} /></a>

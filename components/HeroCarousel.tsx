@@ -11,7 +11,13 @@ const slides = [
 
 export function HeroCarousel() {
   const [index, setIndex] = useState(0);
+  const [restReady, setRestReady] = useState(false);
   const go = useCallback((next: number) => setIndex((next + slides.length) % slides.length), []);
+
+  useEffect(() => {
+    const idle = window.setTimeout(() => setRestReady(true), 2500);
+    return () => window.clearTimeout(idle);
+  }, []);
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -22,9 +28,9 @@ export function HeroCarousel() {
 
   return (
     <section className="hero" aria-label="SNP campus photos">
-      {slides.map((slide, slideIndex) => (
+      {slides.map((slide, slideIndex) => slideIndex > 0 && !restReady ? null : (
         <div className={slideIndex === index ? "hero-slide on" : "hero-slide"} key={slide.alt} aria-hidden={slideIndex !== index}>
-          <Image quality={90} src={slide.src} alt={slide.alt} fill priority={slideIndex === 0} fetchPriority={slideIndex === 0 ? "high" : "auto"} loading={slideIndex === 0 ? "eager" : "lazy"} sizes="100vw" />
+          <Image quality={75} src={slide.src} alt={slide.alt} fill priority={slideIndex === 0} fetchPriority={slideIndex === 0 ? "high" : "auto"} loading={slideIndex === 0 ? "eager" : "lazy"} sizes="(max-width: 1600px) 100vw, 1600px" />
         </div>
       ))}
       <button type="button" className="hero-arrow hero-arrow-left" aria-label="Previous photo" onClick={() => go(index - 1)}>‹</button>
