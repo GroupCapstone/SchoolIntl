@@ -68,17 +68,19 @@ const graph = {
         {
           "@type": "OpeningHoursSpecification",
           dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-          opens: "07:30",
+          opens: "08:00",
           closes: "17:00",
         },
         {
           "@type": "OpeningHoursSpecification",
           dayOfWeek: "Saturday",
           opens: "08:00",
-          closes: "12:00",
+          closes: "11:30",
         },
       ],
-      hasMap: site.directionsUrl,
+      hasMap: site.mapsUrl,
+      geo: { "@type": "GeoCoordinates", latitude: 13.3532449, longitude: 103.9169466 },
+      additionalType: "https://schema.org/School",
       sameAs: ["https://m.facebook.com/snpissiemreap/"],
       knowsLanguage: ["en", "km"],
       hasOfferCatalog: {

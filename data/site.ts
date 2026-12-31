@@ -12,9 +12,13 @@ export const site = {
   phone2Href: "tel:+85593466578",
   email: "snpisdirector@gmail.com",
   infoEmail: "info@snpinternationalschool.tech",
-  address: "Phum Kouk Tnaot, Kandaek, Prasat Bakong, Siem Reap, Cambodia.",
+  address: "Phum Kouk Tnaot, Kandaek, Prasat Bakong, Siem Reap, Cambodia",
+  category: "International school",
+  plusCode: "9W38+7QW Prasat Bakong",
+  hours: ["Mon - Fri 8:00 AM - 5:00 PM", "Sat 8:00 AM - 11:30 AM", "Sun Closed"],
+  mapsUrl: "https://www.google.com/maps/place/9W38%2B7QW+SNP+International+School,+Prasat+Bakong/@13.3532449,103.9169466,15z/data=!4m6!3m5!1s0x31103d59b4fc49e1:0xaee5a73c1022d20d!8m2!3d13.3532449!4d103.9169466!16s%2Fg%2F11f3mb32wh",
   campus: "SNP Trapeang Tim Campus",
-  directionsUrl: "https://www.google.com/maps/search/?api=1&query=SNP+International+School+Prasat+Bakong+Siem+Reap",
+  directionsUrl: "https://www.google.com/maps/dir/?api=1&destination=9W38%2B7QW+SNP+International+School+Prasat+Bakong+Siem+Reap",
 } as const;
 
 export const quickLinks = [

@@ -20,9 +20,12 @@ export default function ContactPage() {
               <a href={`mailto:${site.email}`}>{site.email}</a>
             </p>
             <div className="contact-lines">
+              <span>{site.name} · {site.category}</span>
               <span>{site.address}</span>
-              <span>Mon - Fri 7:30 AM - 5:00 PM</span>
-              <span>Sat 8:00 AM - 12:00 PM</span>
+              <span>{site.plusCode}</span>
+              {site.hours.map((h) => <span key={h}>{h}</span>)}
+              <span><a href={site.directionsUrl} target="_blank" rel="noreferrer">Get Directions</a> · <a href={site.mapsUrl} target="_blank" rel="noreferrer">Google Maps</a></span>
+              <span><a href={site.url}>{site.url}</a></span>
             </div>
           </div>
           <MailForm formType="contact" title="Send a message" text="Simple and clear. Our office replies within 24 hours." subject="Website message" submitLabel="Send Message" note="This opens your email app to our school office.">

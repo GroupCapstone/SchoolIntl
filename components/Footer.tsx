@@ -56,7 +56,10 @@ export function Footer() {
           </div>
           <a className="footer-contact-line" href={site.phoneHref}><CallIcon size={18} />{site.phone}</a>
           <a className="footer-contact-line" href={`mailto:${site.email}`}><EmailIcon size={18} />{site.email}</a>
-          <span className="footer-contact-line"><PinIcon size={18} />Kouk Thnout Village, Prasat Bakong, Siem Reap, Cambodia.</span>
+          <span className="footer-contact-line"><PinIcon size={18} />{site.address}</span>
+          <span className="footer-contact-line">{site.category} · {site.plusCode}</span>
+          {site.hours.map((h) => <span className="footer-contact-line" key={h}>{h}</span>)}
+          <a className="footer-contact-line" href={site.directionsUrl} target="_blank" rel="noreferrer"><PinIcon size={18} />Get Directions</a>
         </div>
       </div>
       <div className="footer-copy">
