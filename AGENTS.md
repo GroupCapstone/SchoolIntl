@@ -134,3 +134,14 @@ Rules:
 - SNP-IS shared brain lives in `docs/shared-brain/` in BackEndCore, DashBoard, AuthN, and StaffChecking. Keep shared rules aligned across those 4 repos when a shared rule changes.
 - This website repo is brand/public site. Do not copy secrets, tokens, passwords, raw production records, or machine paths into any shared file.
 - If a rule here conflicts with `DESIGN-SKILL.md` or shared brain, pause and ask owner. Do not silently override.
+
+## Owner rules added 2026-12-31 10:00 PM
+
+- Always commit local first. Always show local commit **ID + commit message** in the report. Demo/screenshot, owner confirms, then push only on owner command. Never push from a plan alone.
+- Prompt action options: only two options, **Push** and **Next action**. No third option, no numbered option list. While work is running, only say please wait, no prompt options until finished.
+- Never offer the standby-push option wording the owner rejected 2026-12-31. Do not use that option or phrase in prompts.
+- Footer consistency: keep only **School, Programs, Center panel, Admissions, Connect With Us after Admissions**. Never add new footer columns or links, including Important Links, unless owner prompts that exact item. Policy and Privacy copyright line only, one line.
+- Footer PC confirmed good: Deep Green #0C3D23, center Leaf Soft #E3F4E8 raised panel, left School/Programs, right Admissions/Connect With Us, reference look, logo untouched, Connect icons Leaf Soft outline no fill glyph only, hover white, focus Sky #0284C7.
+- Mobile footer design A Compact Stack: School | Programs, Center, Admissions, Connect With Us after Admissions. Connect heading and icons one row, contact paired clean, Policy · Privacy one line, short responsive, no overlap, no new columns/links/content.
+- Install app prompt: recommend install the SNP app every new visit/session, free no payment/billing, dismiss session only, hidden when installed/standalone. Chrome/browser native install dialog; iOS Safari Share then Add to Home Screen; other browsers menu Install app/Add to Home Screen. Manifest theme Primary #14663A, background #F6F8F6, standalone, service worker offline fallback.
+- Developer contact dialogue removed: no Contact the developer notice popup/dialogue. Install app dialog only. Do not re-add developer notice.
