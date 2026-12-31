@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/data/site";
-import { FooterNotice } from "@/components/FooterNotice";
 import { CallIcon, EmailIcon, FacebookIcon, PinIcon } from "@/components/Icons";
 
 // New footer 2026-12-31, base main. Reference: deep green, center raised
@@ -70,7 +69,6 @@ export function Footer() {
         <span><Link href="/policy">Policy</Link> · <Link href="/privacy">Privacy</Link></span>
         <span>Prasat Bakong · Siem Reap · Cambodia</span>
       </div>
-      <FooterNotice />
     </footer>
   );
 }

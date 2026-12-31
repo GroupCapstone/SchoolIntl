@@ -1862,52 +1862,6 @@ body { padding-top: var(--header-h); }
   .news-simple-hero { padding: 44px 20px 0; }
 }
 
-/* Center notice, shown after scrolling to Welcome. Red only on the Notice word. */
-.notice-overlay {
-  position: fixed; inset: 0; z-index: 120;
-  display: grid; place-items: center; padding: 20px;
-  background: rgba(0,0,0,.52);
-}
-.footer-notice-popup {
-  width: min(520px, 100%); box-sizing: border-box;
-  background: #fff; color: #000; text-align: left;
-  border: 2px solid #111; border-radius: 22px;
-  padding: 24px 26px 26px;
-  box-shadow: none; text-shadow: none;
-  animation: notice-in .28s ease-out;
-}
-@keyframes notice-in {
-  from { opacity: 0; transform: translateY(14px) scale(.97); }
-  to { opacity: 1; transform: none; }
-}
-.footer-notice-head { display: flex; align-items: center; justify-content: flex-start; position: relative; text-align: left; }
-.footer-notice-head span {
-  background: transparent; color: #D92323; border-radius: 0;
-  padding: 0; font-size: 15px; font-weight: 900;
-  letter-spacing: .18em; text-transform: uppercase;
-}
-.footer-notice-head button {
-  position: absolute; right: -6px; top: -8px;
-  width: 38px; height: 38px; border: 0; border-radius: 50%;
-  background: #000; color: #fff; font-size: 24px; line-height: 1; cursor: pointer;
-}
-.footer-notice-popup p { margin: 20px 0; color: #000; font-size: 18px; font-weight: 650; line-height: 1.65; text-align: left; text-shadow: none; }
-.notice-contact {
-  display: grid; gap: 3px; background: #0284C7; color: #fff;
-  border-radius: 14px; padding: 14px 16px; text-decoration: none;
-  text-align: left; box-shadow: none; text-shadow: none;
-}
-.notice-contact strong { font-size: 17px; }
-.notice-contact span { font-size: 15px; font-weight: 700; overflow-wrap: anywhere; }
-@media (max-width: 700px) {
-  .notice-overlay { padding: 14px; }
-  .footer-notice-popup { padding: 22px 18px; }
-  .footer-notice-popup p { font-size: 16.5px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .footer-notice-popup, .footer-notice-head span { animation: none; }
-}
-
 /* Mobile admissions fix 2026-12-31: SNP 12-token, responsive type, ask before push */
 /* Dark royal bands become Deep Green; sky band solid Sky only, no gradient */
 .page-hero, .visit-band { background: #0C3D23; }
@@ -2437,14 +2391,6 @@ a:focus-visible, button:focus-visible { outline:3px solid #0284C7; outline-offse
   display:flex; align-items:center; min-height:48px; padding:0; line-height:24px; }
 .footer-center-panel img { background:transparent; border:0; border-radius:0; box-shadow:none; }
 .footer-center-panel .brand-since { font-size:11px; line-height:16px; }
-/* Footer notice: dialog radius 32, Error token, Primary contact, 48px close */
-.footer-notice-popup { border:1px solid #D5DDD8; border-radius:32px; color:#14201A; }
-.footer-notice-head span { color:#C62828; }
-.footer-notice-head button { width:48px; height:48px; background:#0C3D23; }
-.footer-notice-popup p { color:#14201A; }
-.notice-contact { background:#14663A; color:#FFFFFF; border-radius:16px; }
-.notice-contact:hover { background:#0C3D23; }
-.notice-contact:focus-visible { outline:3px solid #0284C7; outline-offset:3px; }
 /* Mobile: brand truly centered, quick label 10px icon 20px, menu 13px/48px,
    footer Admissions full width so no empty half column. No new items. */
 @media (max-width:900px) {
@@ -2473,7 +2419,7 @@ a:focus-visible, button:focus-visible { outline:3px solid #0284C7; outline-offse
 .main-nav-inner .nav-title > a.active,
 .main-nav-inner > .nav-item.open .nav-title > a { color:#FFFFFF!important; font-weight:700; }
 @media (prefers-reduced-motion:reduce) {
-  .main-nav .nav-caret, .quick-links a, .notice-contact { transition:none; }
+  .main-nav .nav-caret, .quick-links a { transition:none; }
 }
 
 /* Footer order + short responsive 2026-12-31 (owner prompt):
@@ -2508,8 +2454,8 @@ a:focus-visible, button:focus-visible { outline:3px solid #0284C7; outline-offse
 }
 
 /* Semantic dialog/output elements keep the existing visual design. */
-dialog.footer-notice-popup, dialog.product-dialog, dialog.calendar-panel { border: 0; color: inherit; }
-dialog.footer-notice-popup:not([open]), dialog.product-dialog:not([open]), dialog.calendar-panel:not([open]) { display: none; }
+dialog.product-dialog, dialog.calendar-panel { border: 0; color: inherit; }
+dialog.product-dialog:not([open]), dialog.calendar-panel:not([open]) { display: none; }
 output.form-status { display: block; }
 
 /* Footer bad screenshot fix 2026-12-31 (owner): mobile/tablet short.
@@ -2550,3 +2496,197 @@ output.form-status { display: block; }
 }
 .footer-v2 .footer-connect .footer-socials a,.footer-v2 .footer-connect .footer-socials svg,.footer-v2 .footer-connect .footer-contact-line svg{color:#E3F4E8!important;fill:none!important;stroke:currentColor;background:transparent!important;border:0!important;box-shadow:none!important}
 .footer-v2 .footer-connect .footer-socials svg *,.footer-v2 .footer-connect .footer-contact-line svg *{fill:none!important}
+
+/* Real-render mobile fix 2026-12-31: verified actual local site 390px.
+   Header quick labels APPLICATION/ADMISSIONS overlapped. Footer tall.
+   No new columns/links/sections. Existing items only, logo untouched. */
+@media (max-width:700px){
+  .header-top{grid-template-columns:1fr auto 1fr;padding:2px 8px;column-gap:4px}
+  .quick-links{gap:0;min-width:0}
+  .quick-links a{flex:1 1 0;min-width:0;padding:0 2px}
+  .quick-links a span{font-size:8.5px;letter-spacing:-.01em;white-space:nowrap}
+  .quick-links svg{width:18px;height:18px}
+  .main-nav-inner{padding:6px 10px}
+  .main-nav-inner>a,.main-nav-inner>.nav-item{padding:0 12px}
+  .footer-v2-grid{gap:14px 16px;padding:20px 16px 20px}
+  .footer-center-panel{padding:18px 16px}
+  .footer-v2 .footer-heading{margin:0 0 6px}
+  .footer-v2 nav a{min-height:40px}
+  .footer-v2-grid>nav:nth-child(4) a{min-height:40px}
+  .footer-connect .footer-contact-line{min-height:36px;padding:1px 0}
+  .footer-v2 .footer-copy{gap:0;padding:10px 16px 16px}
+  .footer-v2 .footer-copy a{min-height:36px}
+}
+
+/* Mobile footer truly short 2026-12-31 owner screenshot: 390px real render.
+   Order School, Programs, Center, Admissions, Connect after Admissions.
+   No new columns/links/content. No overlap. Compact contact. */
+@media (max-width:700px){
+  .site-footer.footer-v2{margin-top:40px}
+  .footer-v2-grid{grid-template-columns:1fr 1fr;gap:12px 16px;padding:16px 16px 16px}
+  .footer-v2 nav,.footer-connect{padding-top:0;min-width:0}
+  .footer-v2 .footer-heading{font-size:13px;line-height:18px;margin:0 0 4px}
+  .footer-v2 nav a{font-size:13px;line-height:18px;min-height:32px;padding:0}
+  .footer-center-panel{grid-column:1/-1;order:3;margin:0;padding:14px 16px;border-radius:24px}
+  .footer-center-panel img{width:48px;height:48px}
+  .footer-center-panel strong{font-size:20px;line-height:22px;margin-top:2px}
+  .footer-center-panel span{font-size:12px;line-height:16px}
+  .footer-center-panel .brand-since{font-size:10px;line-height:14px}
+  .footer-center-panel h3{font-size:18px;line-height:22px;margin:8px 0 2px}
+  .footer-center-panel p{font-size:13px;line-height:18px;margin:0 0 8px}
+  .footer-subscribe input,.footer-subscribe button{height:44px}
+  .footer-subscribe button{padding:0 16px}
+  .footer-center-panel .footer-khmer{font-size:13px;line-height:18px;margin:8px 0 0}
+  .footer-v2-grid>nav:nth-child(4){grid-column:1/-1;order:4;padding-top:0}
+  .footer-v2-grid>nav:nth-child(4) a{display:inline-flex;width:calc(33.333% - 8px);min-height:36px;align-items:center;vertical-align:top}
+  .footer-connect{grid-column:1/-1;order:5;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
+  .footer-connect .footer-heading{flex:1 1 auto;margin:0}
+  .footer-connect .footer-socials{gap:4px;margin:0}
+  .footer-connect .footer-socials a{width:40px;height:40px;min-height:40px}
+  .footer-connect .footer-socials svg{width:20px;height:20px}
+  .footer-connect .footer-contact-line{display:inline-flex;width:calc(50% - 6px);min-height:34px;align-items:center;gap:6px;font-size:12px;line-height:16px;padding:2px 0;overflow-wrap:anywhere;min-width:0}
+  .footer-connect .footer-contact-line svg{width:16px;height:16px;flex:0 0 auto;margin-top:0}
+  .footer-v2 .footer-copy{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 10px;padding:8px 12px 14px;font-size:11px;line-height:16px;text-align:center}
+  .footer-v2 .footer-copy a{min-height:32px}
+}
+@media (max-width:700px){
+  .footer-v2 nav a{min-height:30px}
+  .footer-center-panel p{font-size:12px;line-height:16px;text-align:center}
+  .footer-connect{gap:2px 12px}
+  .footer-connect .footer-contact-line{min-height:30px;align-items:flex-start;padding:3px 0}
+  .footer-connect .footer-contact-line svg{margin-top:1px}
+}
+
+/* Mobile footer cleaner view 2026-12-31: shorter, aligned, no new items.
+   Order School, Programs, Center, Admissions, Connect after Admissions. */
+@media (max-width:700px){
+  .footer-v2-grid{gap:10px 18px;padding:14px 16px 12px}
+  .footer-v2 .footer-heading{font-size:12px;line-height:16px;letter-spacing:.08em;margin:0 0 2px}
+  .footer-v2 nav a{font-size:13px;line-height:17px;min-height:30px}
+  .footer-center-panel{padding:12px 14px;border-radius:22px}
+  .footer-center-panel img{width:40px;height:40px}
+  .footer-center-panel strong{font-size:18px;line-height:20px;margin-top:0}
+  .footer-center-panel span{font-size:11px;line-height:14px}
+  .footer-center-panel .brand-since{font-size:9px;line-height:12px}
+  .footer-center-panel h3{font-size:16px;line-height:20px;margin:6px 0 0}
+  .footer-center-panel p{font-size:12px;line-height:16px;margin:0 0 6px}
+  .footer-subscribe input,.footer-subscribe button{height:40px;font-size:13px}
+  .footer-center-panel .footer-khmer{font-size:12px;line-height:16px;margin:6px 0 0}
+  .footer-v2-grid>nav:nth-child(4) a{min-height:32px}
+  .footer-connect{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:0 14px}
+  .footer-connect .footer-heading{grid-column:1;align-self:center}
+  .footer-connect .footer-socials{grid-column:2;justify-self:end;gap:2px}
+  .footer-connect .footer-socials a{width:38px;height:38px;min-height:38px}
+  .footer-connect .footer-contact-line{width:auto;min-height:30px;padding:2px 0;font-size:12px;line-height:16px;align-items:center}
+  .footer-connect .footer-contact-line:nth-child(3),
+  .footer-connect .footer-contact-line:nth-child(4),
+  .footer-connect .footer-contact-line:nth-child(5),
+  .footer-connect .footer-contact-line:nth-child(7){grid-column:1/-1}
+  .footer-connect .footer-contact-line:nth-child(5){min-height:34px}
+  .footer-connect .footer-contact-line:nth-child(6),
+  .footer-connect .footer-contact-line:nth-child(10),
+  .footer-connect .footer-contact-line:nth-child(8),
+  .footer-connect .footer-contact-line:nth-child(9){grid-column:auto}
+  .footer-v2 .footer-copy{padding:6px 12px 12px;gap:0 8px}
+  .footer-v2 .footer-copy a{min-height:28px}
+}
+@media (max-width:700px){
+  .footer-connect{grid-template-columns:auto 1fr;align-content:start;grid-auto-rows:min-content}
+  .footer-connect .footer-heading{white-space:nowrap}
+  .footer-connect .footer-contact-line:nth-child(6),
+  .footer-connect .footer-contact-line:nth-child(8){grid-column:1/-1}
+  .footer-connect .footer-contact-line:nth-child(9){grid-column:1}
+  .footer-connect .footer-contact-line:nth-child(10){grid-column:2}
+}
+@media (max-width:700px){
+  .footer-v2 .footer-connect a.footer-contact-line,
+  .footer-v2 .footer-connect span.footer-contact-line{min-height:30px}
+  .footer-v2 .footer-connect span.footer-contact-line:nth-child(5){min-height:34px}
+}
+
+/* A Compact Stack marked-area fix 2026-12-31: Connect/contact only.
+   Mobile only, PC untouched. Heading + icons one row, then paired
+   contact rows like option A. Contact-line icons hidden on mobile
+   because the heading row already carries Facebook/email/call/pin.
+   No new columns, links, or content. */
+@media (max-width:700px){
+  .footer-connect{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px;align-items:center}
+  .footer-connect>*{min-width:0}
+  .footer-connect .footer-heading{grid-column:1;align-self:center;white-space:nowrap}
+  .footer-connect .footer-socials{grid-column:2;justify-self:end;gap:2px;margin:0}
+  .footer-connect .footer-socials a{width:38px;height:38px;min-height:38px}
+  .footer-connect .footer-contact-line{grid-column:auto;width:auto;min-height:30px;
+    padding:2px 0;font-size:12px;line-height:16px;align-items:center;overflow-wrap:normal}
+  .footer-connect .footer-contact-line svg{display:none}
+  .footer-connect .footer-contact-line:nth-child(3){grid-column:1;white-space:nowrap}
+  .footer-connect .footer-contact-line:nth-child(4){grid-column:2;white-space:nowrap;
+    font-size:11px;letter-spacing:-.02em}
+  .footer-connect .footer-contact-line:nth-child(5){grid-column:1/-1;min-height:34px}
+  .footer-connect .footer-contact-line:nth-child(6),
+  .footer-connect .footer-contact-line:nth-child(7),
+  .footer-connect .footer-contact-line:nth-child(8),
+  .footer-connect .footer-contact-line:nth-child(9),
+  .footer-connect .footer-contact-line:nth-child(10){grid-column:auto;align-items:flex-start}
+}
+
+/* PWA install recommendation 2026-12-31: every new visit/session,
+   dismiss session only. Not billing. Logo untouched. Connected inner
+   actions gap 2, outer Full, inner 8. Dialog radius 32. */
+.pwa-install{position:fixed;margin:0;z-index:120;left:50%;bottom:20px;transform:translateX(-50%);
+  width:min(560px,calc(100vw - 32px));display:grid;grid-template-columns:64px 1fr;gap:8px 16px;
+  padding:20px;background:#fff;color:#14201A;border:1px solid #D5DDD8;border-radius:32px;
+  font-family:Inter,"Google Sans","Noto Sans Khmer",system-ui,sans-serif}
+.pwa-install-logo{width:64px;height:64px;object-fit:contain;background:transparent}
+.pwa-install-copy{min-width:0}
+.pwa-install-kicker{margin:0 0 2px;color:#14663A;font-size:12px;line-height:16px;font-weight:700;
+  letter-spacing:.06em;text-transform:uppercase}
+.pwa-install h2{margin:0;text-align:left;color:#14201A;font-size:22px;line-height:28px;font-weight:700}
+.pwa-install-copy p{margin:4px 0 0;text-align:left;color:#4A5750;font-size:15px;line-height:22px}
+.pwa-install-copy .pwa-install-help{color:#14663A;font-weight:600}
+.pwa-install-close{position:absolute;top:8px;right:8px;width:48px;height:48px;border:0;
+  border-radius:9999px;background:transparent;color:#14201A;font-size:28px;line-height:1;cursor:pointer}
+.pwa-install-close:hover{background:#E3F4E8}
+.pwa-install-actions{grid-column:1/-1;display:flex;gap:2px;margin-top:4px}
+.pwa-install-actions button{min-height:48px;padding:0 24px;border:0;cursor:pointer;
+  font:600 15px/20px Inter,"Google Sans","Noto Sans Khmer",system-ui,sans-serif}
+.pwa-install-later{flex:1;background:#E3F4E8;color:#14201A;border-radius:9999px 8px 8px 9999px}
+.pwa-install-now{flex:1.4;background:#14663A;color:#fff;border-radius:8px 9999px 9999px 8px}
+.pwa-install-actions button:only-child{border-radius:9999px}
+.pwa-install-now:hover,.pwa-install-now:active{background:#0C3D23}
+.pwa-install-later:hover{background:#EAF3FF}
+.pwa-install button:focus-visible{outline:3px solid #0284C7;outline-offset:3px}
+.pwa-offline{max-width:640px;margin:0 auto;padding:72px 20px;text-align:left}
+.pwa-offline h1{color:#14201A}.pwa-offline p{color:#4A5750}
+.pwa-offline a{display:inline-flex;min-height:48px;align-items:center;padding:0 24px;border-radius:9999px;
+  background:#14663A;color:#fff;font-weight:700;text-decoration:none}
+@media (max-width:700px){
+  .pwa-install{bottom:12px;width:calc(100vw - 24px);grid-template-columns:52px 1fr;gap:6px 12px;padding:16px}
+  .pwa-install-logo{width:52px;height:52px}
+  .pwa-install h2{font-size:20px;line-height:26px;padding-right:36px}
+  .pwa-install-copy p{font-size:14px;line-height:20px}
+}
+@media (prefers-reduced-motion:reduce){.pwa-install{transition:none}}
+
+/* Footer PC reference adjust 2026-12-31: Deep Green, center Leaf Soft
+   raised panel, left School + Programs, right Admissions + Connect.
+   No Important Links, no new columns/links. PC only, mobile A kept. */
+@media (min-width:1101px){
+  .site-footer.footer-v2{background:#0C3D23;color:#FFFFFF}
+  .footer-v2-grid{max-width:1320px;grid-template-columns:.8fr .95fr 1.5fr .85fr 1.25fr;
+    gap:32px;padding:0 40px 40px;align-items:start}
+  .footer-v2 nav,.footer-v2 .footer-connect{padding-top:48px;min-width:0}
+  .footer-v2 .footer-heading{font-size:14px;line-height:20px;font-weight:700;
+    letter-spacing:.02em;text-transform:none;color:#FFFFFF;margin:0 0 14px}
+  .footer-v2 nav a{display:flex;align-items:center;min-height:40px;padding:0;
+    color:#E3F4E8;font-size:14px;line-height:20px}
+  .footer-center-panel{background:#E3F4E8;color:#14201A;border-radius:28px;
+    margin-top:-34px;padding:32px 30px 28px;align-self:start}
+  .footer-center-panel img{background:transparent;border:0;border-radius:0;box-shadow:none}
+  .footer-v2 .footer-connect .footer-socials{gap:8px;margin:0 0 10px}
+  .footer-v2 .footer-connect .footer-socials a{width:44px;height:44px;min-width:44px;min-height:44px}
+  .footer-v2 .footer-connect .footer-contact-line{display:flex;align-items:center;gap:8px;
+    min-height:38px;padding:2px 0;color:#E3F4E8;font-size:13.5px;line-height:19px}
+  .footer-v2 .footer-copy{max-width:1320px;display:grid;grid-template-columns:1fr auto 1fr;
+    align-items:center;gap:16px;padding:18px 40px 26px}
+  .footer-v2 .footer-copy span:last-child{text-align:right}
+}

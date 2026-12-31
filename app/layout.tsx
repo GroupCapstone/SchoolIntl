@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
+import { PwaInstallPrompt } from "@/components/PwaInstallPrompt";
 import { site } from "@/data/site";
 import "./globals.css";
 
@@ -12,6 +13,8 @@ export const metadata: Metadata = {
   title: { default: "SNP International School Siem Reap", template: `%s | ${site.name}` },
   description: site.description,
   applicationName: site.name,
+  manifest: "/manifest.webmanifest",
+  appleWebApp: { capable: true, title: site.shortName, statusBarStyle: "default" },
   authors: [{ name: site.name, url: site.url }],
   creator: site.name,
   publisher: site.name,
@@ -74,6 +77,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Header />
         <main>{children}</main>
         <Footer />
+        <PwaInstallPrompt />
       </body>
     </html>
   );
