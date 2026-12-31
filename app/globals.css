@@ -2629,43 +2629,12 @@ output.form-status { display: block; }
   .footer-connect .footer-contact-line:nth-child(10){grid-column:auto;align-items:flex-start}
 }
 
-/* PWA install recommendation 2026-12-31: every new visit/session,
-   dismiss session only. Not billing. Logo untouched. Connected inner
-   actions gap 2, outer Full, inner 8. Dialog radius 32. */
-.pwa-install{position:fixed;margin:0;z-index:120;left:50%;bottom:20px;transform:translateX(-50%);
-  width:min(560px,calc(100vw - 32px));display:grid;grid-template-columns:64px 1fr;gap:8px 16px;
-  padding:20px;background:#fff;color:#14201A;border:1px solid #D5DDD8;border-radius:32px;
-  font-family:Inter,"Google Sans","Noto Sans Khmer",system-ui,sans-serif}
-.pwa-install-logo{width:64px;height:64px;object-fit:contain;background:transparent}
-.pwa-install-copy{min-width:0}
-.pwa-install-kicker{margin:0 0 2px;color:#14663A;font-size:12px;line-height:16px;font-weight:700;
-  letter-spacing:.06em;text-transform:uppercase}
-.pwa-install h2{margin:0;text-align:left;color:#14201A;font-size:22px;line-height:28px;font-weight:700}
-.pwa-install-copy p{margin:4px 0 0;text-align:left;color:#4A5750;font-size:15px;line-height:22px}
-.pwa-install-copy .pwa-install-help{color:#14663A;font-weight:600}
-.pwa-install-close{position:absolute;top:8px;right:8px;width:48px;height:48px;border:0;
-  border-radius:9999px;background:transparent;color:#14201A;font-size:28px;line-height:1;cursor:pointer}
-.pwa-install-close:hover{background:#E3F4E8}
-.pwa-install-actions{grid-column:1/-1;display:flex;gap:2px;margin-top:4px}
-.pwa-install-actions button{min-height:48px;padding:0 24px;border:0;cursor:pointer;
-  font:600 15px/20px Inter,"Google Sans","Noto Sans Khmer",system-ui,sans-serif}
-.pwa-install-later{flex:1;background:#E3F4E8;color:#14201A;border-radius:9999px 8px 8px 9999px}
-.pwa-install-now{flex:1.4;background:#14663A;color:#fff;border-radius:8px 9999px 9999px 8px}
-.pwa-install-actions button:only-child{border-radius:9999px}
-.pwa-install-now:hover,.pwa-install-now:active{background:#0C3D23}
-.pwa-install-later:hover{background:#EAF3FF}
-.pwa-install button:focus-visible{outline:3px solid #0284C7;outline-offset:3px}
+/* PWA: browser default install prompt only, no custom dialog.
+   Manifest + service worker only. Offline page below. */
 .pwa-offline{max-width:640px;margin:0 auto;padding:72px 20px;text-align:left}
 .pwa-offline h1{color:#14201A}.pwa-offline p{color:#4A5750}
 .pwa-offline a{display:inline-flex;min-height:48px;align-items:center;padding:0 24px;border-radius:9999px;
   background:#14663A;color:#fff;font-weight:700;text-decoration:none}
-@media (max-width:700px){
-  .pwa-install{bottom:12px;width:calc(100vw - 24px);grid-template-columns:52px 1fr;gap:6px 12px;padding:16px}
-  .pwa-install-logo{width:52px;height:52px}
-  .pwa-install h2{font-size:20px;line-height:26px;padding-right:36px}
-  .pwa-install-copy p{font-size:14px;line-height:20px}
-}
-@media (prefers-reduced-motion:reduce){.pwa-install{transition:none}}
 
 /* Footer PC reference adjust 2026-12-31: Deep Green, center Leaf Soft
    raised panel, left School + Programs, right Admissions + Connect.

@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
-import { PwaInstallPrompt } from "@/components/PwaInstallPrompt";
+import { ServiceWorkerRegister } from "@/components/ServiceWorkerRegister";
 import { site } from "@/data/site";
 import "./globals.css";
 
@@ -77,7 +77,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Header />
         <main>{children}</main>
         <Footer />
-        <PwaInstallPrompt />
+        <ServiceWorkerRegister />
       </body>
     </html>
   );
