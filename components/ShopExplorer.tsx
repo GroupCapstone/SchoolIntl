@@ -58,9 +58,9 @@ export function ShopExplorer() {
             <button type="button" className="product-main" onClick={() => setSelected(product)}>
               <span className="product-image">
                 <Image
-                  quality={92}
+                  quality={75}
                   src={product.image}
-                  alt={product.name}
+                  alt={`${product.name} at the SNP International School shop in Siem Reap`}
                   fill
                   sizes="(max-width: 700px) 50vw, 33vw"
                 />
@@ -97,9 +97,9 @@ export function ShopExplorer() {
             </button>
             <div className="product-dialog-image">
               <Image
-                quality={95}
+                quality={75}
                 src={selected.image}
-                alt={selected.name}
+                alt={`${selected.name} product detail at the SNP International School shop in Siem Reap`}
                 fill
                 sizes="(max-width: 700px) 90vw, 520px"
               />

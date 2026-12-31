@@ -145,3 +145,16 @@ Rules:
 - Mobile footer design A Compact Stack: School | Programs, Center, Admissions, Connect With Us after Admissions. Connect heading and icons one row, contact paired clean, Policy · Privacy one line, short responsive, no overlap, no new columns/links/content.
 - Install app: Chrome/any browser default install prompt only. No custom install dialog, no own design, do not intercept beforeinstallprompt. Manifest theme Primary #14663A, background #F6F8F6, standalone, service worker offline fallback only make site installable; browser decides when to prompt.
 - Developer contact dialogue removed: no Contact the developer notice popup/dialogue. No custom install dialog. Do not re-add developer notice.
+
+## Recent owner rules 2027-01-01
+
+- Always commit local git first, show short commit **ID + commit message**. Do not push unless owner commands push. On commanded push: PR route to `main`, watch CI green, squash merge, verify live, show short IDs + messages.
+- Prompt action only two: **Push** and **Next action**. Next action always new/recent, never repeat same boring next action. While work running, only please wait, no prompt options.
+- Screenshot ask: real-time from website URL, **PC view + mobile view, two screenshots**. Local demo screenshot real local render PC + mobile, actual fonts/logo, no mock redraw for website proof.
+- Footer consistency: School, Programs, Center panel, Admissions, **Connect With Us after Admissions** only. Never add columns/links unless owner prompts exact item. Policy · Privacy one line. PC footer confirmed good Deep/Leaf raised center. Mobile footer A Compact Stack simple single Connect list: phone, email, address, hours, Get Directions, no paired/touching complicated rows, no overlap.
+- Install app: Chrome/any browser default install prompt only. No custom PWA dialog, no own design, do not intercept `beforeinstallprompt`. Developer contact dialogue removed, do not re-add.
+- Removed: **News page and menu all**, **Kindergarten page/menu/links all**, **Student Life menu entire** (page direct only, no menu/link/sitemap entry). Menu remain Home, About, Academics, Admissions, Contact. Do not re-add removed pages/menus.
+- SEO slug URLs all pages `-snp` (example `/about-snp`, `/staff-snp`), program pages Siem Reap slugs, old URLs **301** redirect, canonical/sitemap/nav/footer/internal links/llms/schema use new slugs only. Titles/descriptions/H1 unique Siem Reap SNP, image alt descriptive unique, logo alt `SNP International School logo`.
+- Internal links: no broken/old slug/orphan/anchor links. Check all pages before push.
+- Mobile scroll lag: `prefetch={false}` on Links, no prefetch-all/touch prefetch, mouse hover/focus warm only, no hidden canvas/animation loop, hero pause offscreen, image sizes/quality 75, offscreen cards skip paint mobile.
+- Cache clear removed: bump service worker cache version when pages/menus/URLs removed, activate deletes all old caches, removed paths never precached/runtime-cached, `/sw.js` no-cache header.

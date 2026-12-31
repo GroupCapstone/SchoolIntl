@@ -11,7 +11,7 @@ export default function OfflinePage() {
     <section className="pwa-offline">
       <h1>You are offline</h1>
       <p>SNP International School will open again when your internet returns.</p>
-      <Link href="/">Try again</Link>
+      <Link prefetch={false} href="/">Try again</Link>
     </section>
   );
 }

@@ -31,9 +31,9 @@ const stats = [
 
 export const metadata = pageMetadata({
   title: "SNP International School Siem Reap",
-  description: "SNP International School Siem Reap, Cambodia: kindergarten, Grades 1 to 12, English, Khmer and computer skills. Safe, caring quality education since 2013. Book a tour.",
+  description: "SNP International School Siem Reap, Cambodia: Grades 1 to 12, English, Khmer and computer skills. Safe, caring quality education since 2013. Book a tour.",
   path: "/",
-  keywords: ["kindergarten Siem Reap", "primary school Siem Reap", "secondary school Siem Reap", "English school Siem Reap", "computer skills Cambodia", "Prasat Bakong school"],
+  keywords: ["primary school Siem Reap", "secondary school Siem Reap", "English school Siem Reap", "computer skills Cambodia", "Prasat Bakong school"],
   image: "/images/home/cover-walk-school.webp",
   imageAlt: "SNP International School Siem Reap students in uniform walking to school",
 });
@@ -56,7 +56,7 @@ export default function HomePage() {
             <small className="kicker">Why Choose SNP</small>
             <h2>Confidence for parents. Growth for children.</h2>
             <p>Parents choose SNP for safe learning, caring teachers and a bright future.</p>
-            <Link prefetch scroll className="button button-green" href="/book-tour">Book a Tour</Link>
+            <Link prefetch={false} scroll className="button button-green" href="/book-tour-snp">Book a Tour</Link>
           </div>
           <div className="why-grid">
             {whyChoose.map(([title, text]) => (
@@ -82,7 +82,7 @@ export default function HomePage() {
             </div>
           </div>
           <figure>
-            <Image quality={75} src="/images/home/home-uniform.webp" alt="SNP boy and girl in school uniform with backpacks and books" width={1400} height={1050} sizes="(max-width: 900px) 100vw, 880px" loading="lazy" />
+            <Image quality={75} src="/images/home/home-uniform.webp" alt="SNP International School boy and girl in uniform with backpacks and books in Siem Reap" width={1400} height={1050} sizes="(max-width: 900px) 80vw, 880px" loading="lazy" />
             <figcaption>Boys and Girls <span>One school. One pride.</span></figcaption>
           </figure>
         </div>
@@ -97,9 +97,9 @@ export default function HomePage() {
             <WelcomeCta />
           </div>
           <div className="welcome-photo">
-            <Image quality={75} src="/images/home/home-welcome.webp" alt="Welcome to SNP" width={2048} height={1536} sizes="(max-width: 900px) 100vw, 50vw" />
+            <Image quality={75} src="/images/home/home-welcome.webp" alt="Students welcomed at SNP International School campus in Siem Reap" width={2048} height={1536} sizes="(max-width: 900px) 80vw, 50vw" loading="lazy" />
             <div className="trust-badge">
-              <Image quality={75} src={site.logo} alt="SNP logo" width={48} height={48} sizes="48px" loading="lazy" />
+              <Image quality={75} src={site.logo} alt="SNP International School logo" width={48} height={48} sizes="48px" loading="lazy" />
               <div><strong>SNP International School</strong><span>Trusted by parents</span></div>
             </div>
           </div>
@@ -130,14 +130,14 @@ export default function HomePage() {
             <h2>Visit our campus. Meet our teachers. See your child grow.</h2>
             <p>{site.address} · {site.phone} · {site.email}</p>
           </div>
-          <Link prefetch scroll className="button button-green" href="/book-tour">Book a Tour</Link>
+          <Link prefetch={false} scroll className="button button-green" href="/book-tour-snp">Book a Tour</Link>
         </div>
       </section>
 
       <Section tone="ice">
         <div className="split">
           <div className="split-image">
-            <Image quality={75} src="/images/home/home-learning-together.webp" alt="SNP students learning together" fill sizes="(max-width: 900px) 100vw, 50vw" />
+            <Image quality={75} src="/images/home/home-learning-together.webp" alt="SNP International School students learning together in Siem Reap" fill sizes="(max-width: 900px) 85vw, 50vw" loading="lazy" />
           </div>
           <div>
             <small className="kicker">Learning together</small>
@@ -145,7 +145,7 @@ export default function HomePage() {
             <p className="lead">Embrace, Encourage, Empower at {site.campus} in Prasat Bakong, Siem Reap.</p>
             <p>
               <a className="button button-outline" href={site.directionsUrl} target="_blank" rel="noreferrer">Get Directions</a>{" "}
-              <Link prefetch scroll className="button button-green" href="/contact">Get in Touch</Link>
+              <Link prefetch={false} scroll className="button button-green" href="/contact-snp">Get in Touch</Link>
             </p>
           </div>
         </div>

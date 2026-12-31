@@ -6,7 +6,7 @@ import type { Card } from "@/data/content";
 export function PageHero({ kicker, title, text, image, alt }: { kicker: string; title: string; text: string; image?: string; alt?: string }) {
   return (
     <section className="page-hero">
-      {image ? <Image quality={75} src={image} alt={alt ?? ""} fill priority fetchPriority="high" sizes="(max-width: 1600px) 100vw, 1600px" /> : null}
+      {image ? <Image quality={75} src={image} alt={alt ?? "SNP International School students in Siem Reap, Cambodia"} fill priority fetchPriority="high" sizes="(max-width: 1600px) 100vw, 1600px" /> : null}
       <div className="page-hero-inner">
         <small>{kicker}</small>
         <h1>{title}</h1>
@@ -36,7 +36,7 @@ export function CardGrid({ cards, imageCards = false }: { cards: Card[]; imageCa
       {cards.map((card) => (
         <article className={imageCards ? "card card-image" : "card"} key={`${card.kicker}-${card.title}`}>
           {card.image ? (
-            <div className="card-media"><Image quality={75} src={card.image} alt={card.alt ?? card.title} fill sizes="(max-width: 900px) 100vw, 33vw" /></div>
+            <div className="card-media"><Image quality={75} src={card.image} alt={card.alt ?? `${card.title} at SNP International School Siem Reap`} fill sizes="(max-width: 900px) 80vw, 33vw" loading="lazy" /></div>
           ) : null}
           <div className="card-body">
             <small>{card.kicker}</small>
@@ -80,9 +80,9 @@ export function Timeline({ items }: { items: { date: string; title: string; text
 export function CtaBand() {
   return (
     <section className="cta-band" aria-label="Visit SNP">
-      <Link prefetch scroll href="/book-tour">Book a Tour</Link>
-      <Link prefetch scroll href="/admissions">Inquire Now</Link>
-      <Link prefetch scroll href="/contact">Contact Us</Link>
+      <Link prefetch={false} scroll href="/book-tour-snp">Book a Tour</Link>
+      <Link prefetch={false} scroll href="/admissions-snp">Inquire Now</Link>
+      <Link prefetch={false} scroll href="/contact-snp">Contact Us</Link>
     </section>
   );
 }

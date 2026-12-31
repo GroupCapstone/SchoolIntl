@@ -7,7 +7,7 @@ export const schoolFaqs = [
   {
     question: "What grades does SNP International School offer?",
     answer:
-      "SNP offers kindergarten, primary school Grades 1 to 6, secondary school Grades 7 to 12, English programs and computer skills.",
+      "SNP offers primary school Grades 1 to 6, secondary school Grades 7 to 12, English programs and computer skills.",
   },
   {
     question: "Does SNP offer English and computer classes?",

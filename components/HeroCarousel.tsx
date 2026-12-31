@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 const slides = [
   { src: "/images/home/cover-walk-school.webp", alt: "SNP International School Siem Reap uniform students walking to school" },
@@ -15,22 +15,50 @@ export function HeroCarousel() {
   const go = useCallback((next: number) => setIndex((next + slides.length) % slides.length), []);
 
   useEffect(() => {
-    const idle = window.setTimeout(() => setRestReady(true), 2500);
-    return () => window.clearTimeout(idle);
+    // Load slides 2-3 only when the phone is idle, not at a fixed 2.5s
+    // while the parent may already be scrolling. Decode then never
+    // competes with the first scroll.
+    let idleId = 0;
+    let timer = 0;
+    const ready = () => setRestReady(true);
+    if ("requestIdleCallback" in window) {
+      idleId = window.requestIdleCallback(ready, { timeout: 4000 });
+    } else {
+      timer = (window as Window).setTimeout(ready, 2500);
+    }
+    return () => {
+      if (idleId) window.cancelIdleCallback(idleId);
+      if (timer) window.clearTimeout(timer);
+    };
+  }, []);
+
+  // Mobile scroll-lag fix: do not swap/decode a full-width hero image
+  // every 5s while the hero is scrolled offscreen.
+  const heroRef = useRef<HTMLElement>(null);
+  const heroVisible = useRef(true);
+  useEffect(() => {
+    const node = heroRef.current;
+    if (!node || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(
+      (entries) => { heroVisible.current = entries[0]?.isIntersecting ?? true; },
+      { threshold: 0.05 },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
     const timer = window.setInterval(() => {
-      if (!document.hidden) setIndex((current) => (current + 1) % slides.length);
+      if (!document.hidden && heroVisible.current) setIndex((current) => (current + 1) % slides.length);
     }, 5000);
     return () => window.clearInterval(timer);
   }, []);
 
   return (
-    <section className="hero" aria-label="SNP campus photos">
+    <section className="hero" aria-label="SNP campus photos" ref={heroRef}>
       {slides.map((slide, slideIndex) => slideIndex > 0 && !restReady ? null : (
         <div className={slideIndex === index ? "hero-slide on" : "hero-slide"} key={slide.alt} aria-hidden={slideIndex !== index}>
-          <Image quality={75} src={slide.src} alt={slide.alt} fill priority={slideIndex === 0} fetchPriority={slideIndex === 0 ? "high" : "auto"} loading={slideIndex === 0 ? "eager" : "lazy"} sizes="(max-width: 1600px) 100vw, 1600px" />
+          <Image quality={75} src={slide.src} alt={slide.alt} fill priority={slideIndex === 0} fetchPriority={slideIndex === 0 ? "high" : "low"} loading={slideIndex === 0 ? "eager" : "lazy"} sizes="(max-width: 1600px) 100vw, 1600px" />
         </div>
       ))}
       <button type="button" className="hero-arrow hero-arrow-left" aria-label="Previous photo" onClick={() => go(index - 1)}>‹</button>

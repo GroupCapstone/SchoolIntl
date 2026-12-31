@@ -2,15 +2,15 @@
 export type Card = { kicker: string; title: string; text: string; image?: string; alt?: string; points?: string[] };
 
 export const programs: Card[] = [
-  { kicker: "Ages 6 to 12", title: "Children Program", text: "Confident English, four skills, projects and play.", image: "/images/home/home-children-program.webp", alt: "Children Program" },
-  { kicker: "Age 14+", title: "General English", text: "Beginner to Advanced, full time or part time.", image: "/images/home/home-general-english.webp", alt: "General English Program" },
-  { kicker: "Age 10+", title: "Computer Skills", text: "Typing, Office, coding and internet safety.", image: "/images/home/home-computer-skills.webp", alt: "Computer and Digital Skills" },
+  { kicker: "Ages 6 to 12", title: "Children Program", text: "Confident English, four skills, projects and play.", image: "/images/home/home-children-program.webp", alt: "Children learning English in the SNP Children Program in Siem Reap" },
+  { kicker: "Age 14+", title: "General English", text: "Beginner to Advanced, full time or part time.", image: "/images/home/home-general-english.webp", alt: "Students learning General English at SNP International School Siem Reap" },
+  { kicker: "Age 10+", title: "Computer Skills", text: "Typing, Office, coding and internet safety.", image: "/images/home/home-computer-skills.webp", alt: "Students learning computer and digital skills at SNP International School Siem Reap" },
 ];
 
 export const academicPrograms: Card[] = [
-  { kicker: "Ages 6 to 12 · Class 16 to 20", title: "Children Program", text: "Four skill English, games, projects, confidence.", image: "/images/academics/academics-children.webp", alt: "Children Program" },
-  { kicker: "Age 14+ · Class 16-22", title: "General English", text: "Beginner A1 to Advanced C1, full time or part time.", image: "/images/academics/academics-general-english.webp", alt: "General English" },
-  { kicker: "Age 10+ · Class 12-16", title: "Computer Skills", text: "One PC per student. Typing, Office, Scratch, safety.", image: "/images/academics/academics-computer.webp", alt: "Computer Skills" },
+  { kicker: "Ages 6 to 12 · Class 16 to 20", title: "Children Program", text: "Four skill English, games, projects, confidence.", image: "/images/academics/academics-children.webp", alt: "Children in an English class at SNP International School Siem Reap" },
+  { kicker: "Age 14+ · Class 16-22", title: "General English", text: "Beginner A1 to Advanced C1, full time or part time.", image: "/images/academics/academics-general-english.webp", alt: "General English students studying at SNP International School Siem Reap" },
+  { kicker: "Age 10+ · Class 12-16", title: "Computer Skills", text: "One PC per student. Typing, Office, Scratch, safety.", image: "/images/academics/academics-computer.webp", alt: "Students practising computer skills at SNP International School Siem Reap" },
 ];
 
 export const classTimes: Card[] = [
@@ -34,7 +34,7 @@ export const values: Card[] = [
 export const enrollSteps = [
   { title: "Inquire and Visit", text: "Send the application inquiry, book a tour, see campus and meet our team." },
   { title: "Free Placement Check", text: "Free level check. Your child joins the right class by ability, not only by age." },
-  { title: "Choose Program", text: "Kindergarten, Primary Grades 1 to 6, Secondary Grades 7 to 12, English or Computer Skills." },
+  { title: "Choose Program", text: "Primary Grades 1 to 6, Secondary Grades 7 to 12, English or Computer Skills." },
   { title: "Choose Schedule", text: "Morning, afternoon, evening or weekend. Choose the time that fits your family." },
   { title: "Application and Confirm", text: "Complete the application with our office. We confirm program, schedule and next step clearly." },
   { title: "Start Learning", text: "Receive uniform and textbooks for one year enrollment, meet teachers and join class with confidence." },
@@ -48,7 +48,7 @@ export const applicationChecklist = [
 ];
 
 export const intakeHighlights = [
-  "Kindergarten", "Grades 1 to 6", "Grades 7 to 12", "English A1 to C1", "Computer Skills", "Free Placement Check",
+  "Grades 1 to 6", "Grades 7 to 12", "English A1 to C1", "Computer Skills", "Free Placement Check",
 ];
 
 export const tourSteps = [
@@ -64,15 +64,15 @@ export const admissionsFacts: Card[] = [
 ];
 
 export const lifeCards: Card[] = [
-  { kicker: "A Love of Learning", title: "A new page. A new discovery, every day.", text: "", image: "/images/student-life/student-life-sport.webp", alt: "Student life" },
-  { kicker: "Real-Life Skills", title: "English, computing, communication and teamwork.", text: "", image: "/images/student-life/student-life-skills.webp", alt: "Skills for real world" },
-  { kicker: "Every Effort Matters", title: "Celebrating progress together, with family.", text: "", image: "/images/student-life/student-life-awards.webp", alt: "Celebrating progress" },
+  { kicker: "A Love of Learning", title: "A new page. A new discovery, every day.", text: "", image: "/images/student-life/student-life-sport.webp", alt: "SNP students enjoying sport and student life in Siem Reap" },
+  { kicker: "Real-Life Skills", title: "English, computing, communication and teamwork.", text: "", image: "/images/student-life/student-life-skills.webp", alt: "SNP students building real-life English and teamwork skills in Siem Reap" },
+  { kicker: "Every Effort Matters", title: "Celebrating progress together, with family.", text: "", image: "/images/student-life/student-life-awards.webp", alt: "SNP students celebrating learning progress and awards in Siem Reap" },
 ];
 
 export const outdoorCards: Card[] = [
-  { kicker: "Playground", title: "Playground", text: "Safe play, friends, laughter. Children learn to share and lead.", image: "/images/student-life/playground-play.webp", alt: "SNP playground environment" },
-  { kicker: "Garden", title: "Garden", text: "Trees, flowers and nature. Children care for living things.", image: "/images/student-life/playground-garden.webp", alt: "SNP school garden environment" },
-  { kicker: "Sport", title: "Sport", text: "Football, running and team games. Healthy, confident, disciplined.", image: "/images/student-life/playground-sport.webp", alt: "SNP sport field environment" },
+  { kicker: "Playground", title: "Playground", text: "Safe play, friends, laughter. Children learn to share and lead.", image: "/images/student-life/playground-play.webp", alt: "Children playing safely in the SNP International School playground in Siem Reap" },
+  { kicker: "Garden", title: "Garden", text: "Trees, flowers and nature. Children care for living things.", image: "/images/student-life/playground-garden.webp", alt: "Students caring for plants in the SNP International School garden in Siem Reap" },
+  { kicker: "Sport", title: "Sport", text: "Football, running and team games. Healthy, confident, disciplined.", image: "/images/student-life/playground-sport.webp", alt: "Students playing sport on the SNP International School field in Siem Reap" },
 ];
 
 export const achievements = [
@@ -81,17 +81,6 @@ export const achievements = [
   { date: "Mar 15, 2024", title: "Community Leadership Citation", text: "10+ years of accessible community education in Siem Reap." },
 ];
 
-export const newsStories: Card[] = [
-  { kicker: "Sep 1, 2026", title: "Inauguration of Academic Year 2026", text: "SNP officially opens academic year 2026 with a celebratory ceremony.", image: "/images/news/news-academic-year.webp", alt: "SNP academic year opening" },
-  { kicker: "Aug 15, 2026", title: "New Computer and STEM Learning Lab", text: "A new 30 workstation computer lab for digital learning.", image: "/images/news/news-computer-lab.webp", alt: "SNP computer learning" },
-  { kicker: "Jul 28, 2026", title: "Reading Outreach Reaches Over 300 Children", text: "Student volunteers distribute bilingual books across rural Siem Reap villages.", image: "/images/news/news-reading-outreach.webp", alt: "SNP reading outreach" },
-];
-
-export const events = [
-  { date: "Oct 5, 2026", title: "Cambodia Cultural Day", text: "Khmer tradition, dance and art by SNP students and teachers." },
-  { date: "Nov 15, 2026", title: "Annual Awards Ceremony", text: "Celebrate academic excellence at SNP Main Hall, Siem Reap." },
-  { date: "Dec 6, 2026", title: "Open Day and School Tour", text: "Visit SNP, meet teachers, learn about enrollment 2027." },
-];
 
 export const libraryCards: Card[] = [
   { kicker: "Read", title: "Story Books", text: "Stories that build imagination and love of reading." },
@@ -109,16 +98,15 @@ export const libraryQuiet: Card[] = [
 ];
 
 export const campusGallery = [
-  { src: "/images/campus/campus-main.webp", alt: "SNP campus", caption: "Our Campus" },
-  { src: "/images/campus/campus-classroom.webp", alt: "SNP classroom", caption: "Classrooms" },
-  { src: "/images/campus/campus-student-life.webp", alt: "SNP student life", caption: "Student Life" },
-  { src: "/images/campus/campus-welcome.webp", alt: "Welcome to SNP", caption: "Welcome to SNP" },
+  { src: "/images/campus/campus-main.webp", alt: "Main campus buildings at SNP International School in Prasat Bakong, Siem Reap", caption: "Our Campus" },
+  { src: "/images/campus/campus-classroom.webp", alt: "Bright classroom for students at SNP International School Siem Reap", caption: "Classrooms" },
+  { src: "/images/campus/campus-student-life.webp", alt: "Students enjoying campus life at SNP International School Siem Reap", caption: "Student Life" },
+  { src: "/images/campus/campus-welcome.webp", alt: "Welcome area at SNP International School campus in Siem Reap", caption: "Welcome to SNP" },
 ];
 
 export type ProgramOption = { value: string; label: string; detail: string; group: string };
 
 export const programOptions: ProgramOption[] = [
-  { value: "Kindergarten", label: "Kindergarten", detail: "Play, language and confidence", group: "School Program" },
   { value: "Primary School (Grades 1 to 6)", label: "Primary School", detail: "Grades 1 to 6 · English and Khmer", group: "School Program" },
   { value: "Secondary School (Grades 7 to 12)", label: "Secondary School", detail: "Grades 7 to 12 · Future ready", group: "School Program" },
   { value: "Children Program (Ages 6 to 12)", label: "Children English", detail: "Ages 6 to 12 · Four skills", group: "English and Skills" },
@@ -135,9 +123,8 @@ export const scheduleOptions: ProgramOption[] = [
 ];
 
 export const k12Pathways: Card[] = [
-  { kicker: "Kindergarten", title: "Kindergarten", text: "Play, English and Khmer language, social confidence and a love of learning.", image: "/images/academics/academics-kindergarten.webp", alt: "SNP kindergarten children learning through play" },
-  { kicker: "Grades 1 to 6", title: "Primary School", text: "Strong English and Khmer, reading, writing, mathematics, character and confidence.", image: "/images/academics/academics-primary.webp", alt: "SNP primary students reading together" },
-  { kicker: "Grades 7 to 12", title: "Secondary School", text: "Knowledge, English, computer skills, teamwork and preparation for the future.", image: "/images/academics/academics-secondary.webp", alt: "SNP secondary students in computer and science learning" },
+  { kicker: "Grades 1 to 6", title: "Primary School", text: "Strong English and Khmer, reading, writing, mathematics, character and confidence.", image: "/images/academics/academics-primary.webp", alt: "Primary students reading together at SNP International School Siem Reap" },
+  { kicker: "Grades 7 to 12", title: "Secondary School", text: "Knowledge, English, computer skills, teamwork and preparation for the future.", image: "/images/academics/academics-secondary.webp", alt: "Secondary students in computer and science learning at SNP International School Siem Reap" },
 ];
 
 export const libraryActivities = [
