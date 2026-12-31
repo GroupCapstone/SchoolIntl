@@ -8,7 +8,7 @@ export const metadata = pageMetadata({ title: "Contact Our School in Siem Reap, 
 export default function ContactPage() {
   return (
     <>
-      <PageHero kicker="Contact Us" title="We are here to help." text="Admissions, programs and campus visits. We respond within 24 hours." />
+      <PageHero kicker="Contact Us" title="Contact SNP International School in Siem Reap" text="Admissions, programs and campus visits. We respond within 24 hours." />
       <Section>
         <div className="split">
           <div>

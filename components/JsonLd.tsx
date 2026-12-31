@@ -12,11 +12,6 @@ const pageNames: Record<string, string> = {
   "/campus-view": "Campus View in Prasat Bakong Siem Reap",
   "/shop": "School Shop Uniform and Equipment",
   "/library": "School Library",
-  "/policy": "Policy",
-  "/privacy": "Privacy Policy",
-  "/school-calendar": "School Academic Calendar",
-  "/key-stages": "Key Stages Curriculum",
-  "/facilities-partnerships": "Facilities and Partnerships",
 };
 
 const graph = {
@@ -37,7 +32,7 @@ const graph = {
       telephone: "+855882299472",
       address: {
         "@type": "PostalAddress",
-        streetAddress: "Kouk Thnout Village, Kandaek Commune, Prasat Bakong District",
+        streetAddress: "Phum Kouk Tnaot, Kandaek, Prasat Bakong",
         addressLocality: "Siem Reap",
         addressRegion: "Siem Reap",
         addressCountry: "KH",
@@ -79,6 +74,7 @@ const graph = {
         },
       ],
       hasMap: site.directionsUrl,
+      sameAs: ["https://m.facebook.com/snpissiemreap/"],
       knowsLanguage: ["en", "km"],
       hasOfferCatalog: {
         "@type": "OfferCatalog",

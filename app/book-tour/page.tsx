@@ -11,7 +11,7 @@ export default function BookTourPage() {
     <>
       <PageHero
         kicker="Book a Tour"
-        title="See SNP with your own eyes."
+        title="Book a School Tour in Siem Reap"
         text="Walk our campus, meet teachers, ask anything. Parents welcome."
         image="/images/book-tour/book-tour-welcome.webp"
         alt="Book a Tour"

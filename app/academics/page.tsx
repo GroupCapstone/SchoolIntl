@@ -1,4 +1,5 @@
 import { pageMetadata } from "@/lib/seo";
+import Link from "next/link";
 import { CardGrid, CtaBand, PageHero, Section, SectionHeading } from "@/components/Sections";
 import { academicPrograms, classTimes, englishLevels, k12Pathways } from "@/data/content";
 
@@ -9,8 +10,8 @@ export default function AcademicsPage() {
     <>
       <PageHero
         kicker="Academics"
-        title="Learning is the secret of our life."
-        text="Kindergarten to Grade 12. English, Khmer, computer skills, right level, caring teachers."
+        title="Kindergarten to Grade 12 in Siem Reap"
+        text="SNP International School in Siem Reap offers kindergarten, primary Grades 1-6, secondary Grades 7-12, English, Khmer and computer skills with caring teachers and a free placement check for every learner."
         image="/images/academics/academics-children.webp"
         alt="Children Program"
       />
@@ -32,6 +33,27 @@ export default function AcademicsPage() {
       <Section>
         <SectionHeading kicker="English Levels" title="One pathway, step by step." />
         <CardGrid cards={englishLevels} />
+      </Section>
+      <Section>
+        <SectionHeading kicker="Programs in Siem Reap" title="Which program fits your child?" text="Compare programs, then talk with our office. Fees: Ask Office." />
+        <table>
+          <thead><tr><th scope="col">Program</th><th scope="col">Ages / Grades</th><th scope="col">Focus</th><th scope="col">Next step</th></tr></thead>
+          <tbody>
+            <tr><td>Kindergarten</td><td>Early years</td><td>Play, language, confidence</td><td><Link href="/admissions">Kindergarten admissions in Siem Reap</Link></td></tr>
+            <tr><td>Primary School</td><td>Grades 1-6</td><td>English, Khmer, strong basics</td><td><Link href="/book-tour">Book a primary school tour</Link></td></tr>
+            <tr><td>Secondary School</td><td>Grades 7-12</td><td>Knowledge, skills, future ready</td><td><Link href="/contact">Ask about secondary school places</Link></td></tr>
+            <tr><td>English Program</td><td>Children and General A1-C1</td><td>Speaking, reading, writing</td><td><Link href="/admissions#inquire">Free English placement check</Link></td></tr>
+            <tr><td>Computer Skills</td><td>Age 10+</td><td>Typing, Office, coding, safety</td><td><Link href="/library">Visit our school library</Link></td></tr>
+          </tbody>
+        </table>
+        <p className="lead">New to SNP? Read <Link href="/about">about our Siem Reap school</Link>, see <Link href="/student-life">student life on campus</Link>, check <Link href="/news">school news and events</Link>, or <Link href="/">return to the SNP homepage</Link>.</p>
+        <h2>Common parent questions</h2>
+        <h3>What grades does SNP offer in Siem Reap?</h3>
+        <p>Kindergarten and Grades 1 to 12, plus Children English, General English A1-C1, Khmer and computer skills.</p>
+        <h3>How do parents choose the right level?</h3>
+        <p>Our office gives a free placement check, then recommends the right program and schedule for your child.</p>
+        <h3>How much are school fees?</h3>
+        <p>Ask Office. Our team confirms current fees, places and enrollment directly with parents.</p>
       </Section>
       <CtaBand />
     </>

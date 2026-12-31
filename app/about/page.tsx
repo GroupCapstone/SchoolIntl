@@ -9,8 +9,8 @@ const principal = "/images/structure/principal.webp";
 const schoolOffice = "/images/structure/school-office.webp";
 const teachers = "/images/structure/teachers.webp";
 const founderImage = "/images/about/about-founder-office-v2.webp";
-const academicLead = "/images/structure/academic-lead.webp";
-const studentSupport = "/images/structure/student-support.webp";
+const academicLead = "/images/structure/structure-academicLead.webp";
+const studentSupport = "/images/structure/structure-studentSupport.webp";
 
 export const metadata = pageMetadata({ title: "About Our School in Siem Reap, Cambodia", description: "About SNP International School Siem Reap since 2013: founder message, mission and values, school structure, teachers and all staff.", path: "/about", keywords: ["about international school Siem Reap", "school founder Cambodia"], image: "/images/about/about-classroom.webp" });
 
@@ -28,7 +28,7 @@ export default function AboutPage() {
     <>
       <PageHero
         kicker="About Us · Since 2013"
-        title="Growing together, every day."
+        title="About SNP International School Siem Reap"
         text="Founded in 2013 in Prasat Bakong, Siem Reap. Quality bilingual learning, practical skills, student excellence."
         image="/images/about/about-classroom.webp"
         alt="SNP classroom"
