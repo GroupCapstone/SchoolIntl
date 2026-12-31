@@ -300,3 +300,14 @@ input/search/select/textarea/form panel, card 28, small card/menu 16, dialog 32,
 list/table, divider Borderline, notice popup, footer Sky, toast.
 Parent confidence first: safe, quality, family, technology. No fake data, prices Ask Office.
 ```
+
+## SEO skills, plan, and standby mode
+
+Owner direction 2026-12-31: store the skill, the plan, and standby mode in this repo project so other AI agents know them.
+
+- Full plan: `docs/SEO-STANDBY-PLAN.md`. Read it after this primary skill and `AGENTS.md` for any SEO, GBP, GSC, citation, review, or program page work.
+- Both SEO skills, use together: **jacky-chou-seo-playbook** at `~/workspace/custom-skills/jacky-chou-seo-playbook/SKILL.md` on the owner machine, and **seo-suite** version 0.48.5 at `~/workspace/custom-skills/seo-suite/SKILL.md`, source https://github.com/everyinfra/seo-skills. Do not copy full skill text into this repo. Do not run seo-suite scripts blindly.
+- Standby mode stands: do not claim GBP now, no external edit, no push, no docs branch delete from the plan alone. Resume one exact item only on owner go and confirm.
+- Exact NAP: SNP International School, Phum Kouk Tnaot, Kandaek, Prasat Bakong, Siem Reap, Cambodia, +855 88 22 99 472, snpisdirector@gmail.com, https://snpis.eu.cc, Facebook verified https://m.facebook.com/snpissiemreap/ only.
+- GSC blocked 2026-12-31: sign-in failed, sitemap not submitted, owner Secure Vault password update or personal sign-in, then retry. Never ask for a password in chat.
+- Next order: 1 GSC setup, 2 program pages, 3 docs branch delete exact confirm, 4 GBP claim later existing listing only.
