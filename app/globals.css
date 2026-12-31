@@ -1862,52 +1862,6 @@ body { padding-top: var(--header-h); }
   .news-simple-hero { padding: 44px 20px 0; }
 }
 
-/* Center notice, shown after scrolling to Welcome. Red only on the Notice word. */
-.notice-overlay {
-  position: fixed; inset: 0; z-index: 120;
-  display: grid; place-items: center; padding: 20px;
-  background: rgba(0,0,0,.52);
-}
-.footer-notice-popup {
-  width: min(520px, 100%); box-sizing: border-box;
-  background: #fff; color: #000; text-align: left;
-  border: 2px solid #111; border-radius: 22px;
-  padding: 24px 26px 26px;
-  box-shadow: none; text-shadow: none;
-  animation: notice-in .28s ease-out;
-}
-@keyframes notice-in {
-  from { opacity: 0; transform: translateY(14px) scale(.97); }
-  to { opacity: 1; transform: none; }
-}
-.footer-notice-head { display: flex; align-items: center; justify-content: flex-start; position: relative; text-align: left; }
-.footer-notice-head span {
-  background: transparent; color: #D92323; border-radius: 0;
-  padding: 0; font-size: 15px; font-weight: 900;
-  letter-spacing: .18em; text-transform: uppercase;
-}
-.footer-notice-head button {
-  position: absolute; right: -6px; top: -8px;
-  width: 38px; height: 38px; border: 0; border-radius: 50%;
-  background: #000; color: #fff; font-size: 24px; line-height: 1; cursor: pointer;
-}
-.footer-notice-popup p { margin: 20px 0; color: #000; font-size: 18px; font-weight: 650; line-height: 1.65; text-align: left; text-shadow: none; }
-.notice-contact {
-  display: grid; gap: 3px; background: #0284C7; color: #fff;
-  border-radius: 14px; padding: 14px 16px; text-decoration: none;
-  text-align: left; box-shadow: none; text-shadow: none;
-}
-.notice-contact strong { font-size: 17px; }
-.notice-contact span { font-size: 15px; font-weight: 700; overflow-wrap: anywhere; }
-@media (max-width: 700px) {
-  .notice-overlay { padding: 14px; }
-  .footer-notice-popup { padding: 22px 18px; }
-  .footer-notice-popup p { font-size: 16.5px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .footer-notice-popup, .footer-notice-head span { animation: none; }
-}
-
 /* Mobile admissions fix 2026-12-31: SNP 12-token, responsive type, ask before push */
 /* Dark royal bands become Deep Green; sky band solid Sky only, no gradient */
 .page-hero, .visit-band { background: #0C3D23; }
@@ -2437,14 +2391,6 @@ a:focus-visible, button:focus-visible { outline:3px solid #0284C7; outline-offse
   display:flex; align-items:center; min-height:48px; padding:0; line-height:24px; }
 .footer-center-panel img { background:transparent; border:0; border-radius:0; box-shadow:none; }
 .footer-center-panel .brand-since { font-size:11px; line-height:16px; }
-/* Footer notice: dialog radius 32, Error token, Primary contact, 48px close */
-.footer-notice-popup { border:1px solid #D5DDD8; border-radius:32px; color:#14201A; }
-.footer-notice-head span { color:#C62828; }
-.footer-notice-head button { width:48px; height:48px; background:#0C3D23; }
-.footer-notice-popup p { color:#14201A; }
-.notice-contact { background:#14663A; color:#FFFFFF; border-radius:16px; }
-.notice-contact:hover { background:#0C3D23; }
-.notice-contact:focus-visible { outline:3px solid #0284C7; outline-offset:3px; }
 /* Mobile: brand truly centered, quick label 10px icon 20px, menu 13px/48px,
    footer Admissions full width so no empty half column. No new items. */
 @media (max-width:900px) {
@@ -2473,7 +2419,7 @@ a:focus-visible, button:focus-visible { outline:3px solid #0284C7; outline-offse
 .main-nav-inner .nav-title > a.active,
 .main-nav-inner > .nav-item.open .nav-title > a { color:#FFFFFF!important; font-weight:700; }
 @media (prefers-reduced-motion:reduce) {
-  .main-nav .nav-caret, .quick-links a, .notice-contact { transition:none; }
+  .main-nav .nav-caret, .quick-links a { transition:none; }
 }
 
 /* Footer order + short responsive 2026-12-31 (owner prompt):
@@ -2508,8 +2454,8 @@ a:focus-visible, button:focus-visible { outline:3px solid #0284C7; outline-offse
 }
 
 /* Semantic dialog/output elements keep the existing visual design. */
-dialog.footer-notice-popup, dialog.product-dialog, dialog.calendar-panel { border: 0; color: inherit; }
-dialog.footer-notice-popup:not([open]), dialog.product-dialog:not([open]), dialog.calendar-panel:not([open]) { display: none; }
+dialog.product-dialog, dialog.calendar-panel { border: 0; color: inherit; }
+dialog.product-dialog:not([open]), dialog.calendar-panel:not([open]) { display: none; }
 output.form-status { display: block; }
 
 /* Footer bad screenshot fix 2026-12-31 (owner): mobile/tablet short.
