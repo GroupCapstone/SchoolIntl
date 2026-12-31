@@ -1,7 +1,7 @@
 import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
-import { CardGrid, CtaBand, Facts, PageHero, Section, SectionHeading } from "@/components/Sections";
+import { CtaBand, Facts, PageHero, Section, SectionHeading } from "@/components/Sections";
 import { values } from "@/data/content";
 import { staffList, teacherList } from "@/data/people";
 const headOfSchool = "/images/structure/head-of-school.webp";

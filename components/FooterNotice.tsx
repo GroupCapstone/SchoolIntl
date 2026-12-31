@@ -31,14 +31,8 @@ export function FooterNotice() {
   };
 
   return (
-    <div className="notice-overlay" role="presentation" onClick={close}>
-      <aside
-        className="footer-notice-popup"
-        role="dialog"
-        aria-modal="true"
-        aria-label="Website notice"
-        onClick={(event) => event.stopPropagation()}
-      >
+    <div className="notice-overlay" role="presentation" onClick={(event) => { if (event.target === event.currentTarget) close(); }}>
+      <dialog open className="footer-notice-popup" aria-label="Website notice">
         <div className="footer-notice-head">
           <span>Notice</span>
           <button type="button" onClick={close} aria-label="Close notice">×</button>
@@ -48,7 +42,7 @@ export function FooterNotice() {
           <strong>Contact the developer</strong>
           <span>{site.infoEmail}</span>
         </a>
-      </aside>
+      </dialog>
     </div>
   );
 }
