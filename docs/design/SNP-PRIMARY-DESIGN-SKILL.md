@@ -307,7 +307,10 @@ Owner direction 2026-12-31: store the skill, the plan, and standby mode in this 
 
 - Full plan: `docs/SEO-STANDBY-PLAN.md`. Read it after this primary skill and `AGENTS.md` for any SEO, GBP, GSC, citation, review, or program page work.
 - Both SEO skills, use together: **jacky-chou-seo-playbook** at `~/workspace/custom-skills/jacky-chou-seo-playbook/SKILL.md` on the owner machine, and **seo-suite** version 0.48.5 at `~/workspace/custom-skills/seo-suite/SKILL.md`, source https://github.com/everyinfra/seo-skills. Do not copy full skill text into this repo. Do not run seo-suite scripts blindly.
-- Standby mode stands: do not claim GBP now, no external edit, no push, no docs branch delete from the plan alone. Resume one exact item only on owner go and confirm.
+- Standby mode stands: do not claim GBP now, no external edit, no push from the plan alone. Resume one exact item only on owner go and confirm.
 - Exact NAP: SNP International School, Phum Kouk Tnaot, Kandaek, Prasat Bakong, Siem Reap, Cambodia, +855 88 22 99 472, snpisdirector@gmail.com, https://snpis.eu.cc, Facebook verified https://m.facebook.com/snpissiemreap/ only.
+- Done 2026-12-31: program pages **main 766106f2** CI green live 5 routes, Connect With Us footer icons **main 0920bf45** CI #62 green live, PageSpeed fix **main 49cefc26** CI green live, retest quota 429 no score invented.
+- PR3 closed without merging, no useful docs-only data lost, only docs-only `README.md` ordered removed.
+- Docs branch delete admin blocker: owner confirmed delete **docs** keep **main**, default branch still **docs**, set-default and delete API 403, owner Settings Branches default **docs to main** then delete **docs**.
 - GSC blocked 2026-12-31: sign-in failed, sitemap not submitted, owner Secure Vault password update or personal sign-in, then retry. Never ask for a password in chat.
-- Next order: 1 GSC setup, 2 program pages, 3 docs branch delete exact confirm, 4 GBP claim later existing listing only.
+- Next order: 1 GSC setup, 2 docs branch delete owner admin step, 3 GBP claim later existing listing only, 4 Ahrefs, reviews, citations, PageSpeed retest, AI search.
