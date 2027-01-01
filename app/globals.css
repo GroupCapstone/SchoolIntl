@@ -2828,3 +2828,53 @@ section[id],div[id],.uniform{scroll-margin-top:0}
 @media (max-width:700px){
   #book-tour .mail-form{content-visibility:auto;contain-intrinsic-size:auto 940px}
 }
+
+/* Dropdown connected + console fix 2027-01-01 owner screenshot:
+   panel shape connects active/open menu button (gap 2, inner 8),
+   short label list only, no description column, rows slide
+   one by one fast stagger, Leaf Soft panel easy recognize,
+   quick links 2 left + 2 right PC/mobile, footer untouched. */
+.nav-item{position:relative}
+.nav-dropdown{left:0;right:auto;top:calc(100% + 2px);width:260px;min-width:260px;max-width:calc(100vw - 24px);
+  padding:8px;background:#E3F4E8;border:1px solid #14663A;border-radius:8px 28px 28px 28px;
+  box-shadow:0 16px 40px rgba(12,61,35,.18);transform:translateY(-4px)}
+.nav-item.open .nav-dropdown{animation:dropdownSlideDown .18s cubic-bezier(.22,1,.36,1) both;transform:translateY(0)}
+.nav-dropdown a{display:flex;align-items:center;
+  min-height:48px;padding:11px 14px;border-radius:0;background:transparent;color:#14201A}
+.nav-dropdown a + a{margin-top:2px}
+.nav-dropdown a::before{display:none}
+.nav-dropdown strong{font-size:14px;font-weight:800;line-height:20px;white-space:nowrap;color:#0C3D23}
+.nav-dropdown a:hover,.nav-dropdown a:focus{background:transparent;color:#14663A;transform:none}
+.nav-dropdown a:hover strong,.nav-dropdown a:focus strong{color:#14663A}
+@keyframes dropdownRowSlide{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:translateX(0)}}
+.nav-item.open .nav-dropdown a{animation:dropdownRowSlide .2s cubic-bezier(.22,1,.36,1) both}
+.nav-item.open .nav-dropdown a:nth-child(1){animation-delay:.02s}
+.nav-item.open .nav-dropdown a:nth-child(2){animation-delay:.05s}
+.nav-item.open .nav-dropdown a:nth-child(3){animation-delay:.08s}
+.nav-item.open .nav-dropdown a:nth-child(4){animation-delay:.11s}
+.nav-item.open .nav-dropdown a:nth-child(5){animation-delay:.14s}
+.nav-item.open .nav-dropdown a:nth-child(6){animation-delay:.17s}
+.nav-item.open .nav-dropdown a:nth-child(7){animation-delay:.2s}
+.nav-item.open .nav-dropdown a:nth-child(8){animation-delay:.23s}
+@media (max-width:900px){
+  .nav-dropdown{position:fixed;left:12px;right:12px;top:calc(var(--main-nav-h) + 2px);width:auto;min-width:0;
+    border-radius:28px 8px 28px 28px}
+  .nav-dropdown a{padding:11px 12px}
+}
+@media (prefers-reduced-motion:reduce){
+  .nav-item.open .nav-dropdown,.nav-item.open .nav-dropdown a{animation:none}
+}
+@keyframes dropdownPanelIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.nav-item.open .nav-dropdown{animation:dropdownPanelIn .18s cubic-bezier(.22,1,.36,1) both}
+@media (max-width:900px){.nav-dropdown{transform:none}.nav-item.open .nav-dropdown{transform:none}}
+
+/* Dropdown card centered under main menu list 2027-01-01 owner:
+   card center aligns main menu list center PC + mobile.
+   Text list only, no white row shape, footer untouched. */
+.main-nav-inner{position:relative}
+.main-nav-inner>.nav-item{position:static}
+.nav-dropdown{left:50%;right:auto;margin-left:-130px;border-radius:28px}
+@media (max-width:900px){
+  .nav-dropdown{position:fixed;left:50%;right:auto;width:min(366px,calc(100vw - 24px));min-width:0;
+    margin-left:calc(min(366px,calc(100vw - 24px)) / -2);border-radius:28px}
+}
