@@ -1,6 +1,6 @@
 import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
-import { CtaBand, PageHero, Section, SectionHeading } from "@/components/Sections";
+import { PageHero, Section, SectionHeading } from "@/components/Sections";
 import { staffList, teacherList } from "@/data/people";
 
 export const metadata = pageMetadata({ title: "Our Staff and Teachers in Siem Reap, Cambodia", description: "Meet the SNP International School staff and teachers in Prasat Bakong, Siem Reap: safe, clean, supported campus and caring guidance since 2013.", path: "/staff-snp", keywords: ["school staff Siem Reap", "school teachers Cambodia", "SNP staff"], image: "/images/structure/teachers.webp", imageAlt: "Teachers at SNP International School in Prasat Bakong, Siem Reap" });
@@ -9,14 +9,14 @@ export default function StaffPage() {
   return (
     <>
       <PageHero
-        kicker="Our Staff · Since 2013"
+        kicker="Staff · Since 2013"
         title="SNP Staff and Teachers Siem Reap"
-        text="Safe, clean, supported campus. Strong learning, caring guidance for every student."
+        text="Strong learning. Caring guidance. Safe campus."
         image="/images/structure/teachers.webp"
         alt="Teachers at SNP International School in Prasat Bakong, Siem Reap"
       />
       <Section id="staff">
-        <SectionHeading kicker="Our Staff" title="All staff. Safe, clean, supported campus." />
+        <SectionHeading kicker="Staff" title="Our Staff" />
         <div className="people-grid">
           {staffList.map((person) => (
             <article key={person.role}>
@@ -28,7 +28,7 @@ export default function StaffPage() {
         </div>
       </Section>
       <Section tone="ice" id="teachers">
-        <SectionHeading kicker="Our Teachers" title="Strong learning, caring guidance." />
+        <SectionHeading kicker="Teachers" title="Our Teachers" />
         <div className="people-grid teacher-grid">
           {teacherList.map((person) => (
             <article key={person.role + person.image.slice(-24)}>
@@ -39,7 +39,6 @@ export default function StaffPage() {
           ))}
         </div>
       </Section>
-      <CtaBand />
     </>
   );
 }

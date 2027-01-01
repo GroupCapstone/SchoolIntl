@@ -2878,3 +2878,38 @@ section[id],div[id],.uniform{scroll-margin-top:0}
   .nav-dropdown{position:fixed;left:50%;right:auto;width:min(366px,calc(100vw - 24px));min-width:0;
     margin-left:calc(min(366px,calc(100vw - 24px)) / -2);border-radius:28px}
 }
+
+/* Admissions form mobile lag fix 2027-01-01: prefetch already off
+   admissions links, info/step cards already offscreen-skip mobile.
+   Application form (6 fields) deep below hero painted on scroll
+   even offscreen mobile. Offscreen form skips layout/paint.
+   Design unchanged, PC untouched. */
+@media (max-width:700px){
+  #application .mail-form{content-visibility:auto;contain-intrinsic-size:auto 1060px}
+}
+
+/* Contact lag recheck 2027-01-01: prefetch already off contact/CtaBand
+   links, favicon weight already fixed. Contact form below contact
+   info painted on scroll even offscreen mobile. Offscreen form
+   skips layout/paint. Design unchanged, PC untouched. */
+@media (max-width:700px){
+  #contact .mail-form{content-visibility:auto;contain-intrinsic-size:auto 720px}
+  #contact .contact-lines{content-visibility:auto;contain-intrinsic-size:auto 320px}
+}
+
+/* Homepage sections mobile lag fix 2027-01-02: hero already idle/
+   visible-only, program cards already offscreen-skip mobile. Why,
+   uniform, welcome photo, stats, visit, split, FAQ and CTA sections
+   below hero painted on scroll even offscreen mobile. Offscreen
+   sections/items skip layout/paint. Design unchanged, PC untouched. */
+@media (max-width:700px){
+  .why-grid article{content-visibility:auto;contain-intrinsic-size:auto 160px}
+  .uniform figure,.welcome-photo{content-visibility:auto;contain-intrinsic-size:auto 340px}
+  .uniform-items>div,.stats-grid>div{content-visibility:auto;contain-intrinsic-size:auto 120px}
+  .visit-band,.split,.cta-band{content-visibility:auto;contain-intrinsic-size:auto 320px}
+  .faq-list details{content-visibility:auto;contain-intrinsic-size:auto 90px}
+}
+
+/* PageSpeed retest 2027-01-02: footer SINCE Primary Green contrast.
+   Header SINCE Sky rule and logo untouched. */
+.footer-center-panel .brand-since{color:#14663A}

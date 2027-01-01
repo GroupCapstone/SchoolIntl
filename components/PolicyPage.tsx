@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CtaBand, PageHero, Section, SectionHeading } from "./Sections";
+import { PageHero, Section, SectionHeading } from "./Sections";
 import { site } from "@/data/site";
 
 type PolicySection = {
@@ -80,7 +80,6 @@ export function PolicyPage({
       <Section tone="ice">
         <SectionHeading kicker={promiseKicker} title={promiseTitle} text={promiseText} />
       </Section>
-      <CtaBand />
     </>
   );
 }

@@ -1,6 +1,6 @@
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
-import { CardGrid, CtaBand, PageHero, Section, SectionHeading } from "@/components/Sections";
+import { CardGrid, PageHero, Section, SectionHeading } from "@/components/Sections";
 import { libraryCards, libraryQuiet } from "@/data/content";
 import { LibraryExplorer } from "@/components/LibraryExplorer";
 
@@ -10,34 +10,33 @@ export default function LibraryPage() {
   return (
     <>
       <PageHero
-        kicker="SNP Library"
+        kicker="Library"
         title="School Library in Siem Reap"
-        text="A calm place for children to love books and learning."
+        text="A calm place to read and learn."
         image="/images/library/library-hero.webp"
         alt="Students reading in the school library at SNP International School Siem Reap"
       />
       <Section>
-        <SectionHeading kicker="Explore Activities" title="Read. Learn. Study. Discover." text="Tap an activity to explore library life at SNP." />
+        <SectionHeading kicker="Explore" title="Read and Discover" text="Tap an activity to explore." />
         <LibraryExplorer />
       </Section>
       <Section tone="ice">
-        <SectionHeading title="Books for reading, study, homework and discovery." />
+        <SectionHeading title="Books and Study" />
         <CardGrid cards={libraryCards} />
         <div className="library-note">
           <strong>Visit our library</strong>
-          Parents can see library during school tour.
+          See the library on your school tour.
           <p><Link prefetch={false} scroll className="button button-green" href="/book-tour-snp">Book a Tour</Link></p>
         </div>
       </Section>
       <Section tone="ice">
         <SectionHeading
-          kicker="Quiet. Read. Imagine."
-          title="Library is not a shop."
-          text="Nothing to buy here. A quiet place to read, research and imagine."
+          kicker="Quiet"
+          title="Read and Imagine"
+          text="A quiet place to read and research."
         />
         <CardGrid cards={libraryQuiet} />
       </Section>
-      <CtaBand />
     </>
   );
 }

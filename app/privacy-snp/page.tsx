@@ -16,17 +16,17 @@ export default function PrivacyPageRoute() {
     <PolicyPage
       kicker="Privacy"
       heroTitle="School Privacy Policy in Siem Reap"
-      heroText="Information protected with care. Student, family and website privacy in one place."
+      heroText="Student, family and website privacy in one place."
       heading="Privacy"
-      intro="One privacy page, two clear parts. Part one is school privacy: student records, parent contact, safety, photos and parent rights. Part two is website privacy: online forms, cookies, technical data and visitor rights."
+      intro="Part one: student records, parent contact, safety, photos and rights. Part two: website forms, cookies, technical data and visitor rights."
       groups={[
         { heading: "School Privacy", sections: schoolPrivacySections },
         { heading: "Website Privacy", sections: websitePrivacySections },
       ]}
       currentPath="/privacy-snp"
-      promiseKicker="Privacy Promise"
-      promiseTitle="Only what is needed. Nothing sold."
-      promiseText="Families can update emergency contacts, authorized pickup adults and media consent through the school office."
+      promiseKicker="Promise"
+      promiseTitle="Only What Is Needed"
+      promiseText="Update contacts, pickup adults and media consent at the office."
     />
   );
 }

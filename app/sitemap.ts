@@ -44,7 +44,7 @@ const images: Record<string, string> = {
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date("2026-12-31T00:00:00+07:00");
+  const lastModified = new Date("2027-01-02T00:00:00+07:00");
   return routes.map((route) => ({
     url: `${site.url}${route === "/" ? "" : route}`,
     lastModified,

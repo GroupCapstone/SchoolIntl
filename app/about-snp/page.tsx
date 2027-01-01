@@ -1,8 +1,7 @@
 import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
-import { CtaBand, Facts, PageHero, Section, SectionHeading } from "@/components/Sections";
-import { values } from "@/data/content";
+import { PageHero, Section, SectionHeading } from "@/components/Sections";
 import { teacherList } from "@/data/people";
 const headOfSchool = "/images/structure/head-of-school.webp";
 const principal = "/images/structure/principal.webp";
@@ -23,35 +22,38 @@ const structure = [
   ["School Office", "Admissions, parents and support.", schoolOffice],
 ] as const;
 
+const mission = [
+  { kicker: "Mission", title: "Quality Education", text: "Strong English, digital skills, discipline and confidence for every student." },
+  { kicker: "Vision", title: "Ready for the Future", text: "Knowledge and skills for further study, careers and community leadership." },
+  { kicker: "Values", title: "Character First", points: ["Discipline and accountability", "Integrity and kindness", "Curiosity and innovation"] },
+] as const;
+
 export default function AboutPage() {
   return (
     <>
       <PageHero
-        kicker="About Us · Since 2013"
+        kicker="About · Since 2013"
         title="About SNP International School Siem Reap"
-        text="Founded in 2013 in Prasat Bakong, Siem Reap. Quality bilingual learning, practical skills, student excellence."
+        text="Founded in 2013 in Prasat Bakong, Siem Reap. Bilingual learning, practical skills, strong character."
         image="/images/about/about-classroom.webp"
         alt="Students learning in a classroom at SNP International School Siem Reap"
       />
       <Section>
-        <SectionHeading kicker="Our Story" title="Build Yourselves Before Helping Others" />
+        <SectionHeading kicker="Story" title="Since 2013" />
         <p className="lead" style={{ maxWidth: 860, margin: "0 auto", textAlign: "left" }}>
-          SNP began with first classrooms for English and computer literacy for local children. Today, graduates and active learners grow with bilingual fluency, computing skill and moral values.
+          SNP began with English and computer classes for local children. Today, students build bilingual fluency, computing skill and moral values.
         </p>
-        <div style={{ display: "flex", justifyContent: "center" }}>
-          <Facts items={["Established March 2013", "Prasat Bakong, Siem Reap", "English + Khmer"]} />
-        </div>
       </Section>
       <Section tone="ice" id="mission">
-        <SectionHeading kicker="Our Mission and Values" title="Quality bilingual education and sustainable community impact." />
+        <SectionHeading kicker="Mission" title="Quality, character, community" />
         <div className="mission-flow">
-          {values.map((card, index) => (
+          {mission.map((card, index) => (
             <article key={card.kicker}>
               <span className="mission-step">{String(index + 1).padStart(2, "0")}</span>
               <small>{card.kicker}</small>
               <h3>{card.title}</h3>
-              {card.text ? <p>{card.text}</p> : null}
-              {card.points ? <ul>{card.points.map((point) => <li key={point}>{point}</li>)}</ul> : null}
+              {"text" in card ? <p>{card.text}</p> : null}
+              {"points" in card ? <ul>{card.points.map((point) => <li key={point}>{point}</li>)}</ul> : null}
             </article>
           ))}
         </div>
@@ -64,18 +66,17 @@ export default function AboutPage() {
           <div>
             <small className="kicker">Founder</small>
             <h2>Sovanna Ean</h2>
-            <p className="lead">Founder and Managing Director. A former Buddhist monk of 15 years, with a bachelor degree in tourism and a master degree in management.</p>
-            <p className="lead">Leadership, teachers and family partners work together for student growth and campus safety.</p>
-            <Link prefetch={false} scroll className="button button-green" href="/book-tour-snp">Meet Us on Campus</Link>
+            <p className="lead">Founder and Managing Director. Former Buddhist monk of 15 years. Bachelor degree in tourism, master degree in management.</p>
+            <Link prefetch={false} scroll className="button button-green" href="/book-tour-snp">Book a Visit</Link>
           </div>
         </div>
       </Section>
       <Section id="structure">
-        <SectionHeading kicker="School Structure" title="Simple, official management." />
+        <SectionHeading kicker="Structure" title="Clear leadership" />
         <div className="official-board" aria-label="Official school structure board">
           <article className="board-card board-head">
             <Image quality={75} src={structure[0][2]} alt={`${structure[0][0]} at SNP International School Siem Reap`} width={640} height={800} sizes="(max-width: 900px) 70vw, 320px" />
-            <div><small>Official Board</small><h3>{structure[0][0]}</h3><p>{structure[0][1]}</p></div>
+            <div><small>Leadership</small><h3>{structure[0][0]}</h3><p>{structure[0][1]}</p></div>
           </article>
           <div className="board-line" aria-hidden="true" />
           <article className="board-card board-principal">
@@ -94,7 +95,7 @@ export default function AboutPage() {
         </div>
       </Section>
       <Section tone="ice" id="teachers">
-        <SectionHeading kicker="Our Teachers" title="Strong learning, caring guidance." />
+        <SectionHeading kicker="Teachers" title="Caring guidance" />
         <div className="people-grid teacher-grid">
           {teacherList.map((person) => (
             <article key={person.role + person.image.slice(-24)}>
@@ -105,7 +106,6 @@ export default function AboutPage() {
           ))}
         </div>
       </Section>
-      <CtaBand />
     </>
   );
 }

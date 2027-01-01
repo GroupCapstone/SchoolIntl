@@ -13,7 +13,7 @@ type PageSeo = {
 export function pageMetadata({ title, description, path, keywords = [], image, imageAlt }: PageSeo): Metadata {
   const url = `${site.url}${path === "/" ? "" : path}`;
   const imageUrl = image ?? "/images/home/cover-walk-school.webp";
-  const fullTitle = title.includes("SNP International School Siem Reap")
+  const fullTitle = title.includes("SNP International School")
     ? title
     : `${title} | SNP`;
   return {

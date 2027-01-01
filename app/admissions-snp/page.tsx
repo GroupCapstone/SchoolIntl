@@ -1,7 +1,7 @@
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { MailForm, MessageField, ProgramField, SelectField, TextField } from "@/components/MailForm";
-import { CardGrid, CtaBand, PageHero, Section, SectionHeading, Steps } from "@/components/Sections";
+import { CardGrid, PageHero, Section, SectionHeading, Steps } from "@/components/Sections";
 import { admissionsFacts, applicationChecklist, enrollSteps, intakeHighlights, programOptions, scheduleOptions } from "@/data/content";
 import {
   admissionsPolicies,
@@ -19,12 +19,12 @@ export const metadata = pageMetadata({ title: "School Admissions in Siem Reap", 
 export default function AdmissionsPage() {
   return (
     <>
-      <PageHero kicker="Admissions Open" title="School Admissions in Siem Reap" text="Clear enrollment, required documents, placement checkpoint and honest guidance for every family." />
+      <PageHero kicker="Admissions Open" title="School Admissions in Siem Reap" text="Enrollment steps, documents, placement and fees. Clear help for every family." />
       <section className="intake-band" aria-label="SNP International School Cambodia admissions intake">
         <div className="intake-inner">
           <div>
             <small>International School · Cambodia</small>
-            <h2>Admissions intake open</h2>
+            <h2>Admissions Open</h2>
             <p>Quality education in Siem Reap since <strong>2013</strong>. Grades 1 to 12, English and computer skills.</p>
           </div>
           <div className="intake-chips">
@@ -35,15 +35,15 @@ export default function AdmissionsPage() {
       </section>
 
       <Section id="enroll">
-        <SectionHeading kicker="How to Enroll" title="Simple and clear, from first visit to first class." text="Enrollment means the school and family agree the child program, year group, schedule, documents and fee plan before the child starts." />
+        <SectionHeading kicker="Enroll" title="How to Enroll" text="Visit, placement check, then agree program, schedule, documents and fees before your child starts." />
         <Steps steps={enrollSteps} />
       </Section>
 
       <Section tone="ice" id="requirements">
         <SectionHeading
-          kicker="Enrollment Requirements"
-          title="Documents ready, enrollment faster."
-          text="Bring clear copies. The office checks originals when needed and explains any document for your child program."
+          kicker="Documents"
+          title="Documents to Bring"
+          text="Bring clear copies. The office checks originals when needed."
         />
         <div className="info-grid">
           {enrollmentDocuments.map((item) => (
@@ -61,9 +61,9 @@ export default function AdmissionsPage() {
 
       <Section id="policies">
         <SectionHeading
-          kicker="Admissions Policy"
-          title="Standard, safe and clear for parents."
-          text="Short policy guidance for enrollment, academic background, attendance, pickup, health, returning students and refund."
+          kicker="Policy"
+          title="Admissions Policy"
+          text="Enrollment, attendance, pickup, health, returning students and refund."
         />
         <div className="info-grid">
           {admissionsPolicies.map((item) => (
@@ -77,13 +77,13 @@ export default function AdmissionsPage() {
 
       <Section tone="ice" id="fees">
         <SectionHeading
-          kicker="Demo Fee Table"
-          title="International school fee structure, by key stage."
-          text="Demo prices only for design and planning. They are not a real offer. Ask the school office for current approved fees."
+          kicker="Fees"
+          title="Fees by Key Stage"
+          text="Demo prices only, not a real offer. Ask the office for current approved fees."
         />
         <div className="demo-banner">
           <strong>Demo price</strong>
-          <span>Registration, annual enrollment, half day tuition, full day tuition and consumables are examples in USD per academic year.</span>
+          <span>Example USD prices per academic year.</span>
         </div>
         <div className="info-table-wrap">
           <table className="info-table fee-table">
@@ -114,8 +114,8 @@ export default function AdmissionsPage() {
           </table>
         </div>
         <p className="table-note">
-          Note: One-year enrollment information collected by SNP includes uniform and textbooks. Scholarship, sibling,
-          payment plan and returning-student terms are confirmed by the office.
+          Note: One-year enrollment includes uniform and textbooks. Scholarship, sibling, payment plan and
+          returning-student terms are confirmed by the office.
         </p>
         <div className="info-grid refund-grid">
           {refundPolicy.map((item) => (
@@ -129,9 +129,9 @@ export default function AdmissionsPage() {
 
       <Section id="forms">
         <SectionHeading
-          kicker="Enrollment Forms"
-          title="Different form, right age."
-          text="Primary and high school enrollment need different information. PDF forms are planned for download and office submission."
+          kicker="Forms"
+          title="Enrollment Forms"
+          text="One form for each age group. PDF download coming soon."
         />
         <div className="info-grid">
           {enrollmentForms.map((form) => (
@@ -151,15 +151,15 @@ export default function AdmissionsPage() {
       <Section tone="ice" id="application">
         <div className="split application-split">
           <div>
-            <small className="kicker">Application Form</small>
-            <h2>Apply in one simple form</h2>
-            <p className="lead">Tell us about your child and preferred program. Our office confirms placement, schedule and enrollment with you directly.</p>
+            <small className="kicker">Apply</small>
+            <h2>Apply Now</h2>
+            <p className="lead">Tell us about your child. Our office confirms placement and schedule with you.</p>
             <div className="application-checklist">
               <strong>Please prepare</strong>
               <ul>
                 {applicationChecklist.map((item) => <li key={item}>{item}</li>)}
               </ul>
-              <p>Our office will tell you any documents needed for your child program.</p>
+              <p>Our office will confirm documents needed.</p>
             </div>
             <p className="lead">Prefer to talk? Call <a href={site.phoneHref}><strong>{site.phone}</strong></a>.</p>
           </div>
@@ -183,9 +183,9 @@ export default function AdmissionsPage() {
 
       <Section id="partnerships">
         <SectionHeading
-          kicker="Partnership and Facilities"
-          title="Family, school and community together."
-          text="Safe facilities, attendant support, helmet road safety, demo insurance option and partnership for student success."
+          kicker="Community"
+          title="Family and Community"
+          text="Safe facilities, road safety and family partnership."
         />
         <div className="info-grid">
           {partnerships.slice(0, 3).map((item) => (
@@ -202,10 +202,9 @@ export default function AdmissionsPage() {
       </Section>
 
       <Section tone="ice" id="facts">
-        <SectionHeading kicker="Good to Know" title="Honest information for parents." />
+        <SectionHeading kicker="Facts" title="Good to Know" />
         <CardGrid cards={admissionsFacts} />
       </Section>
-      <CtaBand />
     </>
   );
 }

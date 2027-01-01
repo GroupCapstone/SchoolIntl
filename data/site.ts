@@ -48,7 +48,7 @@ export const navLinks: readonly NavLink[] = [
     ],
   },
   {
-    label: "Academics", href: "/academics-snp",
+    label: "Programs", href: "/academics-snp",
     children: [
       { label: "Primary", href: "/primary-school-siem-reap" },
       { label: "Secondary", href: "/secondary-school-siem-reap" },

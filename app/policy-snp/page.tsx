@@ -16,17 +16,17 @@ export default function PolicyPageRoute() {
     <PolicyPage
       kicker="Policy"
       heroTitle="School Policy in Siem Reap"
-      heroText="Clear policy, safe trusted learning. School policy for families and website terms in one place."
+      heroText="School policy and website terms in one place."
       heading="Policy"
-      intro="One policy page, two clear parts. Part one is school policy: enrollment, placement, fees, refund, attendance, conduct, health and authorized collection. Part two is website terms: using this website, its forms and demo content."
+      intro="Part one: enrollment, placement, fees, refund, attendance, conduct, health and collection. Part two: website terms, forms and demo content."
       groups={[
         { heading: "School Policy", sections: schoolPolicySections },
         { heading: "Website Terms", sections: websiteTermsSections },
       ]}
       currentPath="/policy-snp"
-      promiseKicker="Parent Partnership"
-      promiseTitle="School and family, working together."
-      promiseText="Clear policy protects learning time, student safety and honest communication between home and school."
+      promiseKicker="Together"
+      promiseTitle="School and Family Together"
+      promiseText="Clear policy protects learning, safety and honest communication."
     />
   );
 }

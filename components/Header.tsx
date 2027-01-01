@@ -129,7 +129,7 @@ export function Header() {
           ))}
         </div>
 
-        <Link className="brand" href="/" prefetch={false} scroll aria-label="SNP International School home" onPointerEnter={warmHover("/")}>
+        <Link className="brand" href="/" prefetch={false} scroll onPointerEnter={warmHover("/")}>
           <Image quality={75} src={site.logo} alt="SNP International School logo" width={54} height={54} sizes="54px" loading="eager" />
           <span className="brand-text">
             <strong>SNP</strong>

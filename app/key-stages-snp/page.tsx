@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
-import { CtaBand, PageHero, Section, SectionHeading } from "@/components/Sections";
+import { PageHero, Section, SectionHeading } from "@/components/Sections";
 import { keyStages } from "@/data/schoolInfo";
 
 export const metadata = pageMetadata({
@@ -18,15 +18,15 @@ export default function KeyStagesPage() {
       <PageHero
         kicker="Key Stages"
         title="Key Stages Curriculum in Siem Reap"
-        text="A clear pathway, age by age. Primary to secondary learning, with a demo senior pathway for future planning."
+        text="Primary to secondary, age by age. Senior pathway is demo only."
         image="/images/academics/academics-secondary.webp"
         alt="Secondary students learning through key stages at SNP International School Siem Reap"
       />
       <Section id="key-stages">
         <SectionHeading
-          kicker="Curriculum Pathway"
-          title="Right stage. Right level. Strong future."
-          text="Placement uses age, previous learning and checkpoint result, so each child learns with confidence."
+          kicker="Pathway"
+          title="Right Stage, Right Level"
+          text="Placement uses age, previous learning and checkpoint results."
         />
         <div className="info-table-wrap">
           <table className="info-table key-stage-table">
@@ -55,25 +55,23 @@ export default function KeyStagesPage() {
         <div className="demo-banner">
           <strong>License and approval note</strong>
           <span>
-            Years 12-13 and AS / A Level style study are shown as a demo future pathway. Availability depends on school
-            license, approved curriculum, qualified staffing and official confirmation. Current collected SNP programs are
-            Grades 1-12, English and computer skills.
+            Years 12-13 AS / A Level style study is a demo future pathway. It needs license, approved curriculum,
+            qualified staffing and official confirmation. Current programs: Grades 1-12, English and computer.
           </span>
         </div>
       </Section>
       <Section tone="ice" id="key-stage-modes">
-        <SectionHeading kicker="Full Time and Part Time" title="Learning that fits family life." />
+        <SectionHeading kicker="Study Modes" title="Full Time or Part Time" />
         <div className="info-grid">
           <article className="info-card"><h3>Full Time School</h3><p>Complete school day with core subjects, English, Khmer, computer, sport, art and character learning.</p></article>
           <article className="info-card"><h3>Part Time English</h3><p>Children English and General English A1-C1 in morning, afternoon, evening or weekend classes.</p></article>
           <article className="info-card"><h3>Computer Skills</h3><p>Typing, office, coding basics and internet safety for age 10 and above.</p></article>
         </div>
         <div className="policy-actions">
-          <Link prefetch={false} href="/academics-snp">View Academics</Link>
-          <Link prefetch={false} href="/admissions-snp#fees">Demo Fees by Key Stage</Link>
+          <Link prefetch={false} href="/academics-snp">Programs</Link>
+          <Link prefetch={false} href="/admissions-snp#fees">Demo Fees</Link>
         </div>
       </Section>
-      <CtaBand />
     </>
   );
 }
