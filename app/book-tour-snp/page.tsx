@@ -16,7 +16,7 @@ export default function BookTourPage() {
         image="/images/book-tour/book-tour-welcome.webp"
         alt="Families welcomed for a school tour at SNP International School Siem Reap"
       />
-      <Section>
+      <Section id="book-tour">
         <div className="split">
           <div>
             <small className="kicker">Admissions Open</small>
