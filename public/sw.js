@@ -1,14 +1,16 @@
-const CACHE = "snp-pwa-v5";
+const CACHE = "snp-pwa-v6";
 // No favicon precache: 512px logo PNG is 304KB and competed with first
 // load/scroll. Runtime cache-first below still caches it when fetched.
 const CORE = ["/offline", "/manifest.webmanifest"];
-// Removed by owner: News pages and Kindergarten page. Never precache or
-// runtime-cache them again; old caches holding them (and the old Student
-// Life / News / Kindergarten menu HTML) are deleted on activate below.
-const REMOVED_PATHS = [/^\/news(?:\/|$)/, /^\/kindergarten-siem-reap(?:\/|$)/];
-const REMOVED_ASSETS = new Set(["/images/academics/academics-kindergarten.webp", "/images/news/news-reading-outreach.webp"]);
+// Removed by owner: News, Kindergarten and Student Life pages. Never
+// precache or runtime-cache them again; old caches holding them are
+// deleted on activate below.
+const REMOVED_PATHS = [/^\/news(?:\/|$)/, /^\/kindergarten-siem-reap(?:\/|$)/, /^\/student-life(?:-snp)?(?:\/|$)/];
+const REMOVED_ASSETS = new Set(["/images/academics/academics-kindergarten.webp", "/images/news/news-reading-outreach.webp", "/images/student-life/student-life-sport.webp", "/images/student-life/student-life-skills.webp", "/images/student-life/student-life-awards.webp", "/images/student-life/playground-play.webp", "/images/student-life/playground-garden.webp", "/images/student-life/playground-sport.webp"]);
 const isRemoved = (pathname) =>
-  REMOVED_ASSETS.has(pathname) || REMOVED_PATHS.some((pattern) => pattern.test(pathname));
+  pathname.startsWith("/images/student-life/") ||
+  REMOVED_ASSETS.has(pathname) ||
+  REMOVED_PATHS.some((pattern) => pattern.test(pathname));
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

@@ -62,7 +62,8 @@ export function ShopExplorer() {
                   src={product.image}
                   alt={`${product.name} at the SNP International School shop in Siem Reap`}
                   fill
-                  sizes="(max-width: 700px) 50vw, 33vw"
+                  loading="lazy"
+                  sizes="(max-width: 700px) 45vw, (max-width: 1200px) 30vw, 380px"
                 />
               </span>
               <small>{product.category}</small>

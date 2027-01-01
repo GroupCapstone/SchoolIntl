@@ -47,7 +47,6 @@ const nextConfig: NextConfig = {
       { source: "/privacy", destination: "/privacy-snp", statusCode: 301 },
       { source: "/school-calendar", destination: "/school-calendar-snp", statusCode: 301 },
       { source: "/shop", destination: "/shop-snp", statusCode: 301 },
-      { source: "/student-life", destination: "/student-life-snp", statusCode: 301 },
       { source: "/privacy-policy", destination: "/privacy-snp", statusCode: 301 },
       { source: "/terms-of-service", destination: "/policy-snp", statusCode: 301 },
       { source: "/school-policy", destination: "/policy-snp", statusCode: 301 },

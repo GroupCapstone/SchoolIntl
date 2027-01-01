@@ -63,25 +63,6 @@ export const admissionsFacts: Card[] = [
   { kicker: "Scholarships", title: "Opportunity", text: "Academic Excellence 50-100% tuition reduction. Community Service Award 30% reduction." },
 ];
 
-export const lifeCards: Card[] = [
-  { kicker: "A Love of Learning", title: "A new page. A new discovery, every day.", text: "", image: "/images/student-life/student-life-sport.webp", alt: "SNP students enjoying sport and student life in Siem Reap" },
-  { kicker: "Real-Life Skills", title: "English, computing, communication and teamwork.", text: "", image: "/images/student-life/student-life-skills.webp", alt: "SNP students building real-life English and teamwork skills in Siem Reap" },
-  { kicker: "Every Effort Matters", title: "Celebrating progress together, with family.", text: "", image: "/images/student-life/student-life-awards.webp", alt: "SNP students celebrating learning progress and awards in Siem Reap" },
-];
-
-export const outdoorCards: Card[] = [
-  { kicker: "Playground", title: "Playground", text: "Safe play, friends, laughter. Children learn to share and lead.", image: "/images/student-life/playground-play.webp", alt: "Children playing safely in the SNP International School playground in Siem Reap" },
-  { kicker: "Garden", title: "Garden", text: "Trees, flowers and nature. Children care for living things.", image: "/images/student-life/playground-garden.webp", alt: "Students caring for plants in the SNP International School garden in Siem Reap" },
-  { kicker: "Sport", title: "Sport", text: "Football, running and team games. Healthy, confident, disciplined.", image: "/images/student-life/playground-sport.webp", alt: "Students playing sport on the SNP International School field in Siem Reap" },
-];
-
-export const achievements = [
-  { date: "Jun 12, 2026", title: "First Place, Provincial Junior Robotics Challenge", text: "Grade 5 Robotics Team, automated sorting machine, 96% accuracy." },
-  { date: "Nov 20, 2025", title: "Siem Reap Bilingual Spelling Bee Champion", text: "Outstanding English and Khmer vocabulary across five rounds." },
-  { date: "Mar 15, 2024", title: "Community Leadership Citation", text: "10+ years of accessible community education in Siem Reap." },
-];
-
-
 export const libraryCards: Card[] = [
   { kicker: "Read", title: "Story Books", text: "Stories that build imagination and love of reading." },
   { kicker: "Learn", title: "English Books", text: "Reading for every level, simple to advanced." },
@@ -100,7 +81,7 @@ export const libraryQuiet: Card[] = [
 export const campusGallery = [
   { src: "/images/campus/campus-main.webp", alt: "Main campus buildings at SNP International School in Prasat Bakong, Siem Reap", caption: "Our Campus" },
   { src: "/images/campus/campus-classroom.webp", alt: "Bright classroom for students at SNP International School Siem Reap", caption: "Classrooms" },
-  { src: "/images/campus/campus-student-life.webp", alt: "Students enjoying campus life at SNP International School Siem Reap", caption: "Student Life" },
+  { src: "/images/campus/campus-student-life.webp", alt: "Students enjoying campus life at SNP International School Siem Reap", caption: "Campus Life" },
   { src: "/images/campus/campus-welcome.webp", alt: "Welcome area at SNP International School campus in Siem Reap", caption: "Welcome to SNP" },
 ];
 

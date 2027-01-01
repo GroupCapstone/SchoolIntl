@@ -24,7 +24,7 @@ Read this file before changing the SNP website. These are the owner rules.
 
 ## Main navigation and dropdowns
 
-- Main titles only: Home, About, Academics, Admissions, Student Life, News, Contact.
+- Main titles only: Home, About, Academics, Admissions, Contact.
 - Detail opens in dropdown selection: hover on PC, tap on phone.
 - Only one dropdown can open at the same time.
 - Dropdown items slide one by one, top to bottom, smooth and fast.

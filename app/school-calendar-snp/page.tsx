@@ -21,7 +21,7 @@ export default function SchoolCalendarPage() {
         image="/images/news/news-academic-year.webp"
         alt="Students at the academic year opening at SNP International School Siem Reap"
       />
-      <Section>
+      <Section id="school-calendar">
         <SectionHeading
           kicker="Demo Calendar"
           title="August to July, term by term."

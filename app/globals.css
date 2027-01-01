@@ -1910,7 +1910,7 @@ body { padding-top: var(--header-h); }
 }
 
 /* Menu connected inner 2026-12-31: local only, ask before push.
-   Home About Academics Admissions Student Life, gap 2, outer Full,
+   Home About Academics Admissions Contact, gap 2, outer Full,
    inner 8, selected Full. Logo untouchable. */
 .main-nav { height: auto; padding: 8px 0; background: #fff; }
 .main-nav-inner {
@@ -2713,4 +2713,109 @@ output.form-status { display: block; }
    Mobile only, design unchanged, PC untouched. */
 @media (max-width:700px){
   .big-contact a,.contact-lines a{display:inline-flex;align-items:center;min-height:44px}
+}
+
+/* Fixed menu overlay fix 2027-01-01: --main-nav-h said 40/42px but the
+   real nav (padding + 48px pills + inner padding) was 77px PC / 73px
+   mobile, so the fixed header covered the top 37/31px of every hero
+   and anchor headings landed under the menu, with a thick white strip
+   above the pills. Nav padding trimmed to 0 (inner 6px remains), vars
+   now match real height, body offset and anchor scroll padding use the
+   same var, so heading always lands below the full shown header.
+   Design/colors/logo unchanged, menu Home About Academics Admissions
+   Contact, Connect after Admissions. */
+:root{--main-nav-h:61px;--header-h:calc(var(--header-top-h) + var(--main-nav-h))}
+html{scroll-padding-top:calc(var(--header-h) + 12px)}
+section[id],div[id],.uniform{scroll-margin-top:0}
+.site-header{height:var(--header-h);border-bottom:0}
+.main-nav{height:var(--main-nav-h);padding:0;box-sizing:border-box}
+@media (max-width:900px){
+  :root{--main-nav-h:61px;--header-h:calc(var(--header-top-h) + var(--main-nav-h))}
+  .nav-dropdown{top:calc(100% + 6px)}
+}
+
+/* Shop mobile lag fix 2027-01-01: 36 product cards, page 8.8k px tall
+   on phone. Offscreen cards skip layout/paint until near viewport,
+   category chips stop scroll chaining to page. Design unchanged. */
+@media (max-width:700px){
+  .product-card{content-visibility:auto;contain-intrinsic-size:auto 340px}
+  .shop-categories{overscroll-behavior-x:contain}
+}
+
+/* Library mobile lag fix 2027-01-01: prefetch already off, only hero
+   image + text cards. Explorer panel and library note painted on
+   scroll even offscreen, activity tabs chained scroll to page.
+   Offscreen panel/note skip layout/paint, tabs contain overscroll.
+   Design unchanged, PC untouched. */
+@media (max-width:700px){
+  .library-panel,.library-note{content-visibility:auto;contain-intrinsic-size:auto 280px}
+  .library-tabs{overscroll-behavior-x:contain}
+}
+
+/* Campus mobile lag fix 2027-01-01: prefetch already off, 4 gallery
+   figures painted on scroll even offscreen, gallery image sizes
+   100vw/50vw bigger than card. Offscreen figures skip layout/paint
+   mobile, sizes match card width. Design unchanged, PC untouched. */
+@media (max-width:700px){
+  .gallery figure{content-visibility:auto;contain-intrinsic-size:auto 380px}
+}
+
+/* Facilities mobile lag fix 2027-01-01: prefetch already off, 15
+   info-cards already offscreen-skip mobile. Insurance demo banner and
+   partnership actions painted on scroll even offscreen. Offscreen
+   banner/actions skip layout/paint mobile. Design unchanged, PC
+   untouched. */
+@media (max-width:700px){
+  #facilities .demo-banner{content-visibility:auto;contain-intrinsic-size:auto 180px}
+  #partnerships .policy-actions{content-visibility:auto;contain-intrinsic-size:auto 120px}
+}
+
+/* Key stages mobile lag fix 2027-01-01: prefetch already off, only hero
+   image + text. 5 key-stage table rows, license banner and mode actions
+   painted on scroll even offscreen mobile. Offscreen rows/banner/actions
+   skip layout/paint. Design unchanged, PC untouched. */
+@media (max-width:700px){
+  #key-stages .key-stage-table tbody tr{content-visibility:auto;contain-intrinsic-size:auto 320px}
+  #key-stages .demo-banner{content-visibility:auto;contain-intrinsic-size:auto 220px}
+  #key-stage-modes .policy-actions{content-visibility:auto;contain-intrinsic-size:auto 120px}
+}
+
+/* Calendar mobile lag fix 2027-01-01: prefetch already off, only hero
+   image + text. 12 calendar cards and demo banner painted on scroll
+   even offscreen mobile. Offscreen cards/banner skip layout/paint.
+   Design unchanged, PC untouched. */
+@media (max-width:700px){
+  #school-calendar .calendar-card{content-visibility:auto;contain-intrinsic-size:auto 260px}
+  #school-calendar .demo-banner{content-visibility:auto;contain-intrinsic-size:auto 180px}
+}
+
+/* Policy/privacy mobile lag fix 2027-01-01: prefetch already off, only
+   hero image + text. 15 policy cards / 14 privacy cards and policy
+   actions painted on scroll even offscreen mobile. Offscreen
+   cards/actions skip layout/paint. Design unchanged, PC untouched. */
+@media (max-width:700px){
+  .policy-card{content-visibility:auto;contain-intrinsic-size:auto 300px}
+  .policy-actions{content-visibility:auto;contain-intrinsic-size:auto 120px}
+}
+
+/* About/staff mobile lag fix 2027-01-01: prefetch already off, hero
+   image priority quality 75, portraits lazy. 3 mission cards, 6 board
+   cards and 24 teacher portraits on about, 36 staff/teacher portraits
+   on staff, painted on scroll even offscreen mobile. Offscreen
+   cards/portraits skip layout/paint. Design unchanged, PC untouched. */
+@media (max-width:700px){
+  .mission-flow article{content-visibility:auto;contain-intrinsic-size:auto 340px}
+  .board-head,.board-principal{content-visibility:auto;contain-intrinsic-size:auto 460px}
+  .board-grid .board-card{content-visibility:auto;contain-intrinsic-size:auto 300px}
+  .people-grid article{content-visibility:auto;contain-intrinsic-size:auto 260px}
+}
+
+/* Program pages mobile lag fix 2027-01-01: prefetch already off all
+   program/CtaBand links, hero image priority quality 75. Program
+   table and FAQ text painted on scroll even offscreen mobile on
+   primary, secondary, English and computer pages. Offscreen table
+   skips layout/paint, table contained no page scroll chain.
+   Design unchanged, PC untouched. */
+@media (max-width:700px){
+  #program-detail .program-table{content-visibility:auto;contain-intrinsic-size:auto 320px;overscroll-behavior-x:contain}
 }
