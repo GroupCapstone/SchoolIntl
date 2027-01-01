@@ -13,9 +13,9 @@ export default function Page() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <PageHero kicker="Computer Classes" title="Computer Classes in Siem Reap, Age 10+" text="Computer classes in Siem Reap at SNP International School for age 10+: typing, Office, coding and online safety. Fees Ask Office." image="/images/news/news-computer-lab.webp" alt="Students learning computer skills in the SNP International School computer lab in Siem Reap" />
-      <Section>
+      <Section id="program-detail">
         <SectionHeading kicker="SNP International School" title="Computer Classes at SNP, Siem Reap" text="Phum Kouk Tnaot, Kandaek, Prasat Bakong, Siem Reap, Cambodia. Phone +855 88 22 99 472. Hours Mon - Fri 8:00 AM - 5:00 PM, Sat 8:00 AM - 11:30 AM." />
-        <table>
+        <table className="program-table">
           <thead><tr><th scope="col">Program</th><th scope="col">Ages / Grades</th><th scope="col">Focus</th><th scope="col">Fees</th><th scope="col">Next step</th></tr></thead>
           <tbody><tr><td>Computer Classes</td><td>Age 10+</td><td>Typing, Office, coding, online safety</td><td>Ask Office</td><td><Link prefetch={false} href="/book-tour-snp">Book a school tour in Siem Reap</Link></td></tr></tbody>
         </table>

@@ -13,9 +13,9 @@ export default function Page() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <PageHero kicker="English Classes" title="English Classes in Siem Reap, A1-C1" text="English classes in Siem Reap at SNP International School: Children English and General English A1-C1, free placement check. Fees Ask Office." image="/images/campus/campus-welcome.webp" alt="Students welcomed to English classes at SNP International School Siem Reap" />
-      <Section>
+      <Section id="program-detail">
         <SectionHeading kicker="SNP International School" title="English Classes at SNP, Siem Reap" text="Phum Kouk Tnaot, Kandaek, Prasat Bakong, Siem Reap, Cambodia. Phone +855 88 22 99 472. Hours Mon - Fri 8:00 AM - 5:00 PM, Sat 8:00 AM - 11:30 AM." />
-        <table>
+        <table className="program-table">
           <thead><tr><th scope="col">Program</th><th scope="col">Ages / Grades</th><th scope="col">Focus</th><th scope="col">Fees</th><th scope="col">Next step</th></tr></thead>
           <tbody><tr><td>English Classes</td><td>Children and General A1-C1</td><td>Speaking, reading, writing, confidence</td><td>Ask Office</td><td><Link prefetch={false} href="/book-tour-snp">Book a school tour in Siem Reap</Link></td></tr></tbody>
         </table>

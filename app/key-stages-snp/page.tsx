@@ -22,7 +22,7 @@ export default function KeyStagesPage() {
         image="/images/academics/academics-secondary.webp"
         alt="Secondary students learning through key stages at SNP International School Siem Reap"
       />
-      <Section>
+      <Section id="key-stages">
         <SectionHeading
           kicker="Curriculum Pathway"
           title="Right stage. Right level. Strong future."
@@ -61,7 +61,7 @@ export default function KeyStagesPage() {
           </span>
         </div>
       </Section>
-      <Section tone="ice">
+      <Section tone="ice" id="key-stage-modes">
         <SectionHeading kicker="Full Time and Part Time" title="Learning that fits family life." />
         <div className="info-grid">
           <article className="info-card"><h3>Full Time School</h3><p>Complete school day with core subjects, English, Khmer, computer, sport, art and character learning.</p></article>

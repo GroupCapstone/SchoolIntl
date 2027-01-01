@@ -22,7 +22,7 @@ export default function CampusViewPage() {
           {campusGallery.map((item) => (
             <figure key={item.src}>
               <div className="gallery-media">
-                <Image quality={75} src={item.src} alt={item.alt} fill sizes="(max-width: 900px) 100vw, 50vw" />
+                <Image quality={75} src={item.src} alt={item.alt} fill loading="lazy" sizes="(max-width: 900px) 90vw, 610px" />
               </div>
               <figcaption>{item.caption}</figcaption>
             </figure>
