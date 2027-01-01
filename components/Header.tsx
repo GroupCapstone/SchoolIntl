@@ -130,7 +130,7 @@ export function Header() {
         </div>
 
         <Link className="brand" href="/" prefetch={false} scroll aria-label="SNP International School home" onPointerEnter={warmHover("/")}>
-          <Image quality={75} src={site.logo} alt="SNP International School logo" width={54} height={54} sizes="54px" priority fetchPriority="low" />
+          <Image quality={75} src={site.logo} alt="SNP International School logo" width={54} height={54} sizes="54px" loading="eager" />
           <span className="brand-text">
             <strong>SNP</strong>
             <span className="brand-line2">International School</span>
@@ -209,7 +209,6 @@ export function Header() {
                         onClick={() => setOpenMenu(null)}
                       >
                         <strong>{child.label}</strong>
-                        <small>{child.text}</small>
                       </Link>
                     ))}
                   </div>

@@ -23,17 +23,15 @@ export const site = {
 
 export const quickLinks = [
   { label: "Application", ariaLabel: "Application Form", href: "/admissions-snp", icon: "form", side: "left" },
-  { label: "Reenrol", ariaLabel: "Reenrolment Form", href: "/admissions-snp", icon: "check", side: "left", hideOnPhone: true },
   { label: "Admissions", ariaLabel: "Admissions", href: "/admissions-snp", icon: "school", side: "left" },
   { label: "Inquire", ariaLabel: "Inquire Now", href: "/contact-snp", icon: "question", side: "right" },
   { label: "Tour", ariaLabel: "Book a Tour", href: "/book-tour-snp", icon: "calendar", side: "right" },
-  { label: "Campus", ariaLabel: "Campus View", href: "/campus-snp", icon: "pin", side: "right", hideOnPhone: true },
 ] as const;
 
-export type NavChild = { label: string; href: string; text: string };
+export type NavChild = { label: string; href: string };
 export type NavLink = { label: string; href: string; children?: readonly NavChild[] };
 
-// Main titles only. Detail stays in hover / tap dropdowns, inspired by
+// Main titles only. Dropdown is short label list only, no description column.
 // university navigation structure, using SNP collected information only.
 // This typed shape is the future realtime API contract: an API can return
 // the same NavLink[] and the header needs no redesign.
@@ -42,46 +40,46 @@ export const navLinks: readonly NavLink[] = [
   {
     label: "About", href: "/about-snp",
     children: [
-      { label: "Founder Message", href: "/about-snp#founder", text: "Founder and Managing Director" },
-      { label: "Mission and Values", href: "/about-snp#mission", text: "Quality education, character first" },
-      { label: "School Structure", href: "/about-snp#structure", text: "Simple, official management" },
-      { label: "Our Teachers", href: "/about-snp#teachers", text: "Strong learning, caring guidance" },
-      { label: "Our Staff", href: "/staff-snp", text: "Safe, clean, supported campus" },
+      { label: "Founder", href: "/about-snp#founder" },
+      { label: "Mission", href: "/about-snp#mission" },
+      { label: "Structure", href: "/about-snp#structure" },
+      { label: "Teachers", href: "/about-snp#teachers" },
+      { label: "Staff", href: "/staff-snp" },
     ],
   },
   {
     label: "Academics", href: "/academics-snp",
     children: [
-      { label: "Primary · Grades 1-6", href: "/primary-school-siem-reap", text: "English, Khmer and strong basics" },
-      { label: "Secondary · Grades 7-12", href: "/secondary-school-siem-reap", text: "Knowledge, skills and future ready" },
-      { label: "English Program", href: "/english-classes-siem-reap", text: "Children and General English A1-C1" },
-      { label: "Computer Skills", href: "/computer-classes-siem-reap", text: "Typing, Office, coding and safety" },
-      { label: "Class Times", href: "/academics-snp#class-times", text: "Morning, afternoon, evening, weekend" },
-      { label: "Key Stages", href: "/key-stages-snp", text: "Age, year group and curriculum pathway" },
-      { label: "School Calendar", href: "/school-calendar-snp", text: "Demo full-year academic calendar" },
+      { label: "Primary", href: "/primary-school-siem-reap" },
+      { label: "Secondary", href: "/secondary-school-siem-reap" },
+      { label: "English", href: "/english-classes-siem-reap" },
+      { label: "Computer", href: "/computer-classes-siem-reap" },
+      { label: "Times", href: "/academics-snp#class-times" },
+      { label: "Stages", href: "/key-stages-snp" },
+      { label: "Calendar", href: "/school-calendar-snp" },
     ],
   },
   {
     label: "Admissions", href: "/admissions-snp",
     children: [
-      { label: "How to Enroll", href: "/admissions-snp#enroll", text: "Six simple steps" },
-      { label: "Requirements and Documents", href: "/admissions-snp#requirements", text: "Report, photo, passport, vaccination" },
-      { label: "Demo Fees and Refund", href: "/admissions-snp#fees", text: "Key stage fee table, demo price" },
-      { label: "Enrollment Forms", href: "/admissions-snp#forms", text: "Primary and high school forms" },
-      { label: "Placement and Scholarships", href: "/admissions-snp#facts", text: "Free level check, honest guidance" },
-      { label: "Inquire Now", href: "/admissions-snp#application", text: "Ask our school office" },
-      { label: "Book a Tour", href: "/book-tour-snp", text: "See campus, meet teachers" },
-      { label: "Campus View", href: "/campus-snp", text: "Photos and directions" },
+      { label: "Enroll", href: "/admissions-snp#enroll" },
+      { label: "Documents", href: "/admissions-snp#requirements" },
+      { label: "Fees", href: "/admissions-snp#fees" },
+      { label: "Forms", href: "/admissions-snp#forms" },
+      { label: "Placement", href: "/admissions-snp#facts" },
+      { label: "Inquire", href: "/admissions-snp#application" },
+      { label: "Tour", href: "/book-tour-snp" },
+      { label: "Campus", href: "/campus-snp" },
     ],
   },
   {
     label: "Contact", href: "/contact-snp",
     children: [
-      { label: "Contact Us", href: "/contact-snp", text: "Phone, email and address" },
-      { label: "Book a Tour", href: "/book-tour-snp", text: "Visit SNP campus" },
-      { label: "Get Directions", href: "/campus-snp", text: "Prasat Bakong, Siem Reap" },
-      { label: "Policy", href: "/policy-snp", text: "School policy and website terms" },
-      { label: "Privacy", href: "/privacy-snp", text: "Student, parent and website privacy" },
+      { label: "Contact", href: "/contact-snp" },
+      { label: "Tour", href: "/book-tour-snp" },
+      { label: "Directions", href: "/campus-snp" },
+      { label: "Policy", href: "/policy-snp" },
+      { label: "Privacy", href: "/privacy-snp" },
     ],
   },
 ];
