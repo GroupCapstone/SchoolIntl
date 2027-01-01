@@ -16,6 +16,10 @@ const pageNames: Record<string, string> = {
   "/school-calendar-snp": "School Academic Calendar",
   "/key-stages-snp": "Key Stages Curriculum",
   "/facilities-snp": "Facilities and Partnerships",
+  "/primary-school-siem-reap": "Primary School in Siem Reap, Grades 1-6",
+  "/secondary-school-siem-reap": "Secondary School in Siem Reap, Grades 7-12",
+  "/english-classes-siem-reap": "English Classes in Siem Reap, A1-C1",
+  "/computer-classes-siem-reap": "Computer Classes in Siem Reap, Age 10+",
 };
 
 const graph = {

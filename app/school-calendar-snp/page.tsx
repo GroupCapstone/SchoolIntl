@@ -1,5 +1,5 @@
 import { pageMetadata } from "@/lib/seo";
-import { CtaBand, PageHero, Section, SectionHeading } from "@/components/Sections";
+import { PageHero, Section, SectionHeading } from "@/components/Sections";
 import { academicCalendar } from "@/data/schoolInfo";
 
 export const metadata = pageMetadata({
@@ -15,21 +15,21 @@ export default function SchoolCalendarPage() {
   return (
     <>
       <PageHero
-        kicker="Academic Calendar"
+        kicker="Calendar"
         title="School Calendar in Siem Reap"
-        text="One school year, clear for every family. Demo calendar; office confirms official term dates and holidays."
+        text="Demo calendar. The office confirms official dates and holidays."
         image="/images/news/news-academic-year.webp"
         alt="Students at the academic year opening at SNP International School Siem Reap"
       />
       <Section id="school-calendar">
         <SectionHeading
-          kicker="Demo Calendar"
-          title="August to July, term by term."
-          text="Learning focus, checkpoint, culture, sport, assessment and family events across the full year."
+          kicker="Demo"
+          title="August to July"
+          text="Learning, culture, sport, assessment and family events."
         />
         <div className="demo-banner">
           <strong>Demo calendar</strong>
-          <span>Dates are a planning example only. Official dates are confirmed by the school office and education calendar.</span>
+          <span>Planning example only. The office confirms official dates.</span>
         </div>
         <div className="calendar-grid">
           {academicCalendar.map((item, index) => (
@@ -47,9 +47,9 @@ export default function SchoolCalendarPage() {
       </Section>
       <Section tone="ice">
         <SectionHeading
-          kicker="Family Planning"
-          title="Checkpoint, report, re-enrollment."
-          text="Parents receive progress updates during the year and re-enrollment information before the next academic year."
+          kicker="Families"
+          title="Reports and Re-enrollment"
+          text="Progress updates during the year. Re-enrollment before the next year."
         />
         <div className="info-grid">
           <article className="info-card"><h3>Placement Checkpoint</h3><p>New and returning students check level before class placement.</p></article>
@@ -57,7 +57,6 @@ export default function SchoolCalendarPage() {
           <article className="info-card"><h3>Re-enrollment</h3><p>Returning families confirm year group, schedule, contacts, transport and fee plan.</p></article>
         </div>
       </Section>
-      <CtaBand />
     </>
   );
 }

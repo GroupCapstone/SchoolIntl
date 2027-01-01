@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
-import { CtaBand, PageHero, Section, SectionHeading } from "@/components/Sections";
+import { PageHero, Section, SectionHeading } from "@/components/Sections";
 import { facilities, partnerships } from "@/data/schoolInfo";
 
 export const metadata = pageMetadata({
@@ -16,14 +16,14 @@ export default function FacilitiesPartnershipsPage() {
   return (
     <>
       <PageHero
-        kicker="Facilities and Partnerships"
+        kicker="Facilities"
         title="School Facilities in Siem Reap"
-        text="Safe campus, strong community. Learning spaces, caring support, road safety and partnership with families."
+        text="Safe spaces to learn, play and grow."
         image="/images/campus/campus-main.webp"
         alt="School facilities and campus buildings at SNP International School Siem Reap"
       />
       <Section id="facilities">
-        <SectionHeading kicker="Facilities and Care" title="Everything a child needs to learn well." />
+        <SectionHeading kicker="Campus" title="Learning Spaces" />
         <div className="info-grid">
           {facilities.map((item) => (
             <article className="info-card" key={item.title}>
@@ -34,14 +34,14 @@ export default function FacilitiesPartnershipsPage() {
         </div>
         <div className="demo-banner">
           <strong>Insurance demo</strong>
-          <span>Student insurance is shown as a future option. Provider, cover, exclusions and price must be confirmed by the school office before a family joins.</span>
+          <span>Future option only. Confirm provider, cover, exclusions and price with the office before joining.</span>
         </div>
       </Section>
       <Section tone="ice" id="partnerships">
         <SectionHeading
-          kicker="Our Partnerships"
-          title="School, family and community together."
-          text="Partnership means shared responsibility for learning, safety, culture and student success."
+          kicker="Together"
+          title="Our Partners"
+          text="School, family and community share care for learning and safety."
         />
         <div className="info-grid">
           {partnerships.map((item) => (
@@ -52,11 +52,10 @@ export default function FacilitiesPartnershipsPage() {
           ))}
         </div>
         <div className="policy-actions">
-          <Link prefetch={false} href="/campus-snp">Campus View</Link>
+          <Link prefetch={false} href="/campus-snp">Campus</Link>
           <Link prefetch={false} href="/book-tour-snp">Book a Tour</Link>
         </div>
       </Section>
-      <CtaBand />
     </>
   );
 }

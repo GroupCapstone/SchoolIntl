@@ -30,12 +30,12 @@ const stats = [
 ] as const;
 
 export const metadata = pageMetadata({
-  title: "SNP International School Siem Reap",
-  description: "SNP International School Siem Reap, Cambodia: Grades 1 to 12, English, Khmer and computer skills. Safe, caring quality education since 2013. Book a tour.",
+  title: "SNP International School | International School in Siem Reap",
+  description: "SNP International School in Siem Reap offers Grades 1 to 12, English and computer skills in a safe, caring campus. Book a tour.",
   path: "/",
-  keywords: ["primary school Siem Reap", "secondary school Siem Reap", "English school Siem Reap", "computer skills Cambodia", "Prasat Bakong school"],
+  keywords: ["primary school Siem Reap", "secondary school Siem Reap", "English classes Siem Reap", "computer classes Siem Reap"],
   image: "/images/home/cover-walk-school.webp",
-  imageAlt: "SNP International School Siem Reap students in uniform walking to school",
+  imageAlt: "SNP International School students in Siem Reap walking to school",
 });
 
 export default function HomePage() {

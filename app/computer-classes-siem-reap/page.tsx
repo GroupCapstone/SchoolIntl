@@ -1,6 +1,6 @@
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
-import { CtaBand, PageHero, Section, SectionHeading } from "@/components/Sections";
+import { PageHero, Section, SectionHeading } from "@/components/Sections";
 
 export const metadata = pageMetadata({ title: "Computer Classes in Siem Reap, Age 10+", description: "Computer classes in Siem Reap at SNP International School for age 10+: typing, Office, coding and online safety. Fees Ask Office.", path: "/computer-classes-siem-reap", keywords: ["computer classes Siem Reap", "SNP International School", "school Prasat Bakong"], image: "/images/news/news-computer-lab.webp", imageAlt: "Students learning computer skills in the SNP International School computer lab in Siem Reap" });
 
@@ -14,14 +14,14 @@ export default function Page() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <PageHero kicker="Computer Classes" title="Computer Classes in Siem Reap, Age 10+" text="Computer classes in Siem Reap at SNP International School for age 10+: typing, Office, coding and online safety. Fees Ask Office." image="/images/news/news-computer-lab.webp" alt="Students learning computer skills in the SNP International School computer lab in Siem Reap" />
       <Section id="program-detail">
-        <SectionHeading kicker="SNP International School" title="Computer Classes at SNP, Siem Reap" text="Phum Kouk Tnaot, Kandaek, Prasat Bakong, Siem Reap, Cambodia. Phone +855 88 22 99 472. Hours Mon - Fri 8:00 AM - 5:00 PM, Sat 8:00 AM - 11:30 AM." />
+        <SectionHeading kicker="SNP International School" title="Computer Classes" text="Phum Kouk Tnaot, Kandaek, Prasat Bakong, Siem Reap, Cambodia. Phone +855 88 22 99 472. Hours Mon - Fri 8:00 AM - 5:00 PM, Sat 8:00 AM - 11:30 AM." />
         <table className="program-table">
           <thead><tr><th scope="col">Program</th><th scope="col">Ages / Grades</th><th scope="col">Focus</th><th scope="col">Fees</th><th scope="col">Next step</th></tr></thead>
           <tbody><tr><td>Computer Classes</td><td>Age 10+</td><td>Typing, Office, coding, online safety</td><td>Ask Office</td><td><Link prefetch={false} href="/book-tour-snp">Book a school tour in Siem Reap</Link></td></tr></tbody>
         </table>
-        <p className="lead">Compare all <Link prefetch={false} href="/academics-snp">Grades 1 to 12 academics in Siem Reap</Link>, read <Link prefetch={false} href="/admissions-snp">school admissions in Siem Reap</Link>, or <Link prefetch={false} href="/contact-snp">contact SNP International School</Link>.</p>
-        <p className="lead">Other programs: <Link prefetch={false} href="/primary-school-siem-reap">Primary School in Siem Reap</Link> · <Link prefetch={false} href="/secondary-school-siem-reap">Secondary School in Siem Reap</Link> · <Link prefetch={false} href="/english-classes-siem-reap">English Classes in Siem Reap</Link></p>
-        <h2>Common parent questions</h2>
+        <p className="lead"><Link prefetch={false} href="/academics-snp">All Programs</Link> · <Link prefetch={false} href="/admissions-snp">Admissions</Link> · <Link prefetch={false} href="/contact-snp">Contact</Link></p>
+        <p className="lead">Other: <Link prefetch={false} href="/primary-school-siem-reap">Primary</Link> · <Link prefetch={false} href="/secondary-school-siem-reap">Secondary</Link> · <Link prefetch={false} href="/english-classes-siem-reap">English</Link></p>
+        <h2>Questions</h2>
         <h3>What age can students join computer classes?</h3>
         <p>Age 10 and above.</p>
         <h3>What do students learn?</h3>
@@ -29,7 +29,6 @@ export default function Page() {
         <h3>How much are computer class fees?</h3>
         <p>Ask Office for current fees and schedule.</p>
       </Section>
-      <CtaBand />
     </>
   );
 }
