@@ -2819,3 +2819,12 @@ section[id],div[id],.uniform{scroll-margin-top:0}
 @media (max-width:700px){
   #program-detail .program-table{content-visibility:auto;contain-intrinsic-size:auto 320px;overscroll-behavior-x:contain}
 }
+
+/* Book tour mobile lag fix 2027-01-01: prefetch already off CtaBand
+   links, hero image priority quality 75 sizes 100vw mobile, 3 step
+   cards already offscreen-skip mobile. Tour form (5 fields, program
+   select, date) painted on scroll even offscreen mobile below hero.
+   Offscreen form skips layout/paint. Design unchanged, PC untouched. */
+@media (max-width:700px){
+  #book-tour .mail-form{content-visibility:auto;contain-intrinsic-size:auto 940px}
+}
