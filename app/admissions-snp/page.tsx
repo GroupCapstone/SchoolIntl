@@ -1,7 +1,7 @@
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { MailForm, MessageField, ProgramField, SelectField, TextField } from "@/components/MailForm";
-import { CardGrid, PageHero, Section, SectionHeading, Steps } from "@/components/Sections";
+import { CardGrid, Section, SectionHeading, Steps } from "@/components/Sections";
 import { admissionsFacts, applicationChecklist, enrollSteps, intakeHighlights, programOptions, scheduleOptions } from "@/data/content";
 import {
   admissionsPolicies,
@@ -19,18 +19,17 @@ export const metadata = pageMetadata({ title: "School Admissions in Siem Reap", 
 export default function AdmissionsPage() {
   return (
     <>
-      <PageHero kicker="Admissions Open" title="School Admissions in Siem Reap" text="Enrollment steps, documents, placement and fees. Clear help for every family." />
-      <section className="intake-band" aria-label="SNP International School Cambodia admissions intake">
-        <div className="intake-inner">
-          <div>
-            <small>International School · Cambodia</small>
-            <h2>Admissions Open</h2>
-            <p>Quality education in Siem Reap since <strong>2013</strong>. Grades 1 to 12, English and computer skills.</p>
+      <section className="admissions-hero-deep" aria-label="School admissions in Siem Reap">
+        <div className="admissions-hero-inner">
+          <small>Admissions Open · International School · Cambodia</small>
+          <h1>School Admissions in Siem Reap</h1>
+          <p>Enrollment steps, documents, placement and fees. Quality education in Siem Reap since <strong>2013</strong>. Grades 1 to 12, English and computer skills.</p>
+          <div className="admissions-hero-row">
+            <div className="intake-chips">
+              {intakeHighlights.map((item) => <span key={item}>{item}</span>)}
+            </div>
+            <Link prefetch={false} className="intake-action" href="#application">Start Application</Link>
           </div>
-          <div className="intake-chips">
-            {intakeHighlights.map((item) => <span key={item}>{item}</span>)}
-          </div>
-          <Link prefetch={false} className="intake-action" href="#application">Start Application</Link>
         </div>
       </section>
 

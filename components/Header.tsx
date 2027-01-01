@@ -13,6 +13,7 @@ export function Header() {
   const router = useRouter();
   const [hidden, setHidden] = useState(false);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const [dropPos, setDropPos] = useState<{left:number;top:number}|null>(null);
   const [lastPathname, setLastPathname] = useState(pathname);
   if (pathname !== lastPathname) {
     setLastPathname(pathname);
@@ -28,6 +29,16 @@ export function Header() {
   }, []);
   const accumulated = useRef(0);
   const navInnerRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!openMenu) return;
+    const measure = () => {
+      const t = navInnerRef.current?.querySelector<HTMLElement>(".nav-item.open .nav-title");
+      if (t) { const r = t.getBoundingClientRect(); setDropPos({left:r.left, top:r.bottom + 2}); }
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [openMenu]);
 
   useEffect(() => {
     let ticking = false;
@@ -196,7 +207,7 @@ export function Header() {
                   ) : null}
                 </span>
                 {link.children ? (
-                  <div className="nav-dropdown" role="menu" aria-label={`${link.label} submenu`}>
+                  <div className="nav-dropdown" role="menu" aria-label={`${link.label} submenu`} style={dropPos ? {"--drop-left": `${dropPos.left}px`, "--drop-top": `${dropPos.top}px`} as React.CSSProperties : undefined}>
                     {link.children.map((child) => (
                       <Link
                         key={child.label}

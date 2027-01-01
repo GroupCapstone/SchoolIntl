@@ -88,16 +88,17 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="welcome">
+      <section className="welcome welcome-concept2">
         <div className="welcome-grid">
           <div>
             <small className="kicker">Since 2013 · Cambodia</small>
-            <h2>Welcome to SNP</h2>
+            <h2>Welcome to<br />SNP</h2>
             <p className="lead">A safe, caring school where children love learning, grow in confidence, and build a bright future.</p>
             <WelcomeCta />
           </div>
           <div className="welcome-photo">
             <Image quality={75} src="/images/home/home-welcome.webp" alt="Students welcomed at SNP International School campus in Siem Reap" width={2048} height={1536} sizes="(max-width: 900px) 80vw, 50vw" loading="lazy" />
+            <div className="welcome-location"><strong>Siem Reap Campus</strong><span>Safe · Green · Inspiring</span></div>
             <div className="trust-badge">
               <Image quality={75} src={site.logo} alt="SNP International School logo" width={48} height={48} sizes="48px" loading="lazy" />
               <div><strong>SNP International School</strong><span>Trusted by parents</span></div>
@@ -123,16 +124,6 @@ export default function HomePage() {
         <CardGrid cards={programs} imageCards />
       </Section>
 
-      <section className="visit-band">
-        <div className="visit-grid">
-          <div>
-            <small>Admissions Open</small>
-            <h2>Visit our campus. Meet our teachers. See your child grow.</h2>
-            <p>{site.address} · {site.phone} · {site.email}</p>
-          </div>
-          <Link prefetch={false} scroll className="button button-green" href="/book-tour-snp">Book a Tour</Link>
-        </div>
-      </section>
 
       <Section tone="ice">
         <div className="split">
